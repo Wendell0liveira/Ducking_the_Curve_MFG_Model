@@ -1,0 +1,34 @@
+\clearpage
+\section{Results}
+\label{sec:results}
+We explore household operation and compare the incentives at the current
+PV adoption rate of 3.63\% across different levels of battery penetration.
+We then ask what fraction of new PV installations must include batteries
+to prevent additional PV from worsening the duck curve.
+Battery sizing and numerical settings are matched across the comparisons.
+The new-installation experiment keeps the legacy PV fleet fixed and
+preserves the population demand distribution.
+
+We report the daily operating cost in R\$ per household in the population.
+To determine this cost, we sum thermal generation, hydro utilization and
+water opportunity costs for the regional dispatch, normalize by the entire
+household population, and add battery throughput cost on the same basis.
+Settlement transfers, dispatch regularization, exchange penalties and
+equipment investment are excluded from this cost.
+
+For five-minute mean household exchange $Q_n$ and no-battery exchange
+$A_n$ at the same PV share, let $\bar A$ be the daily mean of $A$ and
+$\Delta t=1/12$ hour. The shape score and recovery relative to BMP at
+ownership $b$ are
+\[
+ S(Q)=\Delta t\sum_n(Q_n-\bar A)^2+
+       \frac{2}{\Delta t}\sum_n(Q_n-Q_{n-1})^2,\qquad
+ R_b(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^{\rm BMP}_b)} .
+\]
+This recovery metric compares the improvement in combined flatness and
+ramping over the no-battery case with the improvement achieved by BMP.
+A negative value means the daily shape score worsens relative to no storage.
+
+\input{sections/07_operation_results}
+\input{sections/07_penetration_results}
+\input{sections/07_pv_growth_results}

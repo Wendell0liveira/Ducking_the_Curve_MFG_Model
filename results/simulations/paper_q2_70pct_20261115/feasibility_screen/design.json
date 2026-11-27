@@ -1,0 +1,65 @@
+{
+  "pv_shares": [
+    0.0362836702330571,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "battery_conditional_shares": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.15
+  ],
+  "maximum_pv_share": 0.4,
+  "maximum_battery_conditional_share": 0.15,
+  "maximum_battery_population_share": 0.06,
+  "denominator": "PV: all households; batteries: PV owners; population battery share = PV * ownership",
+  "population_share_constraint": "0 <= battery_share <= pv_share",
+  "benchmark_conditional_ownership": 0.15,
+  "benchmark_population_battery_share": 0.06,
+  "battery_limit_basis": "Explicit user choice: 15% of PV-owning households; survey battery statistic has a different denominator",
+  "sources": [
+    {
+      "title": "Australian Government Your Home: Renewable energy",
+      "url": "https://www.yourhome.gov.au/energy/renewable-energy",
+      "accessed": "2026-11-09",
+      "statistic": "Over 40% of Australian households have rooftop PV"
+    },
+    {
+      "title": "Finder 2026 Energy Report",
+      "url": "https://www.finder.com.au/energy/finder-2026-energy-report",
+      "accessed": "2026-11-09",
+      "updated": "2026-10-07",
+      "statistic": "June 2026 survey: 39% solar, including 16% solar plus battery; 1,008 Australian adults",
+      "interpretation": "Survey benchmark; not an administrative installation count"
+    }
+  ],
+  "entropy": 0.0125,
+  "barrier": 5e-09,
+  "operator_intervals": 288,
+  "household_intervals": 1000,
+  "Nb": 141,
+  "Nd": 141,
+  "reporting_intervals": 288,
+  "reporting_minutes": 5.0,
+  "shape_source": "exact five-minute mean aggregate net demand",
+  "bmp_objective_grid": "same fixed five-minute grid",
+  "coupling": "energy-preserving averages and weighted adjoints",
+  "assumptions": [
+    "Brazilian calibration, fixed reference background and generation fleet",
+    "Original per-owner energy and power, zero initial and free terminal storage",
+    "Ideal aggregate central storage: feasibility bound, not MFG/VPP/ToU results",
+    "No curtailment or extra absorption in original model; absorption solved separately as diagnostic"
+  ],
+  "source_hashes": {
+    "model_extensions\\ons_operator_production\\australia_adoption.py": "cca3ffb18d816a9cd1aa10ad45e828d5902fd535bccff102f7158d461e193a1d",
+    "model_extensions\\ons_operator_production\\household_worker.jl": "bac62c40d36ac967017a422a83bf27742ba10989db584b69d2f4a4aa03c816de",
+    "model_extensions\\ons_operator_production\\bess_common_cost.py": "29c6bd68caa9af42f15f484aef929bd1632dace81c2573915263614ca149bc79",
+    "model_extensions\\ons_fine_dispatch\\dispatch.py": "f46702f1e66544f70b2365696d17266ae64cc430392aece0bcac7fe38228a674",
+    "model_extensions\\ons_fine_dispatch\\data\\regional.json": "bd4128564e98d9afed74e4227e8da0fc2c271adcb8592ac7d901bce7f06a7c73",
+    "model_extensions\\grid_operator_calibration\\data\\parameters.json": "8aaed032bdebc2a59b84fde401684417b1660f3d93677721efc1180be82e2bda"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "complete_campaign": false,
+  "checked_records": 50,
+  "optimizer_certificates": 25,
+  "physical_reconstructions": 25,
+  "weight_factor": 0.7
+}

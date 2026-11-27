@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "pv_share": 0.1,
+  "battery_ownership": 100,
+  "bess_fresh_oracle_gap": 1.546660764739638e-09,
+  "bmp_fresh_qp_gap": 1.7841355292039864e-11,
+  "bess_trajectory_sha256": "a900a84b818e3828511f67965299e3f2f58bb0dac9336fbb8152790989a0dfbb",
+  "bmp_trajectory_sha256": "5f4934675ec78c40f1594435607ac2720169a929402d678c71475295a82b26d6",
+  "initialization": "Prior objective-identical BESS controls used only as a warm start"
+}

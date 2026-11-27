@@ -1,0 +1,142 @@
+\subsection{Hydrothermal Dispatch and Price Coupling}
+\label{subsec:operator-dispatch}
+
+\subsubsection{Hydrothermal Economic Dispatch}
+
+The operator meets regional daily load profiles using hydro, thermal, wind
+and utility-scale solar generation in North, Northeast, Southeast/Centre-West
+and South, with controllable exchanges between subsystems.
+Thermal production has positive marginal costs; wind and solar have zero
+short-run marginal costs and may be curtailed. Reservoir water, hourly
+operating envelopes and regional interchanges couple dispatch decisions.
+The model uses ONS data but omits individual hydraulic cascades, inflows,
+binary commitment and detailed network security constraints.
+
+Partition the day into intervals $I_n$ of duration $\Delta_n$.
+Decisions are hydro $h_{r,n}$, thermal $g_{i,n}$, wind $v_{r,n}$,
+utility solar $s_{r,n}$, signed corridor flows $\ell_{e,n}$, upward reserves
+$u^{\rm res}_{j,n}$ and daily hydro energy $E_r$. Fixed thermal $f_{r,n}$
+is exogenous. Index $j$ runs over hydro regions and flexible thermal plants,
+with outputs $p=(h,g)$, availability $U=(\bar H,\bar G)$ and
+$\underline p_{j,n}=\min\{m_j^{\rm obs},p_j^{\rm init},U_{j,n}\}$.
+With lossless interchange incidence $A^{\rm net}$, the full feasible set
+$\mathcal F(Y)$ is
+\[
+\begin{aligned}
+ h_{r,n}+\sum_{i\in r}g_{i,n}+v_{r,n}+s_{r,n}+f_{r,n}
+ +(A^{\rm net}\ell_n)_r&=Y_{r,n},\\
+ \underline p_{j,n}\le p_{j,n}\le U_{j,n},\quad
+ 0\le v_{r,n}\le\bar v_{r,n},\quad 0\le s_{r,n}&\le\bar s_{r,n},\\
+ -\bar\ell_e\le\ell_{e,n}\le\bar\ell_e,\quad
+ p_{j,n}+u^{\rm res}_{j,n}&\le U_{j,n},\\
+ 0\le u^{\rm res}_{j,n}\le
+ \min\{\tau r_j^\uparrow,U_{j,n}-\underline p_{j,n}\},\quad
+ \sum_j u^{\rm res}_{j,n}&\ge\rho\sum_rY_{r,n},\\
+ E_r=\sum_n\Delta_nh_{r,n},\quad
+ 0\le E_r&\le\bar E_r,\\
+ -d_{j,k}\le\widehat p_{j,k}-\widehat p_{j,k-1}&\le r_j^\uparrow.
+\end{aligned}
+\]
+Here $\bar E_r=\min\{R_r^{\rm init},\sum_n\Delta_n\bar H_{r,n}\}$,
+and reservoir stocks obey $R_{r,n+1}=R_{r,n}-\Delta_nh_{r,n}$,
+$R_{r,0}=R_r^{\rm init}$; these bounds ensure $R_{r,n}\ge0$.
+Generation uses GW and equivalent stored energy uses GWh.
+For hourly intervals $J_k$, hats denote averages
+$\widehat p_{j,k}=|J_k|^{-1}\sum_n|I_n\cap J_k|p_{j,n}$,
+and similarly for $U$. Initial values are
+$\widehat p_{j,0}=p_j^{\rm init}$ and
+$\widehat U_{j,0}=\max\{p_j^{\rm init},\widehat U_{j,1}\}$.
+The one-hour ramp allowances $r_j^{\uparrow,\downarrow}$ give
+$d_{j,k}=\max\{r_j^\downarrow,\widehat U_{j,k-1}-\widehat U_{j,k}\}$,
+allowing forced reductions when availability falls. Reserve response uses
+the fraction $\tau=1/4$ (15 minutes), with requirement $\rho=0.03$.
+The underlying convex hydro flexibility and water opportunity curves are
+\[
+ \psi_{r,n}(h)=\frac{\kappa h^2}{2\bar H_{r,n}},\qquad
+ \Phi_r(E)=a_rE+\frac{\beta_E E^2}{2S_r^{\max}},\qquad
+ a_r=\beta_0+\beta_E(1-R_r^{\rm init}/S_r^{\max}).
+\]
+These are reduced-form aggregate costs, rather than individual hydro bids
+or official DECOMP future-cost cuts. The physical LP benchmark replaces
+$\psi$ and $\Phi$ by their convex piecewise-linear secants and minimizes
+\[
+ V_0(Y)=\frac{\zeta}{1000S}\min_{\mathcal F(Y)}
+ \left\{\sum_n\Delta_n\left[\sum_i c_i g_{i,n}
+       +\sum_r\psi^{\rm PL}_{r,n}(h_{r,n})\right]
+       +\sum_r\Phi_r^{\rm PL}(E_r)\right\}.
+\]
+The PL functions interpolate uniform grids on $[0,\bar H_{r,n}]$ and
+$[0,\bar E_r]$, using 800 hydro and 64 water segments. Each is represented
+by an epigraph above its affine segment lines, so the benchmark is an LP.
+Here costs $c_i,a_r,\kappa,\beta_E$ use R\$/MWh; the normalization
+converts optimized national expenditure into R\$/household, with the fixed
+price multiplier $\zeta$. Calibration and source resolution are described
+in Section~\ref{subsec:regional-operator-data}.
+
+\subsubsection{Marginal Operating Costs}
+
+At differentiable loads, interval marginal costs are
+$p^0_{r,n}=\Delta_n^{-1}\partial_{Y_{r,n}}V_0$ and are obtained from
+balance multipliers, including any demand-dependent reserve requirement.
+This follows the CMO sensitivity principle \citep{onscmohalfhour,boyd2004convex}.
+The LP value is piecewise linear and prices can jump or be nonunique at
+kinks. Its prices are not a reproduction of regulated PLD or retail tariffs.
+
+\subsubsection{Regularized Dispatch and Price Coupling}
+
+For MFG, VPP and BESS, evaluate the underlying convex
+hydro and water curves directly and add generation entropy and explicit
+logarithmic barriers to the finite operating bounds and inequality slacks:
+\begin{equation}
+ V_\varepsilon(Y)=\min_{x\in\operatorname{ri}\mathcal F(Y)}
+ \{C_{\rm hydrothermal}(x)+\mathcal E_\mu(x)+\mathcal L_\nu(x;Y)\}.
+ \label{eq:operator-value}
+\end{equation}
+Here $C_{\rm hydrothermal}$ is the objective above with the original
+$\psi,\Phi$ in place of their PL interpolants and the same normalization.
+Fixed zero-width variables and redundant constant inequalities are eliminated;
+$\operatorname{ri}$ denotes the resulting strict feasible domain.
+The entropy and barriers are mathematical regularizations; they are excluded
+from common physical costs. Appendix~\ref{app:operator-regularization} gives
+coordinates, weights and the full sensitivity calculation. Price distortion
+is checked against the richer LP at the same demand, separately from time
+and supply-segment refinement.
+
+Under the feasibility and KKT regularity conditions in
+Section~\ref{sec:theory}, the regularized dispatch has a unique optimizer
+and a smooth marginal-price vector on the interior load domain
+$\mathcal D$. Strict convexity alone does not establish this smoothness.
+Define
+\[
+p^\varepsilon(Y)=\nabla_\Delta V_\varepsilon(Y),\qquad
+p_{r,n}^\varepsilon(Y)=\frac{1}{\Delta_n}
+\frac{\partial V_\varepsilon}{\partial Y_{r,n}}(Y).
+\]
+To express this coupling in $H=L^2(0,T)$, equip $\R^{4N}$ with
+$\langle y,p\rangle_\Delta=\sum_{r,n}\Delta_n y_{r,n}p_{r,n}$.
+The bounded regional averaging map and its adjoint are
+\[
+ (MQ)_{r,n}=S w_r\Delta_n^{-1}\int_{I_n}Q(t)\,dt,
+ \qquad (M^*p)(t)=S\sum_r w_rp_{r,n},\quad t\in I_n,
+\]
+where $S=N_h/10^6$ converts kW/household into GW.
+On
+$\mathcal O=\{Q\in H:\bar L^{\rm oth}+MQ\in\mathcal D\}$, set
+\begin{equation}
+\begin{aligned}
+\mathcal C(Q)&=V_\varepsilon(\bar L^{\rm oth}+MQ),\\
+\mathcal R[Q]&=M^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)
+=\nabla_H\mathcal C(Q).
+\end{aligned}
+\label{eq:operator-price}
+\end{equation}
+The operator $\mathcal R:\mathcal O\to H$ takes the whole aggregate
+net-demand trajectory as input and returns a price path
+$r=\mathcal R[Q]$, evaluated at time $t$ as $r(t)$. Its derivative is
+\[
+D\mathcal R[Q]:H\to H,\qquad
+D\mathcal R[Q]=M^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
+\]
+where $\nabla_\Delta^2V_\varepsilon$ is the derivative of the weighted
+gradient. Reservoir scarcity couples interval prices, making this operator
+generally nonlocal in time.

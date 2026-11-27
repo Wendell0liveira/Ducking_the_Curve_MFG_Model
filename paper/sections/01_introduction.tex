@@ -1,0 +1,100 @@
+\section{Introduction}
+\label{sec:introduction}
+Solar power accounts for much of the recent growth in renewable capacity. In 2024,
+renewables added 585 GW of capacity worldwide, with solar alone accounting for
+452 GW \citep{irena2025capacity}. Distributed micro- and minigeneration (MMGD)
+has expanded rapidly in Brazil. In our calibration, ANEEL residential MMGD
+records imply that 3.63\% of households have photovoltaic (PV) systems, with
+18.66 GW of modeled residential PV capacity \citep{aneel2025mmgd}.
+With the growth of residential PV penetration, net load falls sharply during sunny hours, only to
+recover quickly in the evening, when solar output disappears and demand
+increases. This is the duck curve problem
+\citep{caiso2016duckcurve,denholm2015duckchart}, raising serious concerns for
+grid operators and possibly leading to grid instability or even curtailment.
+Therefore, one central question for the solar transition is not only how much
+energy is generated, but also how much flexibility is available to absorb it.
+
+The international response to this problem has relied on storage and
+coordination. California followed a grid-scale storage pathway, using BESS
+(Battery Energy Storage Systems), large batteries that absorb excess production
+and discharge during the evening ramp \citep{cec2025storage}. Australia, on the
+other hand, shifted weight toward residential batteries through programs such as
+Cheaper Home Batteries \citep{australia2025homebatteries} and VPPs (Virtual
+Power Plants), a centralized coordination infrastructure that benefits
+consumers while allowing the operator to use their distributed storage
+\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}.
+
+Both responses have worked as flexibility pathways, showing that added
+flexibility can in fact flatten the duck curve and facilitate the grid
+operator's work \citep{denholm2015duckchart,cec2025storage,aemo2021vpp}.
+However, they are only possible after large investments in direct projects, in
+the BESS case, or in aggregation infrastructure and smart metering, in the VPP
+case. In Brazil, there are some BESS-scale projects and pilots, but they are
+mostly at the utility level, involving large energy companies, industry, or
+isolated systems, and they are not a residential battery fleet with the specific
+goal of attenuating the duck curve at the residential level
+\citep{isa2025registro,neoenergia2026noronha,epe2026acrebess}.
+
+Brazilian residential battery adoption remains low in the period covered by the calibration \citep{epe2024redstorage,epe2025mmgdbatteries}.
+The most relevant existing mechanism is the Tarifa Branca program
+\citep{aneel2025tarifabranca}, which offers a time-of-use tariff for
+participating consumers. On November 9, 2026, ANEEL outlined a proposal to
+rename the tariff \emph{Tarifa Hora Certa} and phase in automatic enrollment,
+starting in April 2028 with eligible low-voltage consumers averaging at
+least 1,800~kWh per month \citep{aneel2026horacerta}.
+In principle, this could serve as an incentive for
+flexibility installation. However, the incentive design adopted when PV systems
+were being installed was the SCEE (Sistema de Compensacao de Energia Eletrica),
+which allowed consumers with PV systems to inject excess energy into the grid so
+that credits could compensate future consumption. In practice, the grid works as
+a virtual battery under this credit logic \citep{aneel2026mmgdexplicacao},
+meaning that there has been little real incentive to install physical batteries
+and create residential-level flexibility.
+
+Research on decentralized flexibility shows that broadcast prices can coordinate
+flexible loads \citep{depaola2018scheduling}, while common tariff windows can
+synchronize their response \citep{flath2016coordination}. In the mean field
+literature, the closest precedent is
+\citet{alasseur2020storage}, who formulate an extended MFG with common noise
+and obtain explicit solutions in a linear--quadratic setting. They prescribe
+prices through an inverse-demand function of instantaneous aggregate net
+demand and leave storage levels and charging/discharging rates unconstrained.
+We enforce battery energy and power bounds and derive prices from a regional
+hydrothermal dispatch operator that is nonlocal in time and responds to the
+full demand profile.
+\citet{gomes2023supply} obtain a tractable linear--quadratic price
+characterization through market clearing under random supply.
+\citet{babonneau2021dispatch} connect prosumer
+demand response to power dispatch, linking mean field decisions to system
+operation. Related work by \citet{hernandez2026investment} embeds
+network-constrained dispatch in stochastic renewable-investment planning.
+The dispatch-based coupling is particularly relevant in Brazil, where the
+marginal operating costs reported by the Operador Nacional do Sistema Eletrico
+(ONS) reflect constrained hydrothermal dispatch: reservoir availability,
+stored-water opportunity costs and regional interchanges influence the cost
+of serving additional demand \citep{onscmohalfhour,cepelcoupling}.
+
+We therefore ask how prices affect the operation of installed batteries.
+\begin{quote}
+\emph{How much of the duck-curve attenuation achievable by coordinated
+storage can Brazil recover through decentralized price signals?}
+\end{quote}
+
+We use a one-day model calibrated to Brazilian residential demand and
+solar generation. We derive the household price from the marginal cost
+of constrained regional hydrothermal dispatch and use the dispatch value
+to construct a convex potential for the equilibrium. Holding battery
+capacity fixed across mechanisms, we
+compare households facing a time-of-use tariff, households responding to an
+endogenous marginal-cost price, and coordinated storage benchmarks.
+
+\begin{samepage}
+Section~\ref{sec:models} introduces the mean field game (MFG), including
+household decisions, population dynamics and hydrothermal price formation.
+Section~\ref{sec:scenarios} defines the comparison mechanisms.
+Sections~\ref{sec:theory}--\ref{sec:results} present the theoretical
+results, numerical methods, calibration and simulations, respectively.
+Section~\ref{sec:conclusion} discusses what the findings imply for battery
+pricing, the limits of the comparison and directions for future work.
+\par
+\end{samepage}

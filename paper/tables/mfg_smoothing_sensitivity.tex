@@ -1,0 +1,20 @@
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Smoothing factor & Price MAE & Population bill & Type bill & Control RMS\\
+\midrule
+1 (former setting) & 0.165851 & 6.668 & 95.841 & 11.642\\
+$1/50$ & 0.003382 & 0.373 & 3.061 & 0.661\\
+$1/100$ & 0.001684 & 0.187 & 1.538 & 0.335\\
+$1/200$ (adopted) & 0.000842 & 0.093 & 0.775 & 0.169\\
+\bottomrule
+\end{tabular}
+\caption{Largest MFG discrepancies from the original-LP equilibrium across
+all five ownership levels. Every regularization coefficient is multiplied
+by the stated factor. Price MAE is the daily mean absolute error in
+R\$/kWh. Bill columns are percentages; the type denominator is the larger
+of R\$1/day and the absolute LP bill. Control RMS compares each type\textquotesingle s
+expected power curve and is expressed as a percentage of its power limit.
+All comparisons re-equilibrate households and dispatch at the same ownership level.}
+\label{tab:mfg-smoothing-sensitivity}
+\end{table}

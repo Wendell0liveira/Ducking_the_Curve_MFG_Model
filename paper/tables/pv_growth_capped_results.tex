@@ -1,0 +1,26 @@
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}
+\toprule
+PV share & Method & Common cost & Saving (\%) & Recovery (\%) & Max. ramp\\
+\midrule
+3.63\% & ToU & 3.2188 & 0.32 & 54.5 & 0.181\\
+ & MFG & 3.2193 & 0.31 & 48.6 & 0.180\\
+\addlinespace
+5\% & ToU & 3.1089 & 0.54 & 59.6 & 0.182\\
+ & MFG & 3.1094 & 0.53 & 56.4 & 0.180\\
+\addlinespace
+7.5\% & ToU & 2.9208 & 1.12 & 65.6 & 0.231\\
+ & MFG & 2.9211 & 1.11 & 67.4 & 0.181\\
+\addlinespace
+10\% & ToU & 2.7503 & 2.43 & 68.1 & 0.327\\
+ & MFG & 2.7491 & 2.48 & 74.3 & 0.182\\
+\bottomrule
+\end{tabular}
+\caption{ToU and MFG across PV shares at 25\% battery ownership among PV owners.
+Common cost is R\$/population household/day; saving is relative to the same
+PV share without batteries. Recovery is normalized against BMP at 25\%
+ownership for that PV share. Maximum ramp is the largest absolute adjacent
+five-minute net-demand change divided by $1/12$ hour, in kW/household/hour.}
+\label{tab:pv-growth-capped-results}
+\end{table}

@@ -1,0 +1,42 @@
+{
+  "reference_day": "2024-09-05",
+  "intervals": 1000,
+  "dt_hours": 0.024,
+  "units": "MW/MWh/BRL per 1000 equivalent households",
+  "energy_scale": 2.343584012798622e-06,
+  "power_scale": 4.504365781841158e-06,
+  "hydro_power_mw": 0.3908621924636624,
+  "thermal_capacities_mw": [
+    0.013145355452278963,
+    0.02964011428931894,
+    0.013121151245768166
+  ],
+  "thermal_costs_brl_mwh": [
+    126.1538462876921,
+    337.76932465933146,
+    1005.4977319989824
+  ],
+  "initial_hydro_storage_mwh": 276.5788515273834,
+  "hydro_storage_capacity_mwh": 492.8301720758638,
+  "inflow_mw": 0.0,
+  "water_knot_release_mwh": 2.3820657021297036,
+  "water_slopes_brl_mwh": [
+    303.9923921933983,
+    371.5462571252646
+  ],
+  "direct_hydro_cost_brl_mwh": 0,
+  "source": "C:\\Users\\wende\\Projeto MFG em energia\\Polished Project\\results\\simulations\\bess_25pct_pvowner\\bess_alpha2_pvowner25pct_trajectory.csv",
+  "source_sha256": "e67b6926ec7b483f9077a598706db69fd30cd802ca03cfdd26882a48d0fd1f08",
+  "source_column": "baseline_Q_kw_per_household",
+  "daily_no_bess_energy_kwh_per_household": 4.344694312185222,
+  "fitted_reference_water_value_brl_mwh": 337.76932465933146,
+  "water_slope_halfwidth_brl_mwh": 33.77693246593315,
+  "water_calibration": "Historical hydro energy sets future-cost kink; supporting water value inferred from conditional historical dispatch LP. Halfwidth=10% of median thermal-block cost is a sensitivity assumption.",
+  "price_multiplier": 2.9606004068267104,
+  "model_version": "unsmoothed_hydrothermal_lp_v1",
+  "normalized_units": "kW, kWh, BRL per household; marginal costs converted from BRL/MWh",
+  "scope": "Residential portfolio calibrated using one Brazilian reference-day generation mix; not a national dispatch replica",
+  "source_profile_intervals": 144,
+  "source_profile_sha256": "39f7b7b3f25cc183d0ee907514bbbfbfd06b22509b7a39eb0b788998402dfca7",
+  "profile_transfer": "Conservative interval averaging of the archived 144-interval input profiles; no extra observational resolution."
+}

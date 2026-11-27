@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "ownership": 20,
+  "checks": [
+    {
+      "method": "tou",
+      "balance_error": 2.1316282072803006e-14,
+      "cost_error": 4.440892098500626e-16,
+      "reserve_margin_gw": 1.6418544945068367
+    },
+    {
+      "method": "mfg",
+      "balance_error": 2.1316282072803006e-14,
+      "cost_error": 4.440892098500626e-16,
+      "reserve_margin_gw": 1.620738579301316
+    },
+    {
+      "method": "vpp",
+      "balance_error": 2.842170943040401e-14,
+      "cost_error": 0.0,
+      "reserve_margin_gw": 1.6399142745524506
+    },
+    {
+      "method": "bess",
+      "balance_error": 1.4921397450962104e-13,
+      "cost_error": 4.440892098500626e-16,
+      "reserve_margin_gw": 1.6989875295892118
+    },
+    {
+      "method": "bmp",
+      "balance_error": 2.1316282072803006e-14,
+      "cost_error": 0.0,
+      "reserve_margin_gw": 1.6966314671706955
+    }
+  ]
+}

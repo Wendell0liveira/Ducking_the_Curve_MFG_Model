@@ -1,0 +1,549 @@
+{
+  "model_version": "sin_conditional_dispatch_v2",
+  "households": 82682000,
+  "training_dates": [
+    "2024-09-01",
+    "2024-09-02",
+    "2024-09-03",
+    "2024-09-04",
+    "2024-09-05",
+    "2024-09-06",
+    "2024-09-07",
+    "2024-09-08",
+    "2024-09-09",
+    "2024-09-10",
+    "2024-09-11",
+    "2024-09-12",
+    "2024-09-13",
+    "2024-09-14",
+    "2024-09-15",
+    "2024-09-16",
+    "2024-09-17",
+    "2024-09-18",
+    "2024-09-19",
+    "2024-09-20"
+  ],
+  "holdout_dates": [
+    "2024-09-21",
+    "2024-09-22",
+    "2024-09-23",
+    "2024-09-24",
+    "2024-09-25",
+    "2024-09-26",
+    "2024-09-27",
+    "2024-09-28",
+    "2024-09-29",
+    "2024-09-30"
+  ],
+  "reference_day": "2024-09-05",
+  "coefficients": {
+    "intercept_brl_mwh": 0.0,
+    "hydro_utilization_brl_mwh": 479.59014624727286,
+    "reservoir_depletion_brl_mwh": 260.44050373795847
+  },
+  "fit_rmse_brl_mwh": 56.303660294227704,
+  "fit_design_condition_number": 71.78339447252456,
+  "hydro_envelope": {
+    "minimum_mw": 21158.945676,
+    "ramp_up_mw_h": 12206.817699999998,
+    "ramp_down_mw_h": 6680.448500000003
+  },
+  "plants": [
+    {
+      "ons_id": "AMAA",
+      "plant": "Aparecida",
+      "fuel": "GAS",
+      "minimum_mw": 19.625742000000002,
+      "ramp_up_mw_h": 35.3045,
+      "ramp_down_mw_h": 32.181599999999996,
+      "training_generation_mwh": 29034.404
+    },
+    {
+      "ons_id": "AMCM",
+      "plant": "Mau\u00e1 3",
+      "fuel": "GAS",
+      "minimum_mw": 457.751538,
+      "ramp_up_mw_h": 21.26410000000002,
+      "ramp_down_mw_h": 92.65850000000002,
+      "training_generation_mwh": 253494.57799999998
+    },
+    {
+      "ons_id": "BAUGD",
+      "plant": "Global II",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 62.489900000000006,
+      "ramp_down_mw_h": 83.30190000000002,
+      "training_generation_mwh": 10631.062
+    },
+    {
+      "ons_id": "BAUGU",
+      "plant": "Global I",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 62.102700000000006,
+      "ramp_down_mw_h": 83.5593,
+      "training_generation_mwh": 10871.905999999999
+    },
+    {
+      "ons_id": "BAUTCA",
+      "plant": "ERB Candeias",
+      "fuel": "BIOMASSA",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 3.6201,
+      "ramp_down_mw_h": 6.011500000000001,
+      "training_generation_mwh": 1667.2889999999998
+    },
+    {
+      "ons_id": "CEUTPC",
+      "plant": "Porto do Pec\u00e9m I",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 172.69890000000004,
+      "ramp_down_mw_h": 150.25339999999994,
+      "training_generation_mwh": 142072.59900000002
+    },
+    {
+      "ons_id": "CEUTPD",
+      "plant": "Porto do Pec\u00e9m II",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 125.48800000000001,
+      "ramp_down_mw_h": 168.16140000000001,
+      "training_generation_mwh": 78024.796
+    },
+    {
+      "ons_id": "ESUTEV",
+      "plant": "Viana",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 100.11540000000001,
+      "ramp_down_mw_h": 135.10750000000002,
+      "training_generation_mwh": 4448.33
+    },
+    {
+      "ons_id": "MAGM1",
+      "plant": "Geramar I",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 107.58770000000003,
+      "ramp_down_mw_h": 115.7035,
+      "training_generation_mwh": 14958.915
+    },
+    {
+      "ons_id": "MAGM2",
+      "plant": "Geramar II",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 107.50190000000002,
+      "ramp_down_mw_h": 116.09070000000001,
+      "training_generation_mwh": 14925.165
+    },
+    {
+      "ons_id": "MAUTM3",
+      "plant": "Maranh\u00e3o III",
+      "fuel": "GAS",
+      "minimum_mw": 409.41414000000003,
+      "ramp_up_mw_h": 18.921100000000024,
+      "ramp_down_mw_h": 12.890899999999995,
+      "training_generation_mwh": 236333.03600000002
+    },
+    {
+      "ons_id": "MAUTM4",
+      "plant": "Maranh\u00e3o IV",
+      "fuel": "GAS",
+      "minimum_mw": 187.120629,
+      "ramp_up_mw_h": 123.64549999999998,
+      "ramp_down_mw_h": 154.6336,
+      "training_generation_mwh": 149585.757
+    },
+    {
+      "ons_id": "MAUTM5",
+      "plant": "Maranh\u00e3o V",
+      "fuel": "GAS",
+      "minimum_mw": 188.718948,
+      "ramp_up_mw_h": 90.36500000000001,
+      "ramp_down_mw_h": 121.86460000000001,
+      "training_generation_mwh": 152034.609
+    },
+    {
+      "ons_id": "MAUTNV",
+      "plant": "MC2 Nova Ven\u00e9cia 2",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 162.1301,
+      "ramp_down_mw_h": 172.06310000000005,
+      "training_generation_mwh": 68653.54000000001
+    },
+    {
+      "ons_id": "MAUTP4",
+      "plant": "Parna\u00edba IV",
+      "fuel": "GAS",
+      "minimum_mw": 18.806805,
+      "ramp_up_mw_h": 16.739800000000006,
+      "ramp_down_mw_h": 16.539600000000004,
+      "training_generation_mwh": 23892.334000000003
+    },
+    {
+      "ons_id": "MAUTP5",
+      "plant": "Parna\u00edba V",
+      "fuel": "GAS",
+      "minimum_mw": 261.89962199999997,
+      "ramp_up_mw_h": 87.26630000000003,
+      "ramp_down_mw_h": 98.58859999999999,
+      "training_generation_mwh": 172088.387
+    },
+    {
+      "ons_id": "MAUTPI",
+      "plant": "Porto do Itaqui",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 128.2589,
+      "ramp_down_mw_h": 279.0403,
+      "training_generation_mwh": 45947.872
+    },
+    {
+      "ons_id": "MGUTJF",
+      "plant": "Juiz de Fora",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 83.71000000000002,
+      "ramp_down_mw_h": 93.1579,
+      "training_generation_mwh": 6185.648999999999
+    },
+    {
+      "ons_id": "MSUTLG",
+      "plant": "Tr\u00eas Lagoas",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 79.6444,
+      "ramp_down_mw_h": 247.984,
+      "training_generation_mwh": 28339.924
+    },
+    {
+      "ons_id": "MSUTOP",
+      "plant": "On\u00e7a Pintada",
+      "fuel": "BIOMASSA",
+      "minimum_mw": 27.059211,
+      "ramp_up_mw_h": 31.160800000000005,
+      "ramp_down_mw_h": 41.3237,
+      "training_generation_mwh": 23824.016000000003
+    },
+    {
+      "ons_id": "PEUTCB",
+      "plant": "Termocabo",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 1.0939500000000002,
+      "ramp_down_mw_h": 1.0939500000000002,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "PEUTPT",
+      "plant": "Pernambuco III",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 4.41738,
+      "ramp_down_mw_h": 4.41738,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "PEUTSD",
+      "plant": "Suape II",
+      "fuel": "OLEOCOMBUSTIVEL",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 7.86005,
+      "ramp_down_mw_h": 7.86005,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "PRUFRA",
+      "plant": "Figueira",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 0.0,
+      "ramp_down_mw_h": -0.0,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "RJCSA",
+      "plant": "Do Atl\u00e2ntico",
+      "fuel": "RESIDUOSINDUSTRIAIS",
+      "minimum_mw": 141.59500200000002,
+      "ramp_up_mw_h": 91.7301,
+      "ramp_down_mw_h": 112.101,
+      "training_generation_mwh": 118814.47899999999
+    },
+    {
+      "ons_id": "RJGNA1",
+      "plant": "GNA I",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 707.2791000000001,
+      "ramp_down_mw_h": 947.7633000000002,
+      "training_generation_mwh": 386424.146
+    },
+    {
+      "ons_id": "RJKR13",
+      "plant": "Karkey 013",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 209.90090000000004,
+      "ramp_down_mw_h": 187.91740000000001,
+      "training_generation_mwh": 36767.708
+    },
+    {
+      "ons_id": "RJKR19",
+      "plant": "Karkey 019",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 87.6678,
+      "ramp_down_mw_h": 90.73460000000001,
+      "training_generation_mwh": 10456.918000000001
+    },
+    {
+      "ons_id": "RJMAE",
+      "plant": "Marlim Azul",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 323.15469999999993,
+      "ramp_down_mw_h": 397.9096,
+      "training_generation_mwh": 238270.66700000002
+    },
+    {
+      "ons_id": "RJPSD1",
+      "plant": "Porsud I",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 91.6828,
+      "ramp_down_mw_h": 90.22090000000001,
+      "training_generation_mwh": 9227.677
+    },
+    {
+      "ons_id": "RJPSD2",
+      "plant": "Porsud II",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 61.327200000000005,
+      "ramp_down_mw_h": 60.33830000000001,
+      "training_generation_mwh": 6173.65
+    },
+    {
+      "ons_id": "RJUSRP",
+      "plant": "Serop\u00e9dica",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 192.00500000000002,
+      "ramp_down_mw_h": 324.55499999999995,
+      "training_generation_mwh": 35792.573000000004
+    },
+    {
+      "ons_id": "RJUSSC",
+      "plant": "Santa Cruz",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 166.64230000000003,
+      "ramp_down_mw_h": 259.3371,
+      "training_generation_mwh": 26306.193
+    },
+    {
+      "ons_id": "RJUTBF",
+      "plant": "Baixada Fluminense",
+      "fuel": "GAS",
+      "minimum_mw": 220.49648100000002,
+      "ramp_up_mw_h": 207.438,
+      "ramp_down_mw_h": 254.10000000000002,
+      "training_generation_mwh": 219590.23799999998
+    },
+    {
+      "ons_id": "RJUTRI",
+      "plant": "Termorio",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 183.02570000000003,
+      "ramp_down_mw_h": 498.4419,
+      "training_generation_mwh": 199915.90500000003
+    },
+    {
+      "ons_id": "RSUSSE",
+      "plant": "S\u00e3o Sep\u00e9",
+      "fuel": "BIOMASSA",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 4.224,
+      "ramp_down_mw_h": 4.3967,
+      "training_generation_mwh": 1439.696
+    },
+    {
+      "ons_id": "RSUTEC",
+      "plant": "Candiota III",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 0.0,
+      "ramp_down_mw_h": -0.0,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "RSUTPS",
+      "plant": "Pampa Sul",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 4.733636613860001,
+      "ramp_down_mw_h": 141.9308,
+      "training_generation_mwh": 718.3299999999999
+    },
+    {
+      "ons_id": "SCUTLB",
+      "plant": "Jorge Lacerda III",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 53.30819999999999,
+      "ramp_down_mw_h": 24.93700000000002,
+      "training_generation_mwh": 83558.615
+    },
+    {
+      "ons_id": "SCUTLC",
+      "plant": "Jorge Lacerda IV",
+      "fuel": "CARVAO",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 140.44250000000002,
+      "ramp_down_mw_h": 220.88660000000004,
+      "training_generation_mwh": 138010.782
+    },
+    {
+      "ons_id": "SEUPS1",
+      "plant": "Porto de Sergipe I",
+      "fuel": "GAS",
+      "minimum_mw": 0.0,
+      "ramp_up_mw_h": 34.033362000000004,
+      "ramp_down_mw_h": 34.033362000000004,
+      "training_generation_mwh": 0.0
+    },
+    {
+      "ons_id": "SPUCBT",
+      "plant": "Cubat\u00e3o",
+      "fuel": "GAS",
+      "minimum_mw": 99.830106,
+      "ramp_up_mw_h": 103.66070000000002,
+      "ramp_down_mw_h": 90.00529999999999,
+      "training_generation_mwh": 70728.994
+    }
+  ],
+  "hydro_segments": 40,
+  "reserve_fraction": 0.03,
+  "reserve_response_hours": 0.25,
+  "reserve_status": "Scenario assumption; 3% demand deliverable within 15 min, not an ONS-calibrated requirement",
+  "price_multiplier": 1.0,
+  "price_units": "BRL/MWh wholesale; divide by 1000 for BRL/kWh",
+  "identification": "Nonnegative hourly CMO regression on hydro utilization and prior-day reservoir depletion; reduced-form opportunity/flexibility cost, not a DECOMP future-cost function",
+  "operating_envelopes": "Training 1st percentile times 0.9 for minima; max observed positive/negative ramp times 1.1; thermal floor on ramp rate is 2% of maximum training capacity per hour",
+  "validation_scope": "Conditional replay: same-day availability, renewables, weekly CVU and uncosted thermal residual are exogenous observed inputs. Prior-hour dispatch initializes ramps. No forecast accuracy claim.",
+  "source_manifest": [
+    {
+      "key": "balance",
+      "dataset": "https://dados.ons.org.br/dataset/balanco-energia-subsistema",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2024.csv",
+      "resource_name": "Balanco_de_Energia_Subsistema-2024",
+      "file": "balance.csv",
+      "bytes": 4569407,
+      "sha256": "cb63c58aa9b0d45e5099471e6c91da3147dd511f2f9950f129f92a4354ca62bb",
+      "retrieved_utc": "2026-09-30T22:30:35.158141+00:00"
+    },
+    {
+      "key": "cvu",
+      "dataset": "https://dados.ons.org.br/dataset/cvu-usitermica",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cvu_usitermica_se/CVU_USINA_TERMICA_2024.csv",
+      "resource_name": "CVU-UsinaTermica-2024",
+      "file": "cvu.csv",
+      "bytes": 456603,
+      "sha256": "b943c92d2796afcc7434c6bfe99749e37b0fc1c0cd3d35fff5762cc0b0f1a934",
+      "retrieved_utc": "2026-09-30T22:30:35.158141+00:00"
+    },
+    {
+      "key": "cmo",
+      "dataset": "https://dados.ons.org.br/dataset/cmo-semi-horario",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2024.csv",
+      "resource_name": "CMO_Semi_Horario-2024",
+      "file": "cmo.csv",
+      "bytes": 2420627,
+      "sha256": "73a6e3a792e148d9b2b5022a72a629fa94745d9d3bcee3382bb252d9641d8a44",
+      "retrieved_utc": "2026-09-30T22:30:35.163350+00:00"
+    },
+    {
+      "key": "availability",
+      "dataset": "https://dados.ons.org.br/dataset/disponibilidade_usina",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/disponibilidade_usina_ho/DISPONIBILIDADE_USINA_2024_09.csv",
+      "resource_name": "Disponibilidade_Usina-2024-09",
+      "file": "availability.csv",
+      "bytes": 24726709,
+      "sha256": "da332a89e71cf562a25132474ad404110948946e3a4306e2869f120b30dc0ba2",
+      "retrieved_utc": "2026-09-30T22:30:35.195197+00:00"
+    },
+    {
+      "key": "storage",
+      "dataset": "https://dados.ons.org.br/dataset/ear-diario-por-ree-reservatorio-equivalente-de-energia",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_ree_di/EAR_DIARIO_REE_2024.csv",
+      "resource_name": "EAR_Diario_por_REE-2024",
+      "file": "storage.csv",
+      "bytes": 183355,
+      "sha256": "f612037f98cffa7e463f522d746cc4ec145c578540543692af2612e315b0800c",
+      "retrieved_utc": "2026-09-30T22:30:35.195197+00:00"
+    },
+    {
+      "key": "generation",
+      "dataset": "https://dados.ons.org.br/dataset/geracao-usina-2",
+      "resource_url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_09.csv",
+      "resource_name": "Geracao_Usina_2-2024-09",
+      "file": "generation.csv",
+      "bytes": 65749753,
+      "sha256": "9b3c46eada5fc6b77b5860fb9a6dd152eff2378c1c48a18b602f9abb6c90793d",
+      "retrieved_utc": "2026-09-30T22:30:57.247043+00:00"
+    }
+  ],
+  "processed_reference_sha256": "531431eaf57516dfb1e036fbbfca10e7aa7d490e4b3c635b60000b50374cdd16",
+  "missing_generation_rows": 720,
+  "missing_availability_rows": 0,
+  "missing_data_policy": "Only complete training plants enter the flexible basket; missing readings are not interpreted as zero; aggregate remaining thermal production is the observed fixed residual",
+  "thermal_schedule_penalty_candidate_brl_mwh": 1600.0,
+  "thermal_schedule_penalty_brl_mwh": 0.0,
+  "thermal_schedule_identification": "Discrete training-only minimum of normalized absolute plant-generation error on days 2--20; prior-day hourly output is the schedule proxy, not a known future commitment; effective adjustment cost, not measured startup cost",
+  "schedule_penalty_at_search_boundary": true,
+  "schedule_penalty_status": "Upper-bound fit rejected as an identified cost; candidate retained only as commitment-proxy sensitivity",
+  "schedule_penalty_fit": [
+    {
+      "schedule_penalty_brl_mwh": 0.0,
+      "training_plant_normalized_absolute_error": 0.3269459626123714
+    },
+    {
+      "schedule_penalty_brl_mwh": 10.0,
+      "training_plant_normalized_absolute_error": 0.30438226438599236
+    },
+    {
+      "schedule_penalty_brl_mwh": 25.0,
+      "training_plant_normalized_absolute_error": 0.2817828795263722
+    },
+    {
+      "schedule_penalty_brl_mwh": 50.0,
+      "training_plant_normalized_absolute_error": 0.25831760130792614
+    },
+    {
+      "schedule_penalty_brl_mwh": 100.0,
+      "training_plant_normalized_absolute_error": 0.19981190221910258
+    },
+    {
+      "schedule_penalty_brl_mwh": 200.0,
+      "training_plant_normalized_absolute_error": 0.19103003096965004
+    },
+    {
+      "schedule_penalty_brl_mwh": 400.0,
+      "training_plant_normalized_absolute_error": 0.18536646215965716
+    },
+    {
+      "schedule_penalty_brl_mwh": 800.0,
+      "training_plant_normalized_absolute_error": 0.15859881830227965
+    },
+    {
+      "schedule_penalty_brl_mwh": 1600.0,
+      "training_plant_normalized_absolute_error": 0.15530096875965763
+    }
+  ]
+}

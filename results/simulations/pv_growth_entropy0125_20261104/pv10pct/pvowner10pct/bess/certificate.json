@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "objective": "same smooth-dispatch physical cost plus 0.003 R$/kWh throughput",
+  "global_optimality_claim": false,
+  "linear_oracle_gap": 1.8043403576806227e-11,
+  "derivative_fd": -0.0005880552976122999,
+  "derivative_analytic": -0.0005878143519075143,
+  "derivative_absolute_error": 2.4094570478562505e-07,
+  "derivative_checks": [
+    {
+      "epsilon": 0.005,
+      "finite_difference": -0.000584180838503201,
+      "analytic": -0.0005878143519075143,
+      "error": 3.6335134043132683e-06
+    },
+    {
+      "epsilon": 0.0025,
+      "finite_difference": -0.0005799511271220581,
+      "analytic": -0.0005878143519075143,
+      "error": 7.863224785456188e-06
+    },
+    {
+      "epsilon": 0.00125,
+      "finite_difference": -0.0005789741175377117,
+      "analytic": -0.0005878143519075143,
+      "error": 8.840234369802621e-06
+    },
+    {
+      "epsilon": 0.000625,
+      "finite_difference": -0.0005833967311019705,
+      "analytic": -0.0005878143519075143,
+      "error": 4.41762080554374e-06
+    },
+    {
+      "epsilon": 0.0003125,
+      "finite_difference": -0.0005908845039925836,
+      "analytic": -0.0005878143519075143,
+      "error": 3.070152085069347e-06
+    },
+    {
+      "epsilon": 0.00015625,
+      "finite_difference": -0.0005931477531362361,
+      "analytic": -0.0005878143519075143,
+      "error": 5.3334012287218485e-06
+    },
+    {
+      "epsilon": 7.8125e-05,
+      "finite_difference": -0.0005906597124294422,
+      "analytic": -0.0005878143519075143,
+      "error": 2.845360521927867e-06
+    },
+    {
+      "epsilon": 3.90625e-05,
+      "finite_difference": -0.0005887181089292426,
+      "analytic": -0.0005878143519075143,
+      "error": 9.037570217283047e-07
+    },
+    {
+      "epsilon": 1.953125e-05,
+      "finite_difference": -0.0005880552976122999,
+      "analytic": -0.0005878143519075143,
+      "error": 2.4094570478562505e-07
+    }
+  ],
+  "storage_error": 1.8909637922705408e-17,
+  "operator_balance": 7.216449660063518e-16,
+  "operator_stationarity": 1.7070870064750387e-10,
+  "reserve_margin_gw": 1.7139941778693748,
+  "initial_storage": 0.0,
+  "terminal_constraint": "free in [0,E], zero terminal value",
+  "control_steps": 1000,
+  "operator_steps": 288,
+  "reporting_minutes": 5,
+  "entropy": 0.0125,
+  "barrier": 5e-09,
+  "dominates_saved_mfg_vpp": true
+}

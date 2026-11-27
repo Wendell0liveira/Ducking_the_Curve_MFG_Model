@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+checks/
+reruns/
+results/diagnostics/
+*.lock
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz

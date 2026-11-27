@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "cases": 25,
+  "feasible_cases": 11,
+  "interpretation": "Physical feasibility only; no operating-cost or equilibrium claim",
+  "configuration_signature": "d77399569e71cef6359b1a477e7e4ff9c6d9d83a883e2b1227dd16949c45e58b"
+}

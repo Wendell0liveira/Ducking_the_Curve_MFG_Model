@@ -1,0 +1,208 @@
+\section{Numerical Methods}
+\label{sec:numerics}
+
+\subsection{Time, State, and Control Discretization}
+\label{subsec:numerical-grids}
+
+All computations are carried out on the one-day horizon \(T=24\). The household
+HJB problems use a uniform time grid
+\[
+  0=t_0<t_1<\cdots<t_{N_t}=T,
+  \qquad
+  \Delta t=t_{n+1}-t_n,
+\]
+and state grids for battery charge and underlying demand,
+\[
+  b_i\in[0,E_k],
+  \qquad
+  d_j\in[d_{\min},d_{\max}].
+\]
+Controls are always taken from the fixed interval \(u\in[-1,1]\). The battery
+constraint enters through the projected one-step dynamics
+\[
+  \psi_{k,i}^n(u)
+  =
+  \frac{
+    \Pi_{[0,E_k]}\!\left(b_i+P_k u\,\Delta t\right)-b_i
+  }{\Delta t},
+\]
+which is the discrete counterpart of the saturated battery vector field in
+Section~\ref{sec:models}.
+\subsection{Semi-Lagrangian HJB Solver}
+\label{subsec:semi-lagrangian-solver}
+
+For a fixed signal \(r(t)\), the private HJB is solved backward in time with a
+stochastic semi-Lagrangian dynamic-programming update. The multiplicative
+demand diffusion is represented by two moment-matched branches. At time
+\(t_n\) and demand node \(d_j\),
+\[
+  d_{j,\pm}^{\,n}
+  =
+  d_j
+  \exp\!\left[
+    \left(a_L(t_n)-\frac{1}{2}\sigma_D^2\right)\Delta t
+    \pm
+    \sigma_D\sqrt{\Delta t}
+  \right].
+\]
+For a candidate control \(u\), the next battery state is
+\[
+  b_i^+(u)
+  =
+  b_i+\psi_{k,i}^n(u)\Delta t
+  =
+  \Pi_{[0,E_k]}\!\left(b_i+P_k u\,\Delta t\right).
+\]
+Let \(I_h[V^{r,n+1}]\) denote bilinear interpolation of the next-time value
+function on the \((b,d)\)-grid. The discrete Bellman update is
+\[
+\begin{aligned}
+  V_{k,i,j}^{r,n}
+  =
+  \min_{u\in[-1,1]}
+  \Bigl\{
+    &\Delta t\,
+    \ell_k(t_n,b_i,d_j,u;r(t_n)) \\
+    &+\frac{1}{2}
+    I_h[V_k^{r,n+1}]\!\left(b_i^+(u),d_{j,+}^{\,n}\right)
+    +
+    \frac{1}{2}
+    I_h[V_k^{r,n+1}]\!\left(b_i^+(u),d_{j,-}^{\,n}\right)
+  \Bigr\}.
+\end{aligned}
+\]
+In this discrete cost, $q_k=d_j-G_k(t_n)+\psi_{k,i}^n(u)$ is the
+realized one-step exchange. The terminal condition is \(V_k^{r,N_t}=0\). The minimizing control is stored as
+a feedback table $u_{k,i,j}^{r,n}$. On each reachable storage interpolation
+segment, the expected continuation is affine in battery power $z$. With
+segment slope $s$, the exact segment minimizer is
+\[
+ z=\Pi_{\mathrm{segment}\cap\mathrm{viable}}
+ \left[-\frac{S_{c_{\rm bat}}(r(t_n)+\gamma_k(d_j-G_k(t_n))+s)}
+ {\gamma_k}\right].
+\]
+Here $S_c(x)=\operatorname{sgn}(x)\max\{|x|-c,0\}$ denotes soft thresholding.
+The production solver checks all reachable segments and retains the smallest
+Bellman value, including endpoints. This is exact for the piecewise-linear
+continuation and piecewise-quadratic running cost; it does not assume a
+globally unimodal interpolant. Positive interpolation weights preserve the
+monotone semi-Lagrangian update \citep{barles1991convergence}.
+
+\subsection{Forward Population Simulation}
+\label{subsec:forward-population-simulation}
+
+For the penetration sweep, the population law is propagated by the transpose
+of the Bellman transition matrix. Its two demand branches and bilinear
+interpolation weights are the same as those used in the backward solve.
+Writing this stochastic matrix as $P_k^n(u_k)$, the forward update is
+\[
+ m_k^{u,n+1}=P_k^n(u_k)^\top m_k^{u,n},\qquad
+ Q_n^u=\sum_k\pi_k\sum_{i,j}m_{k,i,j}^{u,n}q_{k,i,j}^{u,n}.
+\]
+Here $q_{k,i,j}^{u,n}=d_j-G_k(t_n)+\psi_{k,i}^n(u_k^n(b_i,d_j))$.
+The calibrated clipped-lognormal initial laws are integrated onto the demand
+grid using linear interpolation weights. Owners and nonowners within a PV
+type share the same initial law. This keeps exogenous demand identical when
+penetration changes and makes the forward expected cost consistent with the
+discrete HJB value. 
+
+\subsection{ToU and MFG Computation}
+\label{subsec:numerical-mfg}
+
+The ToU case is the simplest HJB computation. The tariff
+\(r^{\mathrm{ToU}}(t)\) is fixed first, one HJB is solved for each controllable
+type, and the resulting feedbacks are simulated forward once. No aggregate
+fixed point is involved.
+
+A fresh HJB and forward response are computed at every price iteration.
+The household grid has 141 nodes in each state dimension and 1,000 time intervals.
+Demand averaging and
+the price projection are weighted adjoints, including when grids differ.
+
+For MFG, a trial price path produces a fresh household response and a
+new regional dispatch price. Limited-memory Anderson updates accelerate
+this signal iteration. The economic fixed point is
+$r=\mathcal R[Q^r]$.
+Convergence is checked against the actual unrelaxed residual, rather than
+against the size of the accelerated update.
+
+\subsection{Dispatch Sensitivities and VPP Computation}
+\label{subsec:numerical-vpp-mfc}
+The regional dispatch is solved using dimensionless generation coordinates
+and positive operating slacks. Write its equality system as
+$A x=b_0+Dq$ and its smooth strictly convex objective as $G(x)$, where $q$
+is the vector of household interval exchanges. Generation entropy, bounds,
+ramps, flows, reserves and all reservoir couplings are retained.
+With $H=\nabla^2G(x)$, implicit KKT differentiation gives
+\[
+ \begin{pmatrix}H&-A^T\\ A&0\end{pmatrix}
+ \begin{pmatrix}\dd x\\ \dd\lambda\end{pmatrix}
+ =\begin{pmatrix}0\\D\,\dd q\end{pmatrix},\qquad
+ p=\Delta^{-1}D^T\lambda.
+\]
+Thus the price Jacobian is
+$J=\Delta^{-1}D^T(AH^{-1}A^T)^{-1}D$.
+Sparse solves and residual refinement evaluate Jacobian actions without
+forming a dense time-by-time matrix. Prices and the aggregate-bill derivative are checked
+by independently resolving perturbed demand trajectories.
+
+The VPP household oracle uses
+$\Lambda[Q]=\mathcal R[Q]+D\mathcal R[Q]^*Q$.
+Starting from the MFG policy, a constrained correction uses the same coupled
+dispatch sensitivities and minimizes
+the same aggregate-bill objective over weights of complete feasible policies,
+adding fresh household responses until the full first-order gap passes.
+Demand steps are bounded and recentered during each correction; the final
+fresh-oracle gap is checked without this step restriction.
+Each mixture assigns one complete policy for the day; it does not average
+feedback tables. With final response $(F,Q)$ and a fresh oracle response
+$(\widehat F,\widehat Q)$ at the recomputed signal, the first-order gap is
+\[
+ g=F-\widehat F+\langle\Lambda[Q],Q-\widehat Q\rangle.
+\]
+VPP requires $g\le10^{-8}$ R\$/household, with numerical nonnegativity
+checked. MFG requires actual price residuals below
+$10^{-6}$ R\$/kWh and a fresh-response gap check. Dispatch KKT residuals,
+power balance and storage accounting are checked separately.
+These are finite-grid consistency and stationarity tests, not a theorem
+that Anderson iteration converges or a certificate of global VPP optimality.
+The richer LP is evaluated at the same final demands to quantify remaining
+price and physical-cost distortion.
+
+\subsection{BESS and BMP Computation}
+\label{subsec:numerical-bess-planner}
+
+BESS minimizes common cost over continuous storage schedules on the
+shared control grid, with linear dynamics and energy and power bounds.
+For each trial demand we solve the regularized dispatch problem.
+Implicit differentiation of its KKT system gives the physical-cost gradient
+\[
+ \nabla_q C_{\rm phys}(x_\varepsilon(q))
+ =D^T(AH^{-1}A^T)^{-1}AH^{-1}\nabla_x C_{\rm phys}.
+\]
+Sequential quadratic models and a cost line search update the schedule;
+absolute-power variables represent the common throughput cost. A separate
+linear storage oracle minimizes the final objective's linearization over
+the full feasible storage set. Its gap must be below $10^{-8}$
+R\$/household/day. This certifies finite-grid first-order stationarity,
+not global optimality of the composed physical-cost objective.
+Physical-cost derivatives are also checked by centered demand perturbations.
+
+For BMP, introducing absolute-power variables gives a convex quadratic
+program. The sweep solves this program directly with linear storage
+dynamics, power and energy bounds, and zero initial and terminal storage.
+Its shape terms use the common five-minute averages of the finer control-grid
+net demand, with the same averaging operator used in reporting.
+Primal-dual residuals
+and physical feasibility are checked independently.
+
+\subsection{Numerical Validation}
+\label{subsec:numerical-validation}
+
+We check the Bellman minimizer against dense control scans and
+golden-section searches, including at empty and full batteries and with
+nonconvex continuation values. For owners and nonowners, we verify that
+the forward solver conserves probability, respects the battery energy
+balance and reproduces the expected cost from the backward recursion.
+Appendix~\ref{app:results-validation} reports the finite-grid residuals,
+optimality gaps and independent dispatch checks.

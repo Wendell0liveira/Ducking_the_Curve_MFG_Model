@@ -1,0 +1,2086 @@
+\documentclass[11pt]{article}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{arxiv}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+
+\graphicspath{{../../paper/figures/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Ducking the Curve: A Mean Field Game Model for Household Battery Incentives in Brazil's Solar Transition}
+\author{Wendell Oliveira\\Escola de Matematica Aplicada, Fundacao Getulio Vargas}
+\date{\today}
+\runningtitle{Ducking the Curve}
+% Set the final public repository URL here before publication.
+\newcommand{\repositoryurl}{}
+\newcommand{\emptyrepositoryurl}{}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study household battery incentives in Brazil through a mean field game
+whose electricity price derives from constrained regional hydrothermal
+dispatch calibrated with data from Brazil's system operator (ONS).
+Households schedule their batteries
+independently in response to the marginal cost of serving aggregate demand
+as rooftop solar and battery adoption increase. Using the regularized
+dispatch value as the interaction term in a convex potential, we establish
+existence and uniqueness of equilibrium under the stated assumptions.
+We compare duck-curve attenuation and operating costs with those under
+a time-of-use tariff and centralized storage control. On the modeled day,
+both pricing schemes shift solar energy to hours of higher demand. Under
+the time-of-use tariff, households change battery power at the same hours,
+and at high adoption this synchronization can raise operating costs above
+the no-storage baseline. Marginal-cost pricing spreads the response over
+time. At the calibrated solar adoption rate of 3.63\%, with batteries in
+every solar household, decentralized operation achieves 71.1\% of the
+duck-curve shape improvement delivered by the benchmark planner and
+92.6\% of the operating-cost saving achieved by centralized storage,
+with aggregate energy and power matched across mechanisms.
+\end{abstract}
+
+\begin{keywords}
+mean field games; stochastic control; distributed solar; battery storage; tariff design; duck curve; Brazil
+\end{keywords}
+
+\section{Introduction}
+\label{sec:introduction}
+Solar power accounts for much of the recent growth in renewable capacity. In 2024,
+renewables added 585 GW of capacity worldwide, with solar alone accounting for
+452 GW \citep{irena2025capacity}. Distributed micro- and minigeneration (MMGD)
+has expanded rapidly in Brazil. In our calibration, ANEEL residential MMGD
+records imply that 3.63\% of households have photovoltaic (PV) systems, with
+18.66 GW of modeled residential PV capacity \citep{aneel2025mmgd}.
+With the growth of residential PV penetration, net load falls sharply during sunny hours, only to
+recover quickly in the evening, when solar output disappears and demand
+increases. This is the duck curve problem
+\citep{caiso2016duckcurve,denholm2015duckchart}, raising serious concerns for
+grid operators and possibly leading to grid instability or even curtailment.
+Therefore, one central question for the solar transition is not only how much
+energy is generated, but also how much flexibility is available to absorb it.
+
+The international response to this problem has relied on storage and
+coordination. California followed a grid-scale storage pathway, using BESS
+(Battery Energy Storage Systems), large batteries that absorb excess production
+and discharge during the evening ramp \citep{cec2025storage}. Australia, on the
+other hand, shifted weight toward residential batteries through programs such as
+Cheaper Home Batteries \citep{australia2025homebatteries} and VPPs (Virtual
+Power Plants), a centralized coordination infrastructure that benefits
+consumers while allowing the operator to use their distributed storage
+\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}.
+
+Both responses have worked as flexibility pathways, showing that added
+flexibility can in fact flatten the duck curve and facilitate the grid
+operator's work \citep{denholm2015duckchart,cec2025storage,aemo2021vpp}.
+However, they are only possible after large investments in direct projects, in
+the BESS case, or in aggregation infrastructure and smart metering, in the VPP
+case. In Brazil, there are some BESS-scale projects and pilots, but they are
+mostly at the utility level, involving large energy companies, industry, or
+isolated systems, and they are not a residential battery fleet with the specific
+goal of attenuating the duck curve at the residential level
+\citep{isa2025registro,neoenergia2026noronha,epe2026acrebess}.
+
+Brazilian residential battery adoption remains low in the period covered by the calibration \citep{epe2024redstorage,epe2025mmgdbatteries}.
+The most relevant existing mechanism is the Tarifa Branca program
+\citep{aneel2025tarifabranca}, which offers a time-of-use tariff for
+participating consumers. On November 9, 2026, ANEEL outlined a proposal to
+rename the tariff \emph{Tarifa Hora Certa} and phase in automatic enrollment,
+starting in April 2028 with eligible low-voltage consumers averaging at
+least 1,800~kWh per month \citep{aneel2026horacerta}.
+In principle, this could serve as an incentive for
+flexibility installation. However, the incentive design adopted when PV systems
+were being installed was the SCEE (Sistema de Compensacao de Energia Eletrica),
+which allowed consumers with PV systems to inject excess energy into the grid so
+that credits could compensate future consumption. In practice, the grid works as
+a virtual battery under this credit logic \citep{aneel2026mmgdexplicacao},
+meaning that there has been little real incentive to install physical batteries
+and create residential-level flexibility.
+
+Research on decentralized flexibility shows that broadcast prices can coordinate
+flexible loads \citep{depaola2018scheduling}, while common tariff windows can
+synchronize their response \citep{flath2016coordination}. In the mean field
+literature, \citet{alasseur2020storage} model storage decisions coupled through
+an aggregate inverse-demand price and compare decentralized operation with a
+central planner.
+\citet{gomes2023supply} instead determine prices through market clearing under
+random supply. Both studies develop tractable price characterizations in
+linear--quadratic settings. \citet{babonneau2021dispatch} connect prosumer
+demand response to power dispatch, linking mean field decisions to system
+operation. This connection is particularly relevant in Brazil, where the
+marginal operating costs reported by the Operador Nacional do Sistema Eletrico
+(ONS) reflect constrained hydrothermal dispatch: reservoir availability,
+stored-water opportunity costs and regional interchanges influence the cost
+of serving additional demand \citep{onscmohalfhour,cepelcoupling}.
+
+We therefore ask how prices affect the operation of installed batteries.
+\begin{quote}
+\emph{How much of the duck-curve attenuation achievable by coordinated
+storage can Brazil recover through decentralized price signals?}
+\end{quote}
+
+We use a one-day model calibrated to Brazilian residential demand and
+solar generation. We derive the household price from the marginal cost
+of constrained regional hydrothermal dispatch and use the dispatch value
+to construct a convex potential for the equilibrium. Holding battery
+capacity fixed across mechanisms, we
+compare households facing a time-of-use tariff, households responding to an
+endogenous marginal-cost price, and coordinated storage benchmarks.
+
+Section~\ref{sec:models} introduces the mean field game (MFG), including
+household decisions, population dynamics and hydrothermal price formation.
+Section~\ref{sec:scenarios} defines the comparison mechanisms.
+Sections~\ref{sec:theory}--\ref{sec:results} present the theoretical
+results, numerical methods, calibration and simulations, respectively.
+Section~\ref{sec:conclusion} discusses what the findings imply for battery
+pricing, the limits of the comparison and directions for future work.
+
+\section{Mean Field Game Model}
+\label{sec:models}
+
+Our main model is a mean field game (MFG) of household battery operation.
+Each household takes the electricity price as given when choosing its
+control, while the population\textquotesingle s aggregate grid exchange
+determines that price through hydrothermal dispatch. We present the
+household problem, population evolution, operator, and equilibrium
+consistency condition in this section.
+
+Time is measured in hours, \(t\in[0,T]\), with \(T=24\). The values for
+the demand process, PV profile, type weights and battery capacities
+are introduced in Section~\ref{sec:calibration}.
+
+Households will be grouped into finitely many types \(k\in\mathcal K\). A type has population weight \(\pi_k\), a deterministic PV profile \(G_k(t)\), battery capacity \(E_k\), and battery power \(P_k\). For the households without batteries, \(E_k=P_k=0\).
+
+\subsection{Household Types, Demand, and PV Generation}
+\label{subsec:common-household-state}
+
+The household state is
+\[
+  X_t^k=(B_t^k,D_t^k),
+\]
+where \(B_t^k\) is the battery state of charge and \(D_t^k\) is the underlying
+household demand before PV generation. We model this demand as a geometric Brownian motion with time-varying drift,
+
+\[
+  \mathrm dD_t^k
+  =
+  a_L(t)D_t^k\,\mathrm dt
+  +
+  \sigma_D D_t^k\,\mathrm dW_t^k,
+  \qquad
+  D_0^k\sim\nu_{0,k}.
+\]
+The population-level initial demand law is lognormal before assigning the types with solar and batteries in the aggregate population:
+\[
+  \log D_0 \sim \mathcal N(\mu_0,\tau_0^2),
+  \qquad
+  \bar\nu_0(\mathrm dx)
+  =
+  \frac{1}{x\tau_0\sqrt{2\pi}}
+  \exp\left[
+    -\frac{(\log x-\mu_0)^2}{2\tau_0^2}
+  \right]\mathrm dx,\qquad x>0.
+\]
+
+Types are assigned within this common demand distribution. Let \(p_k(d)\)
+be the probability that a household with initial demand \(d\) belongs to
+ type \(k\), with \(\sum_k p_k(d)=1\). For each positive-weight type,
+\[
+  \pi_k=\int_0^\infty p_k(x)\,\bar\nu_0(\mathrm dx),
+  \qquad
+  \nu_{0,k}(\mathrm dx)
+  =\frac{p_k(x)}{\pi_k}\,\bar\nu_0(\mathrm dx).
+\]
+
+So the demand distribution across all agents is lognormal, while the type-specific distributions are obtained from the type-assignment probabilities. Figure~\ref{fig:model-stylized-initial-distribution} illustrates a stylized representation of the total distribution of agents. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{model_stylized_initial_distribution.png}
+\caption{Stylized initial demand distribution and type probabilities. It
+illustrates how household types can be layered over the same demand
+state.}
+\label{fig:model-stylized-initial-distribution}
+\end{figure}
+
+\subsection{Battery Dynamics and Grid Exchange}
+\label{subsec:common-battery}
+
+We use \((b,d)\) for a household state: \(b\) is stored energy and \(d\)
+is demand. In demand integrals we use the dummy variable \(x\), evaluating
+the same functions at \(d=x\). The notation
+\(m_k(t,\mathrm db\,\mathrm dx)\) denotes integration against the joint
+probability law on \(\mathsf X_k=[0,E_k]\times(0,\infty)\); it does not
+assume that this law has a density.
+
+The battery is modelled with signed command controls. Positive control charges the battery and increases grid withdrawal; negative control discharges the battery. The state constraint is built into the battery vector field rather than into a state-dependent control set. Define the realized battery power
+\[
+  \psi_k(b,u)
+  =
+  \begin{cases}
+    \max\{P_k u,0\}, & b=0,\\
+    P_k u, & 0<b<E_k,\\
+    \min\{P_k u,0\}, & b=E_k.
+  \end{cases}
+\]
+Then
+
+\[
+  \mathrm dB_t^k = \psi_k(B_t^k,u_t^k)\,\mathrm dt,
+  \qquad
+  u_t^k\in[-1,1],
+  \qquad
+  B_t^k\in[0,E_k].
+\]
+Thus, if the battery is empty and the command is to discharge, the realized discharge is zero; if the battery is full and the command is to charge, the realized charge is zero. For types without batteries, \(P_k=E_k=0\), so we set \(u=0\).
+
+The household grid exchange for type \(k\) is
+\[
+  q_k(t,b,d,u)
+  =
+  d-G_k(t)+\psi_k(b,u).
+\]
+This convention makes \(q_k>0\) an import from the grid and \(q_k<0\) an
+export to the grid.
+
+\subsection{Household Cost and Control Under a Given Price Path}
+\label{subsec:private-household-control}
+
+Let \(H=L^2(0,T;\R)\), with inner product
+\(\langle f,g\rangle_H=\int_0^T f(t)g(t)\,\mathrm dt\).
+A given deterministic price path is an element \(r\in H\); its value at
+ time \(t\) is the scalar \(r(t)\), defined almost everywhere. A
+battery-owning household of type \(k\) minimizes
+\[
+  J_k^r(t,b,d;u)
+  =
+  \mathbb E_{t,b,d}
+  \left[
+    \int_t^T
+    \ell_k\bigl(s,B_s^k,D_s^k,u_s^k;r(s)\bigr)
+    \,\mathrm ds
+  \right],
+\]
+with zero terminal value. The running cost is
+\[
+\begin{aligned}
+  \ell_k(t,b,d,u;\varrho)
+  &=
+  \varrho\,q_k(t,b,d,u)
+  +\frac{\gamma_k}{2}q_k(t,b,d,u)^2
+  +c_{\mathrm{bat}}P_k|u| .
+\end{aligned}
+\]
+
+Here \(\varrho\in\R\) is a scalar price argument, so a given path enters
+as \(\ell_k(t,b,d,u;r(t))\). The first term prices the realized grid exchange. The second term penalizes large 
+household net exchanges in either direction and serves as a convex reduced-form 
+household penalty. It is not an additional electricity settlement or operator generation cost. 
+The final term penalizes commanded battery throughput.
+We assume $\gamma_k>0$ and $c_{\mathrm{bat}}>0$
+for battery-owning types. For uncontrolled types we set $\gamma_k=0$. The
+realized-power map \(\psi_k\) remains in the dynamics and grid exchange. At an
+empty or full battery, any command pointing outside the state interval produces
+the same state and exchange as \(u=0\), but has a strictly larger operating cost.
+Such a command is therefore never optimal. Hence
+\(P_k u_k^r=\psi_k(b,u_k^r)\) along an optimal trajectory.
+
+The value function is
+\[
+ V_k^r(t,b,d)=\inf_{\alpha\in\mathcal A_k(t,b,d)}J_k^r(t,b,d;\alpha),
+\]
+where \(\mathcal A_k(t,b,d)\) consists of admissible progressively measurable
+commands in \([-1,1]\) for the stated dynamics, starting from \((b,d)\).
+The superscript \(r\) records the entire price path used in this optimization.
+From stochastic control, the value function \(V_k^r(t,b,d)\) solves the constrained HJB equation
+\[
+\begin{aligned}
+  -\partial_t V_k^r(t,b,d)
+  =
+  \min_{u\in[-1,1]}
+  \Bigl\{
+    &\ell_k(t,b,d,u;r(t))
+    +\psi_k(b,u)\,\partial_b V_k^r(t,b,d) \\
+    &+a_L(t)d\,\partial_d V_k^r(t,b,d)
+    +\frac{1}{2}\sigma_D^2 d^2\,\partial_{dd}V_k^r(t,b,d)
+  \Bigr\},
+  \qquad
+  V_k^r(T,b,d)=0 .
+\end{aligned}
+\]
+
+
+The associated feedback is the minimizing command,
+\begin{equation}
+ u_k^r(t,b,d)=\operatorname*{arg\,min}_{a\in[-1,1]}
+ \left\{\ell_k(t,b,d,a;r(t))
+       +\psi_k(b,a)\,\partial_bV_k^r(t,b,d)\right\}.
+ \label{eq:generic-household-feedback}
+\end{equation}
+The demand drift and diffusion terms in the HJB do not depend on \(a\),
+so they do not enter this minimization. Here \(\arg\min\) denotes the
+unique minimizing command: the objective is strictly convex on viable
+commands when \(\gamma_k>0\), and outward commands at a boundary are
+dominated by zero. The realized command is
+\(u_t^k=u_k^r(t,B_t^k,D_t^k)\). The HJB and feedback formulas are read
+classically where derivatives exist; the state-constrained viscosity
+interpretation and its relation to control processes are described in
+Appendix~\ref{app:theory-details}.
+
+\subsection{From Feedback Controls to Aggregate Demand}
+\label{subsec:common-aggregation}
+
+For a collection of admissible feedbacks \(u=(u_k)_{k\in\mathcal K}\), let
+\(m_k^u(t,\mathrm db\,\mathrm dx)\) be the law of \((B_t^k,D_t^k)\)
+under \(u_k\), from a fixed initial joint law \(m_{0,k}\) whose demand
+marginal is \(\nu_{0,k}\). Battery initial conditions are specified in the
+simulation design. Define
+\begin{equation}
+ Q^u(t)=\sum_{k\in\mathcal K}\pi_k
+ \int_{\mathsf X_k}q_k\bigl(t,b,x,u_k(t,b,x)\bigr)
+ \,m_k^u(t,\mathrm db\,\mathrm dx).
+ \label{eq:generic-aggregate}
+\end{equation}
+Thus the control determines both the integrand and the population law.
+The population law evolves according to the
+Fokker--Planck equation
+\[
+ \partial_t m_k^u
+ +\partial_b\!\left(\psi_k(b,u_k)m_k^u\right)
+ +\partial_d\!\left(a_L(t)d\,m_k^u\right)
+ =\frac{\sigma_D^2}{2}\partial_{dd}\!\left(d^2m_k^u\right),
+ \qquad m_k^u(0)=m_{0,k}.
+\]
+Here \(u_k=u_k(t,b,d)\). The equation is understood in weak form,
+with the battery state constraint encoded by \(\psi_k\).
+For the best response to a price path, we abbreviate
+\begin{equation}
+ u^r=(u_k^r)_k,\qquad m_k^r:=m_k^{u^r},\qquad Q^r:=Q^{u^r}.
+ \label{eq:price-response-notation}
+\end{equation}
+In particular, \(Q^r\) denotes the response to a \emph{given} price;
+it does not by itself impose any equilibrium condition.
+Square-integrable demand, deterministic PV profiles in \(H\), and bounded
+battery power give \(Q^u\in H\).
+
+\subsection{Hydrothermal Dispatch and Price Coupling}
+\label{subsec:operator-dispatch}
+
+\subsubsection{Hydrothermal Economic Dispatch}
+
+The operator meets regional daily load profiles using hydro, thermal, wind
+and utility-scale solar generation in North, Northeast, Southeast/Centre-West
+and South, with controllable exchanges between subsystems.
+Thermal production has positive marginal costs; wind and solar have zero
+short-run marginal costs and may be curtailed. Reservoir water, hourly
+operating envelopes and regional interchanges couple dispatch decisions.
+The model uses ONS data but omits individual hydraulic cascades, inflows,
+binary commitment and detailed network security constraints.
+
+Partition the day into intervals $I_n$ of duration $\Delta_n$.
+Decisions are hydro $h_{r,n}$, thermal $g_{i,n}$, wind $v_{r,n}$,
+utility solar $s_{r,n}$, signed corridor flows $\ell_{e,n}$, upward reserves
+$u^{\rm res}_{j,n}$ and daily hydro energy $E_r$. Fixed thermal $f_{r,n}$
+is exogenous. Index $j$ runs over hydro regions and flexible thermal plants,
+with outputs $p=(h,g)$, availability $U=(\bar H,\bar G)$ and
+$\underline p_{j,n}=\min\{m_j^{\rm obs},p_j^{\rm init},U_{j,n}\}$.
+With lossless interchange incidence $A^{\rm net}$, the full feasible set
+$\mathcal F(Y)$ is
+\[
+\begin{aligned}
+ h_{r,n}+\sum_{i\in r}g_{i,n}+v_{r,n}+s_{r,n}+f_{r,n}
+ +(A^{\rm net}\ell_n)_r&=Y_{r,n},\\
+ \underline p_{j,n}\le p_{j,n}\le U_{j,n},\quad
+ 0\le v_{r,n}\le\bar v_{r,n},\quad 0\le s_{r,n}&\le\bar s_{r,n},\\
+ -\bar\ell_e\le\ell_{e,n}\le\bar\ell_e,\quad
+ p_{j,n}+u^{\rm res}_{j,n}&\le U_{j,n},\\
+ 0\le u^{\rm res}_{j,n}\le
+ \min\{\tau r_j^\uparrow,U_{j,n}-\underline p_{j,n}\},\quad
+ \sum_j u^{\rm res}_{j,n}&\ge\rho\sum_rY_{r,n},\\
+ E_r=\sum_n\Delta_nh_{r,n},\quad
+ 0\le E_r&\le\bar E_r,\\
+ -d_{j,k}\le\widehat p_{j,k}-\widehat p_{j,k-1}&\le r_j^\uparrow.
+\end{aligned}
+\]
+Here $\bar E_r=\min\{R_r^{\rm init},\sum_n\Delta_n\bar H_{r,n}\}$,
+and reservoir stocks obey $R_{r,n+1}=R_{r,n}-\Delta_nh_{r,n}$,
+$R_{r,0}=R_r^{\rm init}$; these bounds ensure $R_{r,n}\ge0$.
+Generation uses GW and equivalent stored energy uses GWh.
+For hourly intervals $J_k$, hats denote averages
+$\widehat p_{j,k}=|J_k|^{-1}\sum_n|I_n\cap J_k|p_{j,n}$,
+and similarly for $U$. Initial values are
+$\widehat p_{j,0}=p_j^{\rm init}$ and
+$\widehat U_{j,0}=\max\{p_j^{\rm init},\widehat U_{j,1}\}$.
+The one-hour ramp allowances $r_j^{\uparrow,\downarrow}$ give
+$d_{j,k}=\max\{r_j^\downarrow,\widehat U_{j,k-1}-\widehat U_{j,k}\}$,
+allowing forced reductions when availability falls. Reserve response uses
+the fraction $\tau=1/4$ (15 minutes), with requirement $\rho=0.03$.
+The underlying convex hydro flexibility and water opportunity curves are
+\[
+ \psi_{r,n}(h)=\frac{\kappa h^2}{2\bar H_{r,n}},\qquad
+ \Phi_r(E)=a_rE+\frac{\beta_E E^2}{2S_r^{\max}},\qquad
+ a_r=\beta_0+\beta_E(1-R_r^{\rm init}/S_r^{\max}).
+\]
+These are reduced-form aggregate costs, rather than individual hydro bids
+or official DECOMP future-cost cuts. The physical LP benchmark replaces
+$\psi$ and $\Phi$ by their convex piecewise-linear secants and minimizes
+\[
+ V_0(Y)=\frac{\zeta}{1000S}\min_{\mathcal F(Y)}
+ \left\{\sum_n\Delta_n\left[\sum_i c_i g_{i,n}
+       +\sum_r\psi^{\rm PL}_{r,n}(h_{r,n})\right]
+       +\sum_r\Phi_r^{\rm PL}(E_r)\right\}.
+\]
+The PL functions interpolate uniform grids on $[0,\bar H_{r,n}]$ and
+$[0,\bar E_r]$, using 800 hydro and 64 water segments. Each is represented
+by an epigraph above its affine segment lines, so the benchmark is an LP.
+Here costs $c_i,a_r,\kappa,\beta_E$ use R\$/MWh; the normalization
+converts optimized national expenditure into R\$/household, with the fixed
+price multiplier $\zeta$. Calibration and source resolution are described
+in Section~\ref{subsec:regional-operator-data}.
+
+\subsubsection{Marginal Operating Costs}
+
+At differentiable loads, interval marginal costs are
+$p^0_{r,n}=\Delta_n^{-1}\partial_{Y_{r,n}}V_0$ and are obtained from
+balance multipliers, including any demand-dependent reserve requirement.
+This follows the CMO sensitivity principle \citep{onscmohalfhour,boyd2004convex}.
+The LP value is piecewise linear and prices can jump or be nonunique at
+kinks. Its prices are not a reproduction of regulated PLD or retail tariffs.
+
+\subsubsection{Regularized Dispatch and Price Coupling}
+
+For MFG, VPP and BESS, evaluate the underlying convex
+hydro and water curves directly and add generation entropy and explicit
+logarithmic barriers to the finite operating bounds and inequality slacks:
+\begin{equation}
+ V_\varepsilon(Y)=\min_{x\in\operatorname{ri}\mathcal F(Y)}
+ \{C_{\rm hydrothermal}(x)+\mathcal E_\mu(x)+\mathcal L_\nu(x;Y)\}.
+ \label{eq:operator-value}
+\end{equation}
+Here $C_{\rm hydrothermal}$ is the objective above with the original
+$\psi,\Phi$ in place of their PL interpolants and the same normalization.
+Fixed zero-width variables and redundant constant inequalities are eliminated;
+$\operatorname{ri}$ denotes the resulting strict feasible domain.
+The entropy and barriers are mathematical regularizations; they are excluded
+from common physical costs. Appendix~\ref{app:operator-regularization} gives
+coordinates, weights and the full sensitivity calculation. Price distortion
+is checked against the richer LP at the same demand, separately from time
+and supply-segment refinement.
+
+Under the feasibility and KKT regularity conditions in
+Section~\ref{sec:theory}, the regularized dispatch has a unique optimizer
+and a smooth marginal-price vector on the interior load domain
+$\mathcal D$. Strict convexity alone does not establish this smoothness.
+Define
+\[
+p^\varepsilon(Y)=\nabla_\Delta V_\varepsilon(Y),\qquad
+p_{r,n}^\varepsilon(Y)=\frac{1}{\Delta_n}
+\frac{\partial V_\varepsilon}{\partial Y_{r,n}}(Y).
+\]
+To express this coupling in $H=L^2(0,T)$, equip $\R^{4N}$ with
+$\langle y,p\rangle_\Delta=\sum_{r,n}\Delta_n y_{r,n}p_{r,n}$.
+The bounded regional averaging map and its adjoint are
+\[
+ (MQ)_{r,n}=S w_r\Delta_n^{-1}\int_{I_n}Q(t)\,dt,
+ \qquad (M^*p)(t)=S\sum_r w_rp_{r,n},\quad t\in I_n,
+\]
+where $S=N_h/10^6$ converts kW/household into GW.
+On
+$\mathcal O=\{Q\in H:\bar L^{\rm oth}+MQ\in\mathcal D\}$, set
+\begin{equation}
+\begin{aligned}
+\mathcal C(Q)&=V_\varepsilon(\bar L^{\rm oth}+MQ),\\
+\mathcal R[Q]&=M^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)
+=\nabla_H\mathcal C(Q).
+\end{aligned}
+\label{eq:operator-price}
+\end{equation}
+The operator $\mathcal R:\mathcal O\to H$ takes the whole aggregate
+net-demand trajectory as input and returns a price path
+$r=\mathcal R[Q]$, evaluated at time $t$ as $r(t)$. Its derivative is
+\[
+D\mathcal R[Q]:H\to H,\qquad
+D\mathcal R[Q]=M^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
+\]
+where $\nabla_\Delta^2V_\varepsilon$ is the derivative of the weighted
+gradient. Reservoir scarcity couples interval prices, making this operator
+generally nonlocal in time.
+
+
+\subsection{Mean Field Game Equilibrium}
+\label{subsec:mfg-price-model}
+
+Households are infinitesimal price takers: each solves the household
+problem above for a given price path, without internalizing its own
+effect on the aggregate price \citep{lasry2007mean,huang2006large}.
+This is a mean field game of controls in the sense of
+\citet{cardaliaguet2018controls}. The price depends on aggregate grid
+exchange \(Q\), whose endogenous component is the charging or discharging
+power chosen by households, averaged over their state distributions.
+At equilibrium, the backward HJB and forward Fokker--Planck equations
+are coupled through the optimal feedback, aggregate demand, and price.
+For each battery-owning type \(k\), the MFG system is
+\begin{equation}
+ \left\{
+ \begin{aligned}
+ -\partial_t V_k^{\mathrm{MFG}}
+ &=\min_{a\in[-1,1]}
+   \left\{\ell_k(t,b,d,a;r^{\mathrm{MFG}}(t))
+   +\psi_k(b,a)\,\partial_bV_k^{\mathrm{MFG}}\right\}\\
+ &\quad+a_L(t)d\,\partial_dV_k^{\mathrm{MFG}}
+   +\frac{\sigma_D^2d^2}{2}\,\partial_{dd}V_k^{\mathrm{MFG}},
+ \\[0.6em]
+ \partial_t m_k^{\mathrm{MFG}}
+ &=-\partial_b\!\left(\psi_k(b,u_k^{\mathrm{MFG}})
+                    m_k^{\mathrm{MFG}}\right)
+   -\partial_d\!\left(a_L(t)d\,m_k^{\mathrm{MFG}}\right)\\
+ &\quad+\frac{\sigma_D^2}{2}\,
+   \partial_{dd}\!\left(d^2m_k^{\mathrm{MFG}}\right),
+ \\[0.6em]
+ u_k^{\mathrm{MFG}}(t,b,d)
+ &=\operatorname*{arg\,min}_{a\in[-1,1]}
+   \left\{\ell_k(t,b,d,a;r^{\mathrm{MFG}}(t))
+   +\psi_k(b,a)\,\partial_bV_k^{\mathrm{MFG}}\right\},
+ \\[0.6em]
+ Q^{\mathrm{MFG}}(t)
+ &=\sum_{k\in\mathcal K}\pi_k\int_{\mathsf X_k}
+   q_k\bigl(t,b,x,u_k^{\mathrm{MFG}}(t,b,x)\bigr)
+   \,m_k^{\mathrm{MFG}}(t,\mathrm db\,\mathrm dx),
+ \\[0.6em]
+ r^{\mathrm{MFG}}
+ &=\mathcal R[Q^{\mathrm{MFG}}],
+ \\[0.6em]
+ V_k^{\mathrm{MFG}}(T,b,d)
+ &=0,\qquad m_k^{\mathrm{MFG}}(0)=m_{0,k}.
+ \end{aligned}
+ \right.
+ \label{eq:mfg-equilibrium}
+\end{equation}
+Here \(V_k^{\mathrm{MFG}}\) and \(u_k^{\mathrm{MFG}}\) are evaluated at
+\((t,b,d)\), while \(m_k^{\mathrm{MFG}}(t)\) denotes the joint law.
+The HJB is solved
+backward from zero terminal value, while the population law evolves
+forward from \(m_{0,k}\). The battery state constraint
+\(b\in[0,E_k]\) is encoded by \(\psi_k\); the HJB has the
+state-constrained interpretation and the Fokker--Planck equation is
+understood in weak form, as above. Types without batteries enter the
+aggregate with \(u_k^{\mathrm{MFG}}\equiv0\) and their uncontrolled laws.
+The last coupling condition requires the price used in household
+optimization to equal the hydrothermal price generated by its aggregate
+response.
+The existence and uniqueness result is given in
+Proposition~\ref{prop:mfg-potential}.
+
+\section{Scenarios}
+\label{sec:scenarios}
+
+We compare the main MFG model of Section~\ref{sec:models} with five
+alternative scenarios. Each changes the available storage, its controller,
+or its incentive while retaining the same demand, PV generation, and
+operator model. The first scenario is the no-flexibility baseline.
+ToU and MFG are price-facing cases, motivated by the Brazilian tariff
+setting and Tarifa Branca \citep{aneel2025tarifabranca,aneel2026mmgdexplicacao}.
+The last three place flexibility under central control.
+
+Australia motivates the coordinated distributed storage/VPP case
+\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. We simplify
+this case into a single aggregator that controls all flexibility. In reality,
+there are many different aggregators competing with each other, with different
+incentives and modes of operation, but we do not get into that here
+\citep{aemo2021vpp,aswani2023vpparchitecture}. California motivates the BESS
+case \citep{caiso2016duckcurve,denholm2015duckchart,cec2025storage}. We also
+simplify this case into a single battery that manages all flexibility. In real
+life, this also has its own market dynamics, and there is already work modeling
+BESS dispatch and its effect on the grid
+\citep{cec2025storage,hu2026bessdispatch}.
+
+The scenarios considered are:
+
+\begin{enumerate}[start=0]
+\item \textbf{No-battery baseline.} Household storage is removed from the
+MFG model; distributed PV still affects the net load.
+
+\item \textbf{ToU: fixed time-of-use tariff.} The MFG\textquotesingle s
+endogenous price is replaced by a prescribed time-varying tariff.
+Households still optimize individually, capturing the incentives created
+by Tarifa Branca.
+
+\item \textbf{MFG: mean field game.} This is the main model. Households
+optimize individually, and their aggregate grid exchange determines the
+price through the marginal cost of regularized dispatch.
+
+\item \textbf{VPP: coordinated control of household batteries.} A virtual
+power plant replaces individual MFG decisions with joint control of the
+same household batteries. It minimizes the aggregate settlement bill plus household
+penalties, including the effect of demand on market prices.
+
+\item \textbf{BESS: centrally operated grid-scale storage.} The household
+battery fleet is replaced by one battery with matched energy and power.
+It minimizes the common physical operating cost plus battery wear,
+evaluated through the same regularized operator dispatch as the other cases.
+
+\item \textbf{BMP: benchmark planner focused on duck-curve attenuation.} An
+idealized controller uses the same central battery as BESS and replaces
+the MFG price incentive with a direct duck-curve objective. This case is used to normalize the performance of the other
+scenarios.
+\end{enumerate}
+
+All cases retain the demand and PV components of the MFG model introduced in
+Section~\ref{sec:models} and calibrated later in Section~\ref{sec:calibration}.
+Total flexibility is also matched when comparing between scenarios, so that the
+comparison makes sense.
+
+The superscript convention of Section~\ref{subsec:common-aggregation}
+also applies when the HJB is supplied with an effective optimization signal
+instead of a settlement price. For a scenario \(\mathsf S\),
+\(V_k^{\mathsf S}\), \(u_k^{\mathsf S}\), \(m_k^{\mathsf S}\), and
+\(Q^{\mathsf S}\) denote the same objects evaluated at that scenario's
+household optimization signal; each scenario specifies the signal and its coupling.
+
+\subsection{No-Battery PV Baseline}
+\label{subsec:no-battery-model}
+
+Relative to the MFG model, storage is removed: \(E_k=P_k=0\) and
+\(u_k\equiv0\) for every type.
+With no household storage operation, the baseline aggregate is
+\begin{equation}
+ A(t):=Q^0(t)=\sum_k\pi_k\int_{\mathsf X_k}
+ (x-G_k(t))\,m_k^0(t,\mathrm db\,\mathrm dx).
+ \label{eq:baseline-aggregate}
+\end{equation}
+The superscript \(0\) here means the zero \emph{control}, not a zero price.
+The demand process is unaffected by storage, so the demand marginal in this
+formula is common to all mechanisms.
+Evaluating the MFG operator at this load gives the benchmark dispatch
+and price path \(r^0:=\mathcal R[Q^0]\). No household optimization is needed.
+
+\subsection{Fixed Time-of-Use Tariff (ToU)}
+\label{subsec:fixed-tou-model}
+
+The endogenous MFG price is replaced by an exogenous tariff path
+\(r^{\mathrm{ToU}}\in H\). Households solve the same control problem
+with this prescribed price. The operator is evaluated at the resulting
+aggregate for comparison; the tariff itself is independent of demand.
+
+\subsection{Mean Field Game (MFG)}
+\label{subsec:mfg-scenario}
+
+This is the main model of Section~\ref{sec:models}, retained as the
+reference case in the comparison. Households optimize individually and
+the price satisfies \eqref{eq:mfg-equilibrium}; neither the household
+problem nor its equilibrium coupling is modified.
+
+\subsection{Virtual Power Plant (VPP) as Mean Field Control}
+\label{subsec:vpp-mfc-model}
+
+The MFG\textquotesingle s individual decisions are replaced by mean field
+control (MFC): a coordinator chooses the household controls jointly to
+minimize the portfolio\textquotesingle s settlement bill plus household
+penalties, internalizing price impact. Using the same running cost, collect the
+non-settlement penalties as
+\[
+ F(u)=\sum_k\pi_k\mathbb E\int_0^T
+ \ell_k\bigl(t,B_t^k,D_t^k,u_k(t,B_t^k,D_t^k);0\bigr)\,\mathrm dt.
+\]
+The VPP problem is
+\begin{equation}
+ \min_u J^{\mathrm{VPP}}(u),\qquad
+ J^{\mathrm{VPP}}(u)=\langle\mathcal R[Q^u],Q^u\rangle_H+F(u),
+ \label{eq:vpp-objective}
+\end{equation}
+subject to the MFG household dynamics and operator feasibility. The local exchange
+penalty averages individual squared exchanges. The settlement term is the
+portfolio bill; it is distinct from the optimized system cost \(\mathcal C(Q^u)\).
+
+The derivative of this bill defines an effective-signal operator
+\begin{equation}
+ \Lambda:\mathcal O\longrightarrow H,\qquad
+ \Lambda[Q]=\mathcal R[Q]+D\mathcal R[Q]^*Q.
+ \label{eq:vpp-effective-operator}
+\end{equation}
+Here \(D\mathcal R[Q]:H\to H\) is the Fr\'echet derivative and its star
+is the adjoint in \(H\). The price-impact term accounts for the dependence
+of prices across the whole day on aggregate battery operation.
+
+We treat the VPP case with the same HJB--Fokker--Planck system as the MFG
+in Section~\ref{subsec:mfg-price-model}, but replace the household
+optimization signal by
+\[
+ \lambda^{\mathrm{VPP}}=\Lambda[Q^{\mathrm{VPP}}].
+\]
+The backward household optimization and forward population evolution
+follow the same formulation, while settlement uses
+\(r^{\mathrm{VPP}}=\mathcal R[Q^{\mathrm{VPP}}]\).
+Proposition~\ref{prop:vpp-existence} in Section~\ref{sec:theory} derives
+this signal and justifies the formulation through the interior stationary
+conditions, including the treatment of active aggregate constraints.
+
+\subsection{Centrally Operated Grid-Scale Storage (BESS)}
+\label{subsec:bess-model}
+\label{subsec:common-central-storage}
+
+The MFG household battery fleet is replaced by one central battery,
+using the same sign convention and saturation rule, with energy \(E_B\),
+power \(P_B\), state \(S_t\), and command \(v_t\in[-1,1]\):
+\[
+ \psi_B(s,v)=
+ \begin{cases}
+ \max\{P_Bv,0\},&s=0,\\
+ P_Bv,&0<s<E_B,\\
+ \min\{P_Bv,0\},&s=E_B,
+ \end{cases}
+ \qquad \dot S_t=\psi_B(S_t,v_t),\qquad S_t\in[0,E_B].
+\]
+With household batteries inactive, its aggregate exchange is
+\[
+ Q_B^v(t):=A(t)+\psi_B(S_t,v_t).
+\]
+For matched comparisons, set
+\(E_B=\sum_k\pi_kE_k\) and \(P_B=\sum_k\pi_kP_k\), in per-household units.
+Initial storage is zero, efficiency is one, and terminal storage is free
+within its bounds with zero terminal value, as for household storage.
+
+Let \(x_\varepsilon[Q]\) be the unchanged regularized regional dispatch
+at the load induced by \(Q\), and let \(C_{\rm phys}\) be its thermal,
+hydro-utilization and water opportunity cost per population household.
+The BESS schedule solves
+\[
+ \min_{v}\;C_{\rm phys}\!\left(x_\varepsilon[Q_B^v]\right)
+          +c_B\int_0^T|\psi_B(S_t,v_t)|\,\mathrm dt,
+ \qquad c_B=0.003\ \mathrm{R\$/kWh},
+\]
+subject to the storage dynamics and energy and power bounds above.
+This is the common operating cost reported in the results. Settlement
+bills, household exchange penalties and a separate quadratic command
+penalty do not enter this objective. Dispatch entropy and barriers remain
+unchanged in the operator response but are excluded from physical cost.
+Prices are evaluated at the resulting demand rather than used as a
+price-taking storage objective. BESS and BMP use the same central asset
+with different objectives; BMP additionally requires zero terminal storage.
+
+\subsection{Benchmark Planner (BMP)}
+\label{subsec:planner-reference-model}
+
+The BMP replaces the MFG\textquotesingle s price-based objective with
+direct minimization of duck-curve stress, using the central storage
+representation of Section~\ref{subsec:common-central-storage}. Define \(Q_{\mathrm{ref}}=T^{-1}\int_0^T A(t)\,\mathrm dt\)
+and, for a candidate central control \(v\),
+\[
+ \begin{aligned}
+ J^{\mathrm{att}}(v)=\int_0^T\Bigl[
+ &\lambda_{\mathrm{flat}}(Q_B^v(t)-Q_{\mathrm{ref}})^2
+ +\lambda_{\mathrm{ramp}}\bigl(\dot Q_B^v(t)\bigr)^2\\
+ &+c_{\mathrm{thr}}|\psi_B(S_t,v_t)|\Bigr]\,\mathrm dt.
+ \end{aligned}
+\]
+The continuum ramp term requires \(Q_B^v\in H^1(0,T)\); in the computation
+it is replaced by the stated discrete squared differences. Let
+\[
+ v^{\mathrm{BMP}}\in\operatorname*{arg\,min}_{v:\,S_T=S_0}J^{\mathrm{att}}(v),
+ \qquad Q^{\mathrm{BMP}}:=Q_B^{v^{\mathrm{BMP}}},
+\]
+with the common power and energy constraints understood. The daily-cycle
+condition prevents terminal energy accumulation. The objective penalizes
+deviation from a flat profile, both upward and downward ramps, and battery
+throughput, with weights $\lambda_{\mathrm{flat}}=1$, $\lambda_{\mathrm{ramp}}=2$
+and $c_{\mathrm{thr}}=0.02$. The reported shape score uses the flatness and
+ramp terms.
+
+In discrete time,
+\[
+ \dot Q_B^v(t_n)\approx\frac{(Q_B^v)_n-(Q_B^v)_{n-1}}{\Delta t}.
+\]
+A dynamic-programming formulation would therefore need the previous exchange
+as a state; the current implementation solves the resulting convex quadratic
+program directly. The price \(r^{\mathrm{BMP}}:=\mathcal R[Q^{\mathrm{BMP}}]\)
+is evaluated for comparison and does not drive this planner's control.
+
+\clearpage
+\section{Theoretical Guarantees}
+\label{sec:theory}
+
+Fix the filtered probability spaces carrying the demand processes and initial states.
+Controls are progressively measurable. For each battery-owning type let
+$\mathcal U_k$ consist of $L^2$ physical powers $z_k$ satisfying
+$|z_k|\le P_k$ and $0\le B_{0,k}+\int_0^t z_k(s)ds\le E_k$ almost surely
+for every $t$. Outward commands are dominated by zero, so these powers
+represent optimal commands through $u_k=z_k/P_k$. Write
+\[
+\begin{aligned}
+q_k^z&=D_k-G_k+z_k,\qquad Q^z=\sum_k\pi_k\mathbb E[q_k^z],\\
+F(z)&=\sum_{k:P_k>0}\pi_k\mathbb E\int_0^T
+\left[\frac{\gamma_k}{2}(q_k^z)^2+c_{\rm bat}|z_k|\right]dt,
+\qquad \mathcal P(z)=F(z)+\mathcal C(Q^z).
+\end{aligned}
+\]
+Uncontrolled types have $z_k=0$. Assume finitely many positive-weight types,
+including at least one battery owner,
+square-integrable demand and PV, feasible initial states, finite positive
+battery capacities and powers, and $\gamma_k,c_{\rm bat}>0$ for battery owners.
+The product control space has norm
+$\|z\|^2=\sum_{k:P_k>0}\pi_k\mathbb E\int_0^T|z_k|^2dt$;
+$\mathcal U=\prod_k\mathcal U_k$ denotes its admissible subset.
+
+\begin{lemma}[Dispatch and price regularity]
+\label{lem:dispatch-regularity}
+Fix finite capacities, positive regularization coefficients and positive
+initial reservoir energies. After eliminating fixed variables and redundant
+constant inequalities, assume the balance-and-reservoir equality matrix has
+full row rank. Let $\mathcal D$ be the loads admitting a dispatch in
+$\operatorname{ri}\mathcal F(Y)$: all remaining generation, corridor and
+reservoir bounds and all operating-inequality slacks are strict. Then $\mathcal D$ is open and convex. On $\mathcal D$,
+dispatch and balance prices are unique and smooth, and $V_\varepsilon$ is
+convex and $C^2$. Its extension by $+\infty$ outside $\mathcal D$ is lower
+semicontinuous. Consequently $\mathcal C$ has the same convexity and
+lower-semicontinuity properties, and on $\mathcal O$,
+\[
+D\mathcal C(Q)[h]=\langle\mathcal R[Q],h\rangle_H.
+\]
+The price operator is continuously Fr\'echet differentiable there, with the
+bounded, self-adjoint derivative given in Section~\ref{subsec:operator-dispatch}.
+Derivative bounds are local, not uniform near the feasible-domain boundary.
+\end{lemma}
+\begin{proof}
+The barrier compactness and nonsingular KKT argument are given in
+Appendix~\ref{app:theory-details}; composition with the bounded map $M$
+gives the trajectory-space assertions.
+\end{proof}
+
+We use the variational approach to potential mean field games of controls
+\citep{graber2021potential,hofer2026potential}. Here the regularized dispatch
+value supplies the interaction term in the potential, since its derivative
+with respect to aggregate exchange is the price households face.
+
+\begin{proposition}[MFG existence and uniqueness]
+\label{prop:mfg-potential}
+If $\bar L^{\rm oth}+MQ^z\in\mathcal D$ for some $z\in\mathcal U$, then
+$\mathcal P$ has a unique minimizer. Minimizing $\mathcal P$ is equivalent
+to household optimality at $r=\mathcal R[Q^z]$. The equilibrium control
+processes, aggregate, dispatch and price are unique, with processes
+identified $dt\,d\mathbb P$-almost everywhere, not feedbacks at every state.
+\end{proposition}
+\begin{proof}
+The set $\mathcal U$ is convex, bounded and norm closed: progressive
+measurability and power bounds are closed in $L^2$, and
+\[
+\mathbb E\sup_{t\le T}\left|\int_0^t(z_k^j-z_k)ds\right|^2
+\le T\mathbb E\int_0^T|z_k^j-z_k|^2ds
+\]
+preserves the SOC bounds under norm limits. Thus $\mathcal U$ is weakly
+compact. The continuous affine map $z\mapsto Q^z$ and
+Lemma~\ref{lem:dispatch-regularity} make $\mathcal C(Q^z)$ convex and weakly
+lower semicontinuous, including at the dispatch boundary. The same holds
+for $F$. Since $q_k^z$ is affine with unit slope in $z_k$ and $|z_k|$ is
+convex, $F$ is norm continuous and strongly convex with modulus
+$\min_{k:P_k>0}\gamma_k$ in the stated norm. The direct method therefore
+gives a unique finite minimizer $z$, whose load lies in $\mathcal D$.
+
+For any $v\in\mathcal U$, a sufficiently short segment
+$z+\theta(v-z)$ remains in $\mathcal O$ after aggregation. Optimality and
+the derivative identity give
+$F'(z;v-z)+\langle r,Q^v-Q^z\rangle_H\ge0$.
+Convexity implies $F'(z;v-z)\le F(v)-F(z)$, hence
+\begin{equation}
+F(v)-F(z)+\langle r,Q^v-Q^z\rangle_H\ge0,
+\qquad v\in\mathcal U.
+\label{eq:potential-equilibrium-vi}
+\end{equation}
+Varying one type at a time gives exactly its price-taking cost comparison;
+thus every household is optimal. Conversely, summing those comparisons
+gives \eqref{eq:potential-equilibrium-vi}; the convex supporting inequality
+for $\mathcal C$ then yields $\mathcal P(v)\ge\mathcal P(z)$, also when
+$\mathcal P(v)=+\infty$. No gradient of $|z_k|$ is used: its directional
+derivative is $\operatorname{sgn}(z_k)h_k$ where $z_k\ne0$ and $|h_k|$
+where $z_k=0$. Unique dispatch and prices follow from the lemma.
+\end{proof}
+
+Thus marginal-cost pricing decentralizes the minimum of regularized system
+cost plus household penalties, under the same household constraints.
+This does not imply minimization of the physical LP cost or duck-curve
+attenuation objective. The result concerns control processes; its
+HJB--Fokker--Planck representation in Section~\ref{subsec:mfg-price-model}
+additionally requires an optimal Markov selector with a well-posed viable
+closed loop, as discussed in Appendix~\ref{app:theory-details}.
+
+\begin{proposition}[VPP existence and stationarity on a restricted load domain]
+\label{prop:vpp-existence}
+Let $K\subset\mathcal D$ be compact and convex, with
+$\mathcal U_K=\{z\in\mathcal U:\bar L^{\rm oth}+MQ^z\in K\}\ne\varnothing$.
+Then $F(z)+\mathcal B(Q^z)$, where
+$\mathcal B(Q)=\langle\mathcal R[Q],Q\rangle_H$, has a global minimizer
+on $\mathcal U_K$. At every minimizer,
+\[
+F'(z;v-z)+\langle\Lambda[Q^z],Q^v-Q^z\rangle_H\ge0
+\quad(v\in\mathcal U_K),\qquad
+\Lambda[Q]=\mathcal R[Q]+D\mathcal R[Q]^*Q.
+\]
+If its load lies in $\operatorname{int}K$, household optimality holds with
+signal $\Lambda[Q^z]$. At an active boundary the restricted inequality above
+is required. Neither uniqueness nor sufficiency of stationarity is asserted.
+\end{proposition}
+\begin{proof}
+The set $\mathcal U_K$ is weakly compact. Writing
+$Y=\bar L^{\rm oth}+MQ$, the bill equals
+$\langle p^\varepsilon(Y),Y-\bar L^{\rm oth}\rangle_\Delta$.
+It is weakly continuous in controls because averaged loads are
+finite-dimensional; $K$ keeps them away from dispatch singularities.
+Together with weak lower semicontinuity of $F$, this proves existence.
+The product rule gives
+$D\mathcal B(Q)[h]=\langle\mathcal R[Q],h\rangle_H+
+\langle D\mathcal R[Q]h,Q\rangle_H=\langle\Lambda[Q],h\rangle_H$.
+Directional optimality gives the stated inequality. At an interior load,
+short feasible segments permit every $v\in\mathcal U$, and the preceding
+typewise argument applies.
+\end{proof}
+
+The compact set $K$ is an assumption of the VPP existence result, not a
+constraint enforced by the numerical scheme. Since the bill need not be
+convex, the computed VPP is a stationary candidate without a global
+optimality certificate. Neither proposition establishes PDE well-posedness
+or convergence of the discretization or equilibrium iteration.
+
+\section{Numerical Methods}
+\label{sec:numerics}
+
+\subsection{Time, State, and Control Discretization}
+\label{subsec:numerical-grids}
+
+All computations are carried out on the one-day horizon \(T=24\). The household
+HJB problems use a uniform time grid
+\[
+  0=t_0<t_1<\cdots<t_{N_t}=T,
+  \qquad
+  \Delta t=t_{n+1}-t_n,
+\]
+and state grids for battery charge and underlying demand,
+\[
+  b_i\in[0,E_k],
+  \qquad
+  d_j\in[d_{\min},d_{\max}].
+\]
+Controls are always taken from the fixed interval \(u\in[-1,1]\). The battery
+constraint enters through the projected one-step dynamics
+\[
+  \psi_{k,i}^n(u)
+  =
+  \frac{
+    \Pi_{[0,E_k]}\!\left(b_i+P_k u\,\Delta t\right)-b_i
+  }{\Delta t},
+\]
+which is the discrete counterpart of the saturated battery vector field in
+Section~\ref{sec:models}.
+\subsection{Semi-Lagrangian HJB Solver}
+\label{subsec:semi-lagrangian-solver}
+
+For a fixed signal \(r(t)\), the private HJB is solved backward in time with a
+stochastic semi-Lagrangian dynamic-programming update. The multiplicative
+demand diffusion is represented by two moment-matched branches. At time
+\(t_n\) and demand node \(d_j\),
+\[
+  d_{j,\pm}^{\,n}
+  =
+  d_j
+  \exp\!\left[
+    \left(a_L(t_n)-\frac{1}{2}\sigma_D^2\right)\Delta t
+    \pm
+    \sigma_D\sqrt{\Delta t}
+  \right].
+\]
+For a candidate control \(u\), the next battery state is
+\[
+  b_i^+(u)
+  =
+  b_i+\psi_{k,i}^n(u)\Delta t
+  =
+  \Pi_{[0,E_k]}\!\left(b_i+P_k u\,\Delta t\right).
+\]
+Let \(I_h[V^{r,n+1}]\) denote bilinear interpolation of the next-time value
+function on the \((b,d)\)-grid. The discrete Bellman update is
+\[
+\begin{aligned}
+  V_{k,i,j}^{r,n}
+  =
+  \min_{u\in[-1,1]}
+  \Bigl\{
+    &\Delta t\,
+    \ell_k(t_n,b_i,d_j,u;r(t_n)) \\
+    &+\frac{1}{2}
+    I_h[V_k^{r,n+1}]\!\left(b_i^+(u),d_{j,+}^{\,n}\right)
+    +
+    \frac{1}{2}
+    I_h[V_k^{r,n+1}]\!\left(b_i^+(u),d_{j,-}^{\,n}\right)
+  \Bigr\}.
+\end{aligned}
+\]
+In this discrete cost, $q_k=d_j-G_k(t_n)+\psi_{k,i}^n(u)$ is the
+realized one-step exchange. The terminal condition is \(V_k^{r,N_t}=0\). The minimizing control is stored as
+a feedback table $u_{k,i,j}^{r,n}$. On each reachable storage interpolation
+segment, the expected continuation is affine in battery power $z$. With
+segment slope $s$, the exact segment minimizer is
+\[
+ z=\Pi_{\mathrm{segment}\cap\mathrm{viable}}
+ \left[-\frac{S_{c_{\rm bat}}(r(t_n)+\gamma_k(d_j-G_k(t_n))+s)}
+ {\gamma_k}\right].
+\]
+Here $S_c(x)=\operatorname{sgn}(x)\max\{|x|-c,0\}$ denotes soft thresholding.
+The production solver checks all reachable segments and retains the smallest
+Bellman value, including endpoints. This is exact for the piecewise-linear
+continuation and piecewise-quadratic running cost; it does not assume a
+globally unimodal interpolant. Positive interpolation weights preserve the
+monotone semi-Lagrangian update \citep{barles1991convergence}.
+
+\subsection{Forward Population Simulation}
+\label{subsec:forward-population-simulation}
+
+For the penetration sweep, the population law is propagated by the transpose
+of the Bellman transition matrix. Its two demand branches and bilinear
+interpolation weights are the same as those used in the backward solve.
+Writing this stochastic matrix as $P_k^n(u_k)$, the forward update is
+\[
+ m_k^{u,n+1}=P_k^n(u_k)^\top m_k^{u,n},\qquad
+ Q_n^u=\sum_k\pi_k\sum_{i,j}m_{k,i,j}^{u,n}q_{k,i,j}^{u,n}.
+\]
+Here $q_{k,i,j}^{u,n}=d_j-G_k(t_n)+\psi_{k,i}^n(u_k^n(b_i,d_j))$.
+The calibrated clipped-lognormal initial laws are integrated onto the demand
+grid using linear interpolation weights. Owners and nonowners within a PV
+type share the same initial law. This keeps exogenous demand identical when
+penetration changes and makes the forward expected cost consistent with the
+discrete HJB value. 
+
+\subsection{ToU and MFG Computation}
+\label{subsec:numerical-mfg}
+
+The ToU case is the simplest HJB computation. The tariff
+\(r^{\mathrm{ToU}}(t)\) is fixed first, one HJB is solved for each controllable
+type, and the resulting feedbacks are simulated forward once. No aggregate
+fixed point is involved.
+
+A fresh HJB and forward response are computed at every price iteration.
+The household grid has 141 nodes in each state dimension and 1,000 time intervals.
+Demand averaging and
+the price projection are weighted adjoints, including when grids differ.
+
+For MFG, a trial price path produces a fresh household response and a
+new regional dispatch price. Limited-memory Anderson updates accelerate
+this signal iteration. The economic fixed point is
+$r=\mathcal R[Q^r]$.
+Convergence is checked against the actual unrelaxed residual, rather than
+against the size of the accelerated update.
+
+\subsection{Dispatch Sensitivities and VPP Computation}
+\label{subsec:numerical-vpp-mfc}
+The regional dispatch is solved using dimensionless generation coordinates
+and positive operating slacks. Write its equality system as
+$A x=b_0+Dq$ and its smooth strictly convex objective as $G(x)$, where $q$
+is the vector of household interval exchanges. Generation entropy, bounds,
+ramps, flows, reserves and all reservoir couplings are retained.
+With $H=\nabla^2G(x)$, implicit KKT differentiation gives
+\[
+ \begin{pmatrix}H&-A^T\\ A&0\end{pmatrix}
+ \begin{pmatrix}\dd x\\ \dd\lambda\end{pmatrix}
+ =\begin{pmatrix}0\\D\,\dd q\end{pmatrix},\qquad
+ p=\Delta^{-1}D^T\lambda.
+\]
+Thus the price Jacobian is
+$J=\Delta^{-1}D^T(AH^{-1}A^T)^{-1}D$.
+Sparse solves and residual refinement evaluate Jacobian actions without
+forming a dense time-by-time matrix. Prices and the aggregate-bill derivative are checked
+by independently resolving perturbed demand trajectories.
+
+The VPP household oracle uses
+$\Lambda[Q]=\mathcal R[Q]+D\mathcal R[Q]^*Q$.
+Starting from the MFG policy, a constrained correction uses the same coupled
+dispatch sensitivities and minimizes
+the same aggregate-bill objective over weights of complete feasible policies,
+adding fresh household responses until the full first-order gap passes.
+Demand steps are bounded and recentered during each correction; the final
+fresh-oracle gap is checked without this step restriction.
+Each mixture assigns one complete policy for the day; it does not average
+feedback tables. With final response $(F,Q)$ and a fresh oracle response
+$(\widehat F,\widehat Q)$ at the recomputed signal, the first-order gap is
+\[
+ g=F-\widehat F+\langle\Lambda[Q],Q-\widehat Q\rangle.
+\]
+VPP requires $g\le10^{-8}$ R\$/household, with numerical nonnegativity
+checked. MFG requires actual price residuals below
+$10^{-6}$ R\$/kWh and a fresh-response gap check. Dispatch KKT residuals,
+power balance and storage accounting are checked separately.
+These are finite-grid consistency and stationarity tests, not a theorem
+that Anderson iteration converges or a certificate of global VPP optimality.
+The richer LP is evaluated at the same final demands to quantify remaining
+price and physical-cost distortion.
+
+\subsection{BESS and BMP Computation}
+\label{subsec:numerical-bess-planner}
+
+BESS minimizes common cost over continuous storage schedules on the
+shared control grid, with linear dynamics and energy and power bounds.
+For each trial demand we solve the regularized dispatch problem.
+Implicit differentiation of its KKT system gives the physical-cost gradient
+\[
+ \nabla_q C_{\rm phys}(x_\varepsilon(q))
+ =D^T(AH^{-1}A^T)^{-1}AH^{-1}\nabla_x C_{\rm phys}.
+\]
+Sequential quadratic models and a cost line search update the schedule;
+absolute-power variables represent the common throughput cost. A separate
+linear storage oracle minimizes the final objective's linearization over
+the full feasible storage set. Its gap must be below $10^{-8}$
+R\$/household/day. This certifies finite-grid first-order stationarity,
+not global optimality of the composed physical-cost objective.
+Physical-cost derivatives are also checked by centered demand perturbations.
+
+For BMP, introducing absolute-power variables gives a convex quadratic
+program. The sweep solves this program directly with linear storage
+dynamics, power and energy bounds, and zero initial and terminal storage.
+Its shape terms use the common five-minute averages of the finer control-grid
+net demand, with the same averaging operator used in reporting.
+Primal-dual residuals
+and physical feasibility are checked independently.
+
+\subsection{Numerical Validation}
+\label{subsec:numerical-validation}
+
+We check the Bellman minimizer against dense control scans and
+golden-section searches, including at empty and full batteries and with
+nonconvex continuation values. For owners and nonowners, we verify that
+the forward solver conserves probability, respects the battery energy
+balance and reproduces the expected cost from the backward recursion.
+Appendix~\ref{app:results-validation} reports the finite-grid residuals,
+optimality gaps and independent dispatch checks.
+
+\section{Calibration}
+\label{sec:calibration}
+
+The calibration targets Brazilian residential electricity consumption and
+residential MMGD adoption at the aggregate level. Battery parameters define
+the counterfactual scenarios.
+
+\subsection{Calibration Targets and Data Sources}
+\label{subsec:calibration-sources}
+
+Table~\ref{tab:calibration-sources} lists the data sources and their roles.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.29\linewidth}p{0.43\linewidth}@{}}
+\toprule
+Object & Source & Role in the model \\
+\midrule
+Daily demand shape & PROCEL/PPH 2019 \citep{eletrobras2019pph} & Brazilian residential daily load profile. \\
+Demand scale & EPE Anuario 2026 \citep{epe2024estatisticas} & 2024 consumer count and demand mean reconstructed from 2025 consumption and growth. \\
+Demand volatility & Low Carbon London \citep{lowcarbonlondon2014} & Effective one-day volatility proxy from real household smart-meter population bands. \\
+PV generation curve & PVGIS Rio de Janeiro, 2023 \citep{pvgis2023tool} & Deterministic generation curve in kW per installed kWp. \\
+PV adoption and capacity & ANEEL/MMGD registry \citep{aneel2025mmgd} & July 2025 adoption anchor; June 2026 registry capacity representatives. \\
+Demand--PV coupling & Model assumption with calibrated marginals & Smooth self-consumption ordering; no direct joint Brazilian microdata is used. \\
+Battery scenarios & EPE; CEC and ARENA \citep{epe2025mmgdbatteries,cleanenergycouncil2026rooftop,arena2019savpp} & Counterfactual sizes; Brazilian market context and Australian household-storage examples. \\
+\bottomrule
+\end{tabular}
+\caption{Data sources and their role in the calibrated residential MMGD layer.}
+\label{tab:calibration-sources}
+\end{table}
+
+\subsection{Residential Demand Process}
+\label{subsec:residential-demand-process}
+
+Let \(D_t\) denote the latent household demand state in kW. The model uses the
+geometric diffusion
+\[
+  \dd D_t = a_L(t)D_t\,\dd t + \sigma_D D_t\,\dd W_t,
+  \qquad
+  a_L(t)=\frac{\dd}{\dd t}\log \bar L(t),
+\]
+where \(\bar L(t)\) is the normalized daily residential load shape extracted
+from the PPH 2019 residential curve. If \(\rho(t)\) is the PPH hourly demand
+profile, then
+\[
+  \bar L(t)=\frac{\rho(t)}{\rho(0)}.
+\]
+The hourly profile is interpolated in continuous time using PCHIP.
+The initial condition \(D_{0,i}\) is chosen from the empirical monthly
+consumption distribution. For household \(i\), with monthly consumption
+\(C_i\), define
+\[
+  s_i =
+  \frac{C_i}{30\int_0^{24}\rho(t)\,\dd t},
+  \qquad
+  D_{0,i}=s_i\rho(0).
+\]
+Then
+\[
+  \E[D_t\mid D_{0,i}] = D_{0,i}\bar L(t)=s_i\rho(t),
+\]
+so the expected daily profile preserves the household's monthly-consumption
+scale. The PPH distribution is rescaled to the reconstructed EPE 2024 residential mean,
+\(178.039\) kWh/month. With \(82.682\) million residential consumers, this is
+approximately \(484\)--\(491\) GWh/day, depending on whether the annual or
+30-day-month convention is used.
+
+The volatility is set to
+\[
+  \sigma_D = 0.1663\ \mathrm{hour}^{-1/2},
+\]
+It is obtained by matching normalized household-day bands from Low Carbon
+London smart-meter paths, used as a proxy in the absence of comparable
+Brazilian data. Appendix~\ref{app:demand-volatility-validation} gives the
+fitting procedure and diagnostics.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{calibration_demand_load_shape.pdf}
+\caption{PPH 2019 residential load curve and normalized model shape
+\(\bar L(t)\).}
+\label{fig:calibration-demand-shape}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{calibration_demand_lognormal_fit.pdf}
+\caption{Household monthly-consumption distribution and lognormal
+approximation used for the initial demand state.}
+\label{fig:calibration-demand-distribution}
+\end{figure}
+
+\subsection{Residential PV Calibration}
+\label{subsec:residential-pv-calibration}
+
+PV generation is deterministic at the household level in the baseline
+calibration. A household with installed capacity \(K_i\) has
+\[
+  G_i(t)=K_i\bar g(t),
+\]
+where \(\bar g(t)\) is the PVGIS Rio de Janeiro output curve for a 1 kWp
+system. The model-ready curve has daily integral \(3.996\) kWh per kWp and peak
+output \(0.584\) kW per kWp.
+
+The PV capacity marginal is calibrated from ANEEL residential MMGD data. The
+reference group is residential, physical-person ownership, and one credited
+consumer unit. Table~\ref{tab:pv-types} gives the four representative types: no solar,
+small, medium and large PV. The population shares sum to the residential PV
+adoption share \(3.63\%\), while the conditional PV-owner shares and
+representative capacities reproduce the ANEEL small/medium/large capacity
+reduction.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Type & Population share & PV-owner share & Capacity \(K_j\) (kWp) \\
+\midrule
+No solar & \(96.3716\%\) & -- & \(0.000\) \\
+Small PV & \(1.2630\%\) & \(34.81\%\) & \(2.995\) \\
+Medium PV & \(1.4028\%\) & \(38.66\%\) & \(5.209\) \\
+Large PV & \(0.9626\%\) & \(26.53\%\) & \(11.928\) \\
+\bottomrule
+\end{tabular}
+\caption{Calibrated residential PV type distribution.}
+\label{tab:pv-types}
+\end{table}
+
+With the Rio de Janeiro
+PVGIS curve, the representative systems produce about \(12.0\), \(20.8\), and
+\(47.7\) kWh/day. After the coupling, the corresponding mean household demands
+are about \(10.5\), \(15.2\), and \(23.4\) kWh/day, so the generation-to-demand
+ratios are \(1.15\), \(1.39\), and \(2.07\). The large-PV type still exports material energy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{calibration_pvgis_smooth_curve.pdf}
+\caption{Smoothed PVGIS generation curve \(\bar g(t)\) for Rio de Janeiro,
+in kW per installed kWp.}
+\label{fig:calibration-pvgis}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{calibration_aneel_three_type.pdf}
+\caption{Three-type ANEEL capacity reduction used for the residential PV
+capacity marginal.}
+\label{fig:calibration-aneel-types}
+\end{figure}
+
+We also do not have available data for the joint distribution of household demand and installed PV size. So for the calibration we use a smooth self-consumption heuristic: larger PV systems are assigned with higher probability to higher demand households, but in a way that ANEEL capacity marginals are preserved. For the monthly demand \(C\), we define the unnormalized PV-type ratio
+
+\[
+  q_j(C)=
+  \exp\left[
+    -\frac{1}{2}
+    \left(
+      \frac{\log C-\log C_j^\star}{h}
+    \right)^2
+  \right],
+  \qquad
+  C_j^\star=K_jY_{\mathrm{PV}},
+  \qquad
+  h=0.25,
+\]
+where \(Y_{\mathrm{PV}}\) is monthly PVGIS generation per kWp. The type
+probabilities are
+\[
+  p_j(C)=
+  \frac{w_jq_j(C)}
+  {1+\sum_k w_kq_k(C)},
+  \qquad
+  p_0(C)=
+  \frac{1}{1+\sum_k w_kq_k(C)}.
+\]
+The weights \(w_j\) are solved so that integrating \(p_j(C)\) over the
+EPE-scaled demand distribution recovers the ANEEL owner shares for small,
+medium, and large PV systems.
+
+The source calibration is performed in monthly energy because the EPE
+consumption data and the PVGIS energy yield are monthly quantities. For the
+one-day model, we convert monthly household demand to its 30-day daily mean,
+\[
+  d=\frac{C}{30},
+  \qquad
+  f_d(d)=30f_C(30d).
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{calibration_solar_coupling.pdf}
+\caption{Calibrated demand--PV coupling expressed in mean daily demand
+\(d=C/30\) (kWh/day). The type weights are fitted to the underlying monthly
+EPE-scaled household-demand data.}
+\label{fig:calibration-solar-coupling}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{calibration_solar_energy_balance.pdf}
+\caption{Monthly demand and PV generation by representative PV-owner type.}
+\label{fig:calibration-solar-energy-balance}
+\end{figure}
+
+This yields \(18.66\) GW of modeled residential PV capacity and
+\(27.22\) TWh/year of residential PV generation, about \(15.4\%\) of EPE 2024
+residential demand.
+
+\subsection{PV-Adoption Exploration and the Residential Duck Curve}
+\label{subsec:calibration-pv-adoption-exploration}
+
+As a calibration-adjacent exploration, we project the calibrated residential
+PV fleet to higher adoption levels while leaving the aggregate demand path
+unchanged. Figure~\ref{fig:pv-adoption-growth-monte-carlo-net-load} compares
+the current calibrated case with proportional increases in distributed PV
+output. Because the same Monte Carlo demand realization is used for every
+curve, the differences isolate the effect of additional PV adoption.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{simulations/pv_adoption_growth_monte_carlo_net_load.pdf}
+  \caption{Current residential photovoltaic adoption baseline and higher
+  photovoltaic adoption stress tests. The current calibrated photovoltaic
+  adoption share is \(3.63\%\). The dashed curves increase distributed
+  photovoltaic output by \(10\%\), \(25\%\), \(50\%\), and \(100\%\), while
+  holding the Monte Carlo aggregate demand path fixed.}
+  \label{fig:pv-adoption-growth-monte-carlo-net-load}
+\end{figure}
+
+At the current adoption level, the residential PV fleet already pushes the
+middle of the day below the no-PV demand curve, but average residential net
+load remains positive throughout the day. In the projections, additional
+adoption mainly affects the late-morning and early-afternoon window. A \(50\%\)
+increase in distributed PV output is enough to make the calibrated residential
+contribution negative around midday, and doubling current adoption produces a
+visibly deeper midday valley. The evening peak is almost unchanged in this
+no-battery exploration. This timing mismatch motivates the battery-control
+experiments reported in Section~\ref{sec:results}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{simulations/pv_adoption_growth_mc_15_agents.png}
+  \caption{Monte Carlo grid-exchange trajectories for \(15\) households in
+  the PV-adoption exploration.}
+  \label{fig:pv-adoption-growth-monte-carlo-agents}
+\end{figure}
+
+\subsection{Calibrated Residential MMGD Net Load}
+\label{subsec:calibrated-net-load}
+
+The no-battery grid exchange is
+\[
+  D_i^{\mathrm{grid}}(t)=L_i(t)-G_i(t).
+\]
+
+Figure~\ref{fig:calibration-residential-grid-gw} shows the resulting baseline
+in aggregate units.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{calibration_residential_grid_gw.png}
+\caption{Calibrated residential demand, PV production, and net grid exchange
+converted to GW. The left panel uses all residential consumers; the right panel
+conditions on PV adopters.}
+\label{fig:calibration-residential-grid-gw}
+\end{figure}
+
+\subsection{Battery Scenario Layer}
+\label{subsec:battery-scenario-layer}
+
+The no-battery residential baseline is a modeling assumption, consistent
+with EPE's prospective household-storage analysis \citep{epe2025mmgdbatteries}.
+We therefore use counterfactual battery sizes informed by Australian
+subsidy and rooftop-storage evidence
+\citep{australia2025homebatteries,cleanenergycouncil2026rooftop,arena2019savpp}.
+The scenario range is
+\[
+  E_i^B \in [5,20]\ \mathrm{kWh},
+  \qquad
+  P_i^B \in [2.5,10]\ \mathrm{kW},
+\]
+with a PV-linked version
+\[
+  E_i^B=\min\{\alpha K_i^{PV},\bar E\},
+  \qquad
+  \alpha\in[1,2]\ \mathrm{kWh/kWp},
+  \qquad
+  \bar E\in[14,20]\ \mathrm{kWh},
+\]
+and
+\[
+  P_i^B=\min\{cE_i^B,\bar P\},
+  \qquad
+  c\in[0.5,0.75]\ \mathrm{h}^{-1},
+  \qquad
+  \bar P\in[5,10]\ \mathrm{kW}.
+\]
+The operating comparisons use the uncapped case \(E_i^B=2K_i^{PV}\) with \(P_i^B=E_i^B/(2\,\mathrm{h})\), a high-flexibility scenario especially for households with large PV systems. 
+
+For battery owners, the private quadratic exchange coefficient is
+$\gamma_k=\chi_f/P_k^2$, where $\chi_f=0.112/(s_0 f)$,
+$s_0=0.0362836702330571$ is the reference PV share and $f$ is the
+fraction of PV owners with batteries. For the medium-PV owner at
+$f=0.25$, $\gamma_k=0.4551$. MFG, ToU and VPP use the same coefficient
+for a given type and ownership share as PV adoption varies. This
+preference enters the household objective. Battery wear costs
+0.003 R\$/kWh of throughput. The BESS and BMP benchmarks
+use the common operating cost and the shape objective, respectively.
+
+The fixed ToU tariff uses off-peak, intermediate and peak rates of
+0.886498, 1.136498 and 1.436498 R\$/kWh. Its level matches the MFG
+net bill by applying both prices to the same no-battery exchange profile,
+including PV exports. We use the MFG price at 3.63\% PV adoption and
+25\% battery ownership. Adding a constant to all rates preserves
+the tariff windows and price differences. We apply this calibration
+across the adoption sweep.
+
+\subsection{ONS Data for the Regional Operator}
+\label{subsec:regional-operator-data}
+The regional dispatch calibration uses public ONS records for September 2024.
+Hourly subsystem balances, plant generation and operational availability
+identify the four subsystems (North, Northeast, Southeast/Centre-West and
+South), renewable generation ceilings and the operating envelopes of the
+matched thermal fleet \citep{onsbalance,onsgeneration,onsavailability}.
+Forty-two thermal plants have unambiguous matches to weekly variable operating
+costs (CVUs) \citep{onscvu}. Remaining thermal generation is held at its observed
+level; its unobserved variable costs are excluded from cost levels.
+Rooftop solar is removed once when constructing the central-generation
+requirement and is already included in household net exchange.
+
+Daily equivalent stored energy by subsystem provides initial reservoir
+energy and storage capacity, using the previous day's observation and a
+720-hour conversion from MW-month to MWh \citep{onsearregional}.
+Hourly interchanges identify the North--Northeast, North--Southeast,
+Northeast--Southeast and Southeast--South corridors \citep{onsinterchange}.
+Their working bounds are 1.1 times the largest absolute training-period
+flow; these are empirical scenario envelopes, not official network ratings.
+Minimum-output and ramp envelopes are estimated from 1--20 September;
+ramps constrain hourly average output because that is the measurement
+resolution. They do not identify engineering minute-level ramp rates.
+
+The shared regional hydro utilization and stored-water scarcity coefficients
+are inherited from a national nonnegative regression on utilization and prior-day storage depletion
+against ONS marginal operating costs over 1--20 September.
+They define reduced-form convex hydro and water opportunity cost curves;
+they are not the official multidimensional future-cost cuts passed from
+DECOMP to DESSEM \citep{cepelcoupling}. The reference conditions are
+5 September 2024, which lies inside that estimation period.
+The model includes one equivalent reservoir per subsystem and omits
+individual hydraulic cascades, inflows, binary commitment and detailed
+network security constraints.
+
+Original physical inputs are hourly; CMO observations are half-hourly
+\citep{onscmohalfhour}. Subhourly power profiles are reconstructed by
+interpolating cumulative hourly energy and differencing over each numerical
+interval, preserving native energy totals. This reconstruction adds no
+observational resolution. Dispatch uses 288 five-minute intervals and
+households use 1,000 intervals, coupled by energy-preserving averaging and
+its weighted adjoint. Both are finer than the half-hour scheduling intervals
+included in DESSEM \citep{cepeldessem}. Initial household demand and PV calibration retain
+their original sources and typical-day interpretation.
+
+With $N_h=82.682$ million households and fixed regional load-share weights
+$w_r$, household exchange is embedded as
+\[
+Y_{r,n}=Y^{\mathrm{ref}}_{r,n}
+ +\frac{N_h}{10^6}w_r(Q_n-Q_n^0),
+\]
+where regional $Y$ is in GW and household $Q$ is in kW per household;
+$Q^0$ is the no-battery exchange at the reference 3.63\% PV adoption share,
+held fixed also in the PV-growth scenarios. The weights are approximately
+$(0.10660,0.16204,0.57015,0.16121)$ and represent a scenario allocation,
+not observed regional battery shares. The common price multiplier
+$\zeta=2.9606004068$ is retained for comparability with the prescribed
+household tariff; model settlement signals are not regulated PLD forecasts.
+
+Conditional replay checks on additional September dates expose remaining
+limitations: large observed CMO spikes are not reproduced, and the
+21 September case is infeasible under the empirical hourly operating
+envelopes. These checks do not establish out-of-sample predictive accuracy.
+Source URLs, archived file hashes, fitted coefficients and numerical
+resolution checks accompany the simulation inputs.
+
+\subsection{Operator Cost and Regularization Parameters}
+\label{subsec:operator-calibration}
+The shared regional coefficients are
+$\beta_0=0$, $\kappa=479.590146$ and $\beta_E=260.440504$ R\$/MWh.
+The physical LP reference uses 800 hydro cost segments per subsystem and
+64 cumulative water-cost segments per reservoir. The smooth comparison
+uses the underlying convex curves with $\mu=0.0125$ R\$/kWh generation
+entropy and $\nu=5\times10^{-9}$ R\$/kWh explicit barriers, with the
+normalizations in Appendix~\ref{app:operator-regularization}.
+Entropy selection considers both LP price agreement and stability of the
+marginal aggregate-bill signal, rather than price levels alone.
+The price multiplier remains $\zeta=2.9606004068$.
+Upward reserve is a scenario requirement of 3\% of national demand, with
+15-minute deliverability inferred from the empirical ramp envelopes;
+these values are modeling assumptions rather than asserted ONS rules.
+Generation availability, weekly plant CVUs, fixed thermal residuals and
+initial storage are frozen from the archived ONS inputs for every case.
+The same operator parameters and national background are used across
+mechanisms and penetration levels. Same-demand comparisons quantify the
+remaining distortion relative to the richer LP; source and solver hashes
+are retained with the new campaign.
+
+\clearpage
+\section{Results}
+\label{sec:results}
+We explore household operation and compare the incentives at the current
+PV adoption rate of 3.63\% across different levels of battery penetration.
+We then increase the proportion of households with PV.
+Battery sizing and numerical settings are matched across the comparisons.
+When increasing the proportion of households with PV, we retain the
+calibrated association between household demand and PV-system size.
+
+We report the daily operating cost in R\$ per household in the population.
+To determine this cost, we sum thermal generation, hydro utilization and
+water opportunity costs for the regional dispatch, normalize by the entire
+household population, and add battery throughput cost on the same basis.
+Settlement transfers, dispatch regularization, exchange penalties and
+equipment investment are excluded from this cost.
+
+For five-minute mean household exchange $Q_n$ and no-battery exchange
+$A_n$ at the same PV share, let $\bar A$ be the daily mean of $A$ and
+$\Delta t=1/12$ hour. The shape score and recovery relative to BMP at
+ownership $b$ are
+\[
+ S(Q)=\Delta t\sum_n(Q_n-\bar A)^2+
+       \frac{2}{\Delta t}\sum_n(Q_n-Q_{n-1})^2,\qquad
+ R_b(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^{\rm BMP}_b)} .
+\]
+This recovery metric compares the improvement in combined flatness and
+ramping over the no-battery case with the improvement achieved by BMP.
+A negative value means the daily shape score worsens relative to no storage.
+
+\subsection{Model Exploration}
+\label{subsec:operation-comparison}
+Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
+responding to the MFG equilibrium price at reference PV adoption and
+25\% battery ownership. We select a demand path with 23.21 kWh of daily
+consumption and 20.82 kWh of PV generation, covering 89.7\% of daily demand.
+The plots show that, during solar hours, the
+battery absorbs part of the PV surplus, increasing stored energy and
+reducing grid exports. When the price rises in the evening, the household
+draws on that energy, reducing its reliance on the grid, as expected.
+The signed difference between the two grid-exchange curves is the
+realized battery power $\psi_k(B_t^k,u_t^k)$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
+\caption{Operation of a matched medium-PV household under MFG. From top:
+settlement price, grid exchange, physical battery power and stored energy.
+The demand path is selected so daily PV generation covers approximately
+90\% of consumption. Dashed grid exchange is the same demand and PV
+realization without a battery. Positive grid exchange is import; negative
+exchange is export.}
+\label{fig:mfg-household-operation}
+\end{figure}
+Figure~\ref{fig:matched-household-operation} retains the same household,
+demand, PV, sizing and initial storage. We now compare household operation
+under the MFG price, the ToU tariff and a VPP-assigned policy.
+At 18{:}00 the ToU rate jumps from 1.136498 to 1.436498 R\$/kWh.
+The household immediately increases discharge, producing the step in
+battery power and the drop in grid exchange. The equilibrium price
+spreads discharge across the evening, similarly to the VPP-assigned policy.
+\begin{figure}[H]\centering
+    
+\includegraphics[width=\linewidth]{results_study/02_matched_household.pdf}
+\caption{Matched household operation across incentives: grid exchange,
+battery power and stored energy. All curves share demand and PV output
+and start with empty storage. MFG and VPP use their respective population
+solutions.}
+\label{fig:matched-household-operation}
+\end{figure}
+
+\subsection{Comparisons at Current PV Penetration}
+\label{subsec:cost-recovery}
+\label{subsec:net-demand-prices}
+We now follow aggregate grid exchange and the operator price as battery
+ownership increases among PV owners at current PV adoption.
+Figure~\ref{fig:penetration-cost-recovery} places each solution by its daily
+system operating cost (horizontal axis) and the shape improvement it
+achieves (vertical axis). In this plot, a move to the left means lower
+system operating cost, while a move upward means a reduction in the
+combined flatness and ramp score.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
+\caption{Common operating cost versus duck-curve recovery at current PV
+adoption. Colors identify methods and markers identify battery ownership
+among PV owners. Curves connect computed solutions at 5-percentage-point
+ownership increments from 5\% to 100\%; markers show only the labeled
+ownership shares. Lower cost and higher recovery are preferable. BESS
+minimizes common cost, VPP minimizes aggregate private cost and BMP
+targets demand shape; capacities are matched at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
+\label{fig:penetration-cost-recovery}
+\end{figure}
+
+At full ownership, decentralized MFG achieves 71.1\% recovery at
+3.1970 R\$/household/day, capturing 92.6\% of the cost reduction achieved
+by centralized BESS (3.1944, 65.9\% recovery). VPP achieves 83.2\% at
+3.1975 by coordinating household policies. Under ToU, cost falls from
+3.2259 at 10\% ownership to a minimum of 3.2047
+at 90\% on the simulated grid, reaching 3.2056 at full ownership.
+The full-ownership saving is 0.73\% against no storage,
+although shape recovery falls to $-265.5\%$.
+
+Figure~\ref{fig:penetration-demand} shows why those two measures diverge.
+Fixed tariff windows shift solar energy into the evening, but also direct
+many batteries to change power together. As ownership rises, these steps
+require faster changes in dispatch. At full ownership the largest
+five-minute ramp reaches 1.561 kW/household/hour under ToU and 0.158
+under MFG. Battery operation therefore produces a ramp under ToU that
+is approximately ten times as large as under MFG.
+Figure~\ref{fig:household-synchronization} shows how charging and
+discharging coincide across households at tariff changes. This pattern
+is consistent with the diminishing ToU cost gains.
+The cost comparison includes generation and wear together and does not
+assign a separate monetary cost to each ramp.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{results_study/04_current_net_demand.pdf}
+\caption{Five-minute mean net demand at current PV adoption. Panels
+identify methods and colors identify battery ownership among PV owners;
+dashed lines show the common no-battery demand. All panels share axes.
+Positive values are net imports.}
+\label{fig:penetration-demand}
+\end{figure}
+
+Figure~\ref{fig:penetration-prices} evaluates the marginal dispatch price
+along each resulting load. The flatter stretches in the BESS panel are
+consistent with the timing of central storage. Charging in a cheaper hour
+and displacing generation in a more expensive hour reduces physical system
+cost until the marginal gain is exhausted or a storage limit binds.
+In particular, the relevant marginal costs can differ across charging
+and discharging hours because throughput carries a cost.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{results_study/05_current_prices.pdf}
+\caption{Operator marginal prices at the demands in
+Figure~\ref{fig:penetration-demand}, with matching panels and colors.
+These are MFG and VPP settlement prices. ToU households face their
+prescribed tariff; BESS and BMP operator prices are evaluated ex post.
+The VPP optimization signal differs from its settlement price. Dashed
+lines show the no-battery operator price.}
+\label{fig:penetration-prices}
+\end{figure}
+
+\subsection{Scenarios with Increasing PV Penetration}
+\label{subsec:pv-growth-results}
+
+PV adoption rises from 3.63\% to 5\%, 7.5\% and 10\% of all households.
+At fixed conditional battery ownership, this adds both PV generation and
+aggregate storage. Figure~\ref{fig:pv-growth-demand} shows the MFG response:
+additional storage absorbs a larger share of midday production and
+discharges over the evening. At full ownership, the minimum five-minute
+exchange is 0.0413 kW/household at 7.5\% PV and 0.0062 at 10\% PV.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth]{results_study/07_pv_growth.pdf}
+\caption{Mean grid exchange under MFG as PV adoption increases. Each panel
+fixes the fraction of all households with PV. Colors show battery ownership
+among PV owners. Negative exchange denotes export.}
+\label{fig:pv-growth-demand}
+\end{figure}
+
+Figure~\ref{fig:tou-pv-growth} repeats the comparison under ToU on the same axes.
+At 7.5\% PV, the largest five-minute ramp under ToU rises from
+1.077 kW/household/hour at 50\% ownership to
+3.334 at full ownership, at the 21{:}00 and
+5{:}40 tariff transitions, respectively. Over the same change
+in ownership, ToU savings relative to no storage fall from
+1.91\% to 0.46\%.
+Under MFG, the maximum ramp falls from 0.167 to 0.148 kW/household/hour.
+At 10\% PV and 50\% ownership, the maximum ramp is
+1.455 under ToU and 0.164 under MFG. We see that MFG continues to
+moderate ramps as PV penetration increases, while the ramps under ToU
+become more pronounced.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth]{results_study/08_tou_growth.pdf}
+\caption{Mean grid exchange under ToU. Panel positions, colors and scales
+match Figure~\ref{fig:pv-growth-demand}. Each panel shows the no-battery
+baseline and battery ownership of 25\%, 50\% and 100\% among PV owners.}
+\label{fig:tou-pv-growth}
+\end{figure}
+
+At 25\% battery ownership, both mechanisms lower operating cost across all four PV
+shares (Table~\ref{tab:pv-growth-capped-results}). At 10\% PV, the ToU maximum ramp reaches
+0.327 against 0.182 under MFG.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}
+\toprule
+PV share & Method & Common cost & Saving (\%) & Recovery (\%) & Max. ramp\\
+\midrule
+3.63\% & ToU & 3.2188 & 0.32 & 54.5 & 0.181\\
+ & MFG & 3.2193 & 0.31 & 48.6 & 0.180\\
+\addlinespace
+5\% & ToU & 3.1089 & 0.54 & 59.6 & 0.182\\
+ & MFG & 3.1094 & 0.53 & 56.4 & 0.180\\
+\addlinespace
+7.5\% & ToU & 2.9208 & 1.12 & 65.6 & 0.231\\
+ & MFG & 2.9211 & 1.11 & 67.4 & 0.181\\
+\addlinespace
+10\% & ToU & 2.7503 & 2.43 & 68.1 & 0.327\\
+ & MFG & 2.7491 & 2.48 & 74.3 & 0.182\\
+\bottomrule
+\end{tabular}
+\caption{ToU and MFG across PV shares at 25\% battery ownership among PV owners.
+Common cost is R\$/population household/day; saving is relative to the same
+PV share without batteries. Recovery is normalized against BMP at 25\%
+ownership for that PV share. Maximum ramp is the largest absolute adjacent
+five-minute net-demand change divided by $1/12$ hour, in kW/household/hour.}
+\label{tab:pv-growth-capped-results}
+\end{table}
+
+
+At full battery ownership, the distinction is stronger
+(Table~\ref{tab:adoption-full-ownership}). At 7.5\% PV, ToU saves 0.46\%,
+compared with 3.06\% under MFG. At 10\% PV, ToU raises common
+cost by 1.17\% above no storage, while MFG saves 5.59\%, compared with
+5.53\% for VPP and 5.60\% for BESS. MFG recovers 87.7\% of the
+full-ownership shape benchmark, between BESS (86.8\%) and VPP (94.4\%).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+PV share & Method & Common cost & Saving (\%) & Recovery (\%)\\
+\midrule
+3.63\% & ToU & 3.2056 & 0.73 & -265.5\\
+ & MFG & 3.1970 & 1.00 & 71.1\\
+ & VPP & 3.1975 & 0.98 & 83.2\\
+ & BESS & 3.1944 & 1.08 & 65.9\\
+\addlinespace
+5\% & ToU & 3.0948 & 0.99 & -420.7\\
+ & MFG & 3.0762 & 1.59 & 77.1\\
+ & VPP & 3.0769 & 1.57 & 91.6\\
+ & BESS & 3.0745 & 1.64 & 74.1\\
+\addlinespace
+7.5\% & ToU & 2.9404 & 0.46 & -681.5\\
+ & MFG & 2.8636 & 3.06 & 83.4\\
+\addlinespace
+10\% & ToU & 2.8519 & -1.17 & -900.7\\
+ & MFG & 2.6613 & 5.59 & 87.7\\
+ & VPP & 2.6630 & 5.53 & 94.4\\
+ & BESS & 2.6610 & 5.60 & 86.8\\
+\bottomrule
+\end{tabular}
+\caption{Full battery ownership among PV owners. Cost is R\$/population household/day and saving is relative to no storage. Recovery uses the no-battery and full-ownership BMP cases at each PV share. At 7.5\% PV, the available full-ownership comparisons are ToU and MFG.}
+\label{tab:adoption-full-ownership}
+\end{table}
+
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Comparing ToU and MFG, we see that both pricing schemes move excess solar
+generation to hours of higher demand. However, under the fixed-step ToU
+tariff used here, many batteries switch power at the same price step.
+This synchronization is particularly evident when every PV household
+owns a battery, increasing operating cost by 1.17\% relative to the
+no-battery case at 10\% PV adoption.
+
+The MFG price links household incentives to constrained regional
+hydrothermal dispatch calibrated with ONS data. At current PV adoption
+and full battery ownership among PV households, MFG achieves 71.1\%
+of BMP's duck-curve shape improvement and 92.6\% of the BESS
+operating-cost saving, with matched aggregate energy and power.
+In the modeled Brazilian scenarios, this pricing mechanism recovers
+much of coordinated storage's operating-cost benefit while avoiding
+the pronounced switching ramps observed under the prescribed ToU tariff.
+
+The convex potential combines households' exchange penalties and battery
+wear with the regularized cost of dispatch. Under the assumptions of
+Proposition~\ref{prop:mfg-potential}, this system-level objective has a
+unique minimizer. At the marginal cost of serving the resulting load, each
+household finds its own schedule optimal, establishing existence and
+uniqueness of the decentralized equilibrium.
+
+In the simulations, we prescribe ownership shares and exclude investment
+costs, leaving the profitability of installing batteries and the resulting
+adoption decisions outside the scope of this study. These questions could
+be addressed in subsequent work on incentive design. The gains from PV
+adoption could serve as a baseline for assessing the additional gains from
+hybrid PV--battery systems, a comparison relevant to the Brazilian debate
+on the Tarifa Hora Certa proposal \citep{aneel2026horacerta}.
+
+A natural extension is stochastic solar generation on both the household
+and operator sides, allowing us to examine how marginal-cost pricing
+responds to unexpected irradiance changes and supports grid operation.
+
+\clearpage
+\section*{Code and Data Availability}
+\ifx\repositoryurl\emptyrepositoryurl
+The simulation code, processed model inputs, numerical results and
+reproduction instructions are prepared for release in a companion GitHub
+repository. Its URL will be added to the final manuscript.
+\else
+The simulation code, processed model inputs, numerical results and
+reproduction instructions are available at \url{\repositoryurl}.
+\fi
+
+
+\appendix
+\section{Mathematical Details}
+\subsection{Dispatch Regularization}
+\label{app:operator-regularization}
+
+The smooth dispatch uses the hydro and water cost curves in Section~\ref{subsec:operator-dispatch}. For each positive-capacity
+generation variable $x_{j,n}$ with capacity $U_{j,n}$, let $y=x_{j,n}/U_{j,n}$.
+The generation entropy in normalized household units is
+\[
+ \mathcal E_\mu=\frac{\mu}{S}\sum_{j,n}\Delta_nU_{j,n}
+ \{y_{j,n}\log y_{j,n}+(1-y_{j,n})\log(1-y_{j,n})\}.
+\]
+The entropy coefficient is $\mu=0.0125$ R\$/kWh \citep{weed2018entropic}.
+
+For every remaining physical coordinate let
+$z_j=(x_j-l_j)/W_j\in(0,1)$, where $W_j=u_j-l_j>0$.
+For inequality $a_i^Tx\le b_i(Y)$ introduce normalized positive slack
+$s_i=(b_i(Y)-a_i^Tx)/\sigma_i$, with
+$\sigma_i=\max\{\sum_j|a_{ij}|W_j,10^{-3}\}$ in the corresponding
+power or energy units. The explicit log barrier is
+\[
+ \mathcal L_\nu=-\nu\sum_j\omega_j\log[z_j(1-z_j)]
+                -\nu\sum_i\eta_i\log s_i.
+\]
+Here $\nu=5\times10^{-9}$ R\$/kWh.
+For interval power coordinates $\omega_j=\Delta_nW_j/S$; daily energy
+coordinates use $\omega_j=W_j/S$. Inequality weights are
+$\eta_i=\Delta_n\sigma_i/S$, except hourly-average ramp inequalities,
+which use $\eta_i=\sigma_i/S$. Fixed coordinates and redundant constant
+inequalities are eliminated before forming the barriers.
+
+The regional physical cost uses the fixed multiplier $\zeta$, while
+$\mu$ and $\nu$ above already have household price-signal units. Entropy
+and barrier contributions are excluded from reported physical costs.
+Section~\ref{subsec:numerical-vpp-mfc} gives the implicit KKT system for prices and the VPP bill gradient.
+
+\subsection{Dispatch Proof and HJB--Fokker--Planck Connection}
+\label{app:theory-details}
+\label{app:vpp-mfc-derivation}
+
+\paragraph{Proof of Lemma~\ref{lem:dispatch-regularity}.}
+Eliminate fixed variables and redundant constant inequalities, and introduce
+positive slacks for the remaining operating inequalities. In dimensionless
+coordinates write $Ax=b_0+TY$ for the resulting balance, reservoir and slack
+equalities, and let $G(x)$ be the regularized objective. The strict coordinate
+domain $\Omega$ has $0<z_j<1$ for finite-width physical variables and positive
+operating slacks. Its image under the affine equations defines $\mathcal D$.
+Convexity follows by mixing strictly feasible dispatches. Full row rank of $A$
+gives a right inverse, so a sufficiently small change of $Y$ can be matched
+by a small change of $x$ within $\Omega$; hence $\mathcal D$ is open.
+
+Generation entropy and positive bound/slack barriers give a positive definite
+Hessian of $G$; the hydro and water curves are convex. For fixed $Y$, finite
+physical bounds and the linear slack equations bound all primal coordinates.
+The barriers diverge when a remaining bound or inequality becomes active,
+whereas the other terms are bounded below on this feasible closure. Thus
+sublevel sets are compact inside $\Omega$, giving existence and uniqueness.
+For a convergent load sequence $Y^j\to Y$ with finite limiting cost, the same
+bounds apply uniformly. A convergent subsequence of optimal primal variables
+therefore remains inside $\Omega$ and is feasible at $Y$. Continuity of $G$
+proves lower semicontinuity of the extended value, including divergence at
+an excluded boundary. Convexity of the value follows by mixing dispatches.
+
+The KKT system and its Jacobian are
+\[
+ \nabla G(x)-A^T\lambda=0,\quad Ax=b_0+TY,\qquad
+ \begin{pmatrix}\nabla^2G(x)&-A^T\\A&0\end{pmatrix}.
+\]
+A null vector $(v,\eta)$ has $Av=0$ and
+$v^T\nabla^2G(x)v=0$, hence $v=0$; full row rank gives $\eta=0$.
+The implicit function theorem yields smooth primal variables and multipliers.
+The envelope derivative is $\nabla_YV_\varepsilon=T^T\lambda$, including the
+load dependence of reserve requirements. Therefore $V_\varepsilon$ is $C^2$.
+Composition with the regional averaging map $M$ gives the stated
+Fr\'echet derivatives, and symmetry of the cost Hessian gives weighted
+self-adjointness. This argument covers the full regional system.
+
+\paragraph{Connection to HJB and population laws.}
+An admissible physical power yields $u_k=z_k/P_k$ with identical dynamics
+and cost; conversely, replacing outward commands by zero preserves
+trajectories and lowers cost. Viable powers are $[0,P_k]$ at $b=0$,
+$[-P_k,0]$ at $b=E_k$, and $[-P_k,P_k]$ inside. This equivalence adds
+neither reflection nor a terminal SOC constraint.
+
+The equivalent constrained formulation has continuous drift $\dot B=z_k$;
+$\psi_k$ is discontinuous for outward commands at a boundary. For the
+Markov demand and piecewise-continuous signals used here, the viscosity
+interpretation uses the physical-power Hamiltonian: subsolution in the
+battery interior, supersolution up to its boundaries, matching values at
+price switches, and $V(T)=0$ \citep{fleming2006controlled}. No Dirichlet
+battery value is imposed. A sufficiently regular value function and a
+measurable minimizing selector with a well-posed viable closed loop yield
+optimality by It\^o verification. The process theorem does not prove
+existence of this selector and closed loop; a viscosity solution alone
+supplies no pointwise gradient.
+
+For such a feedback, It\^o's formula gives the weak Fokker--Planck identity
+\[
+\begin{gathered}
+\langle\varphi,m_k^u(t)\rangle-\langle\varphi,m_{0,k}\rangle
+=\int_0^t\langle\mathcal L_s^{u_k}\varphi,m_k^u(s)\rangle\,ds,\\
+\mathcal L_s^{u_k}\varphi
+=\psi_k(b,u_k(s,b,d))\,\partial_b\varphi
++a_L(s)d\,\partial_d\varphi
++\frac{\sigma_D^2d^2}{2}\,\partial_{dd}\varphi .
+\end{gathered}
+\]
+Here $\langle\varphi,m\rangle=\int\varphi\,dm$. Tests are smooth up to the
+battery boundaries, with unrestricted boundary values and compact support
+in $d>0$. Thus boundary atoms are allowed, without reflection, and
+$Q^z=Q^u$. An optimal selector satisfying price consistency represents
+the process equilibrium through HJB--FP; coupled PDE well-posedness and
+feedback uniqueness at unvisited states are not asserted.
+
+\section{Numerical Verification}
+\label{app:results-validation}
+
+All 120 method records satisfy the dispatch constraints in an independent
+reconstruction. The largest MFG price residual is $6.68\times10^{-7}$
+R\$/kWh (tolerance $10^{-6}$). Across the 27 MFG, 16 VPP and 16 BESS
+solutions, the largest optimality or stationarity gap is $9.65\times10^{-9}$
+R\$/household/day (tolerance $10^{-8}$). The VPP and BESS checks establish
+finite-grid stationarity. Primal-dual checks verify the 16 BMP solutions.
+
+At each of the 30 final demand profiles at reference PV adoption, we also
+solved the regional linear program with demand held fixed. The largest
+absolute difference in physical dispatch cost was 0.00668\%, and the largest
+mean price difference was 0.004479 R\$/kWh.
+Table~\ref{tab:regularized-results} shows the full-ownership comparison.
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}
+\toprule
+Case & Regional LP & Smooth dispatch & Difference (\%)\\
+\midrule
+No battery & 3.22910 & 3.22927 & +0.00549\\
+ToU & 3.20179 & 3.20196 & +0.00540\\
+MFG & 3.19407 & 3.19425 & +0.00573\\
+VPP & 3.19431 & 3.19451 & +0.00630\\
+BESS & 3.19152 & 3.19173 & +0.00668\\
+BMP & 3.19935 & 3.19956 & +0.00658\\
+\bottomrule
+\end{tabular}
+\caption{Physical dispatch cost at full ownership and current PV adoption, in R\$/household/day. Each LP holds the corresponding final net demand fixed.}
+\label{tab:regularized-results}
+\end{table}
+
+
+\section{Demand Calibration and Battery Synchronization}
+\label{sec:supporting-results}
+\subsection{Demand Volatility Calibration}
+\label{app:demand-volatility-validation}
+
+The Low Carbon London sample contains 99 households and 70,391 complete
+household-days. We convert half-hourly meter readings to kW and average
+them by hour. Normalizing the cross-sectional quantiles by the London
+demand level and median profile isolates the spread used to calibrate
+$\sigma_D=0.1663\ \mathrm{hour}^{-1/2}$. Figure~\ref{fig:appendix-london-model-band-match}
+compares that spread with the simulated bands. Brazilian data determine
+the demand level and daily profile in Section~\ref{sec:calibration}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{appendix_london_model_band_match.png}
+\caption{Normalized Low Carbon London demand bands compared with the calibrated
+GBM model bands.}
+\label{fig:appendix-london-model-band-match}
+\end{figure}
+
+\subsection{Synchronization Under ToU and MFG}
+\label{subsec:synchronization}
+
+Figure~\ref{fig:household-synchronization} compares synchronization
+under ToU and MFG at full battery ownership among PV owners.
+The largest five-minute net-demand ramp at full ownership is
+1.561 kW/household/hour under ToU and
+0.158 under MFG.
+Tariff transitions and endogenous price feedback therefore produce
+different synchronization patterns despite identical physical storage.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{mechanism_comparisons/synchronization.pdf}
+\caption{Synchronization at 100\% battery ownership among PV owners.
+Each row in (a)--(b) is the same matched medium-PV household demand path;
+red denotes charging and blue discharging, normalized by its power limit.
+Vertical bands indicate similar actions at the same time, not uncertainty.
+Panel (c) shows fleet battery power per population household, positive
+for charging. Panel (d) shows changes between adjacent five-minute net-demand
+averages divided by $1/12$ hour. Panel (e) enlarges net demand around the
+selected ToU tariff transition. Lower panels use population expectations
+across all types; dotted lines show the no-battery reference.}
+\label{fig:household-synchronization}
+\end{figure}
+
+
+
+
+\begingroup
+\raggedright
+\small
+\interlinepenalty=10000
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

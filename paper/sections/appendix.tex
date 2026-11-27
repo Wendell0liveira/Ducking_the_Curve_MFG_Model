@@ -1,0 +1,22 @@
+\section{Demand Calibration and Battery Synchronization}
+\label{sec:supporting-results}
+\subsection{Demand Volatility Calibration}
+\label{app:demand-volatility-validation}
+
+The Low Carbon London sample contains 99 households and 70,391 complete
+household-days. We convert half-hourly meter readings to kW and average
+them by hour. Normalizing the cross-sectional quantiles by the London
+demand level and median profile isolates the spread used to calibrate
+$\sigma_D=0.1663\ \mathrm{hour}^{-1/2}$. Figure~\ref{fig:appendix-london-model-band-match}
+compares that spread with the simulated bands. Brazilian data determine
+the demand level and daily profile in Section~\ref{sec:calibration}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{appendix_london_model_band_match.png}
+\caption{Normalized Low Carbon London demand bands compared with the calibrated
+GBM model bands.}
+\label{fig:appendix-london-model-band-match}
+\end{figure}
+
+\input{sections/07_mechanism_results}

@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "epsilon": 0.02,
+      "finite_difference": 0.1674504474813543,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.1256262038790138
+    },
+    {
+      "epsilon": 0.01,
+      "finite_difference": 0.1785794887247505,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.13675524512241
+    },
+    {
+      "epsilon": 0.005,
+      "finite_difference": 0.1733814910010345,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.131557247398694
+    },
+    {
+      "epsilon": 0.0025,
+      "finite_difference": 0.2264482819420266,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.1846240383396861
+    },
+    {
+      "epsilon": 0.00125,
+      "finite_difference": 0.23084722106609945,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.18902297746375896
+    },
+    {
+      "epsilon": 0.000625,
+      "finite_difference": 0.2563646225461014,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.21454037894376088
+    },
+    {
+      "epsilon": 0.0003125,
+      "finite_difference": 0.0950805986057901,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.05325635500344959
+    },
+    {
+      "epsilon": 0.00015625,
+      "finite_difference": 0.04202293231543308,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 0.00019868871309257352
+    },
+    {
+      "epsilon": 7.8125e-05,
+      "finite_difference": 0.041859898595930645,
+      "analytic": 0.04182424360234051,
+      "absolute_error": 3.5654993590136796e-05
+    }
+  ],
+  "minimum_absolute_error": 3.5654993590136796e-05,
+  "pv_share": 0.1,
+  "battery_ownership": 10,
+  "solution_sha256": "fa92148a82ccfdb3c5ac9b1e7ad7cf94818bb6f46e711dc4057a5f96a75dbade"
+}

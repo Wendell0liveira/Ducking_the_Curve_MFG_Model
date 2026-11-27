@@ -1,0 +1,13 @@
+{
+  "cost_recovery_5pct.py": "22870316ad77c6af8c3bf1aacf0b79ec1dc898ab132497515bcc0b89265b54db",
+  "plot_cost.py": "33d5c81419f3382fb68b16571c1fbf42a41a7c8d3d425e1c2f609a29ae8544a4",
+  "vpp_hull.py": "6861dc24b659ca362a67b41c0024de3eab87ba106fb9231f6492d56b8be2b731",
+  "bess_common_cost.py": "54b2144bdff0db5d23cbd98eb24da4674016f3074351b3e9c846b7122c92c653",
+  "mfg_coupled_newton.py": "8d5dcfef7b356111ce999a8003fc7f1e4e2b6b17110e31a16f3918f5019d0365",
+  "smooth_dispatch.py": "763d09a180282b6f44c9dd7d0d7cd5af9f2b53bccc978cf035608b66cd8e4761",
+  "campaign.py": "85017985a3cf30bd75641e8c79d934ec80b2e06435fba29a2fe818748ee8f662",
+  "household_worker.jl": "bac62c40d36ac967017a422a83bf27742ba10989db584b69d2f4a4aa03c816de",
+  "reporting.py": "ae63de3d9afe617cdde61f8a9c5f399c895151781284fa42ac2a3a5317bf2e70",
+  "settings.py": "fd8013181e559879dabbcaf229a738cb8e1930d0cbc6046614715a10d229b2e2",
+  "solve_bmp_fixed_grid.py": "ebf9eb0fe768ec4d9c216ce719d75806722e8c87993711e8d8dbdd3f4675e2d9"
+}

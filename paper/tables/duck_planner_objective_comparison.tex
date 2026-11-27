@@ -1,0 +1,19 @@
+\begin{table}[H]
+  \centering
+  \caption{BMP duck-curve attenuation objective evaluated across mechanisms.}
+  \label{tab:duck-planner-objective-comparison}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Case & Objective & Recovery & Flat & Ramp & Throughput cost & Storage throughput \\
+    \midrule
+    No battery baseline & 0.438 & 0.0\% & 0.284 & 0.155 & 0.0000 & 0.000 \\
+    ToU & 0.413 & 18.4\% & 0.266 & 0.145 & 0.0018 & 0.091 \\
+    MFG & 0.389 & 36.7\% & 0.251 & 0.135 & 0.0026 & 0.131 \\
+    VPP & 0.360 & 58.2\% & 0.231 & 0.124 & 0.0041 & 0.205 \\
+    BESS & 0.368 & 51.9\% & 0.236 & 0.129 & 0.0036 & 0.182 \\
+    BMP & 0.303 & 100.0\% & 0.207 & 0.088 & 0.0090 & 0.452 \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}

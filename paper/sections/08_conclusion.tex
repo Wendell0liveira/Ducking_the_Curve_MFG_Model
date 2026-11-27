@@ -1,0 +1,38 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+The MFG price links household incentives to constrained regional
+hydrothermal dispatch calibrated with ONS data. At current PV adoption
+and full battery ownership among PV households, MFG achieves 71.1\%
+of BMP's duck-curve shape improvement and 92.6\% of the BESS
+operating-cost saving, with matched aggregate energy and power.
+Both MFG and ToU shift solar generation toward higher-demand hours,
+but the prescribed ToU tariff synchronizes battery switching.
+
+When only new PV systems receive batteries, the sufficient MFG attachment
+share rises from 78.5\% at 5\% PV adoption to 84.5\% at 7.5\% and 90\%
+at 10\%, keeping the combined variability-and-ramping score no worse than
+today's 3.63\% PV baseline without storage. ToU meets this criterion at
+5\% PV but cannot at 7.5\% or 10\%, even at its optimal attachment rate.
+At 10\% PV, full attachment improves the score by 10.6\% under MFG and
+worsens it by 71.3\% under ToU: synchronized ramps outweigh ToU's
+flatness gain. Battery requirements therefore need suitable operating
+incentives as well as sufficient uptake.
+
+The convex potential combines households' exchange penalties and battery
+wear with the regularized cost of dispatch. Under the assumptions of
+Proposition~\ref{prop:mfg-potential}, this system-level objective has a
+unique minimizer. At the marginal cost of serving the resulting load, each
+household finds its own schedule optimal, establishing existence and
+uniqueness of the decentralized equilibrium.
+
+These thresholds describe operational performance under the modeled
+calibration and battery specification. We prescribe ownership shares and
+exclude investment costs; the subsidy needed to induce adoption and
+household installation profitability remain for future incentive-design
+work, relevant to Brazil's Tarifa Hora Certa debate
+\citep{aneel2026horacerta}.
+
+A natural extension is stochastic solar generation on both the household
+and operator sides, allowing us to examine how marginal-cost pricing
+responds to unexpected irradiance changes and supports grid operation.

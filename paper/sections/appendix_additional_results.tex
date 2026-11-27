@@ -1,0 +1,62 @@
+\clearpage
+\section{Supporting Simulation Results}
+\label{sec:supporting-results}
+
+Unless a higher PV share is stated, these diagnostics use the calibrated
+3.63\% PV adoption share.
+
+\subsection{Common Cost and Shape Reporting}
+\label{subsec:shape-reporting}
+
+Common cost includes the fixed national background in every case; unavailable
+costs of unmatched fixed thermal output are omitted. For no-battery demand
+$A$, its daily mean $\bar A$ and $\Delta t=1/12$ hour, define
+\[
+ S(Q)=\Delta t\sum_n(Q_n-\bar A)^2+
+       \frac{2}{\Delta t}\sum_n(Q_n-Q_{n-1})^2,\qquad
+ \mathcal R(Q)=100\frac{S(A)-S(Q)}{S(A)-S(Q^{\rm BMP}_{100\%})}.
+\]
+The first predecessor is $A_0$. Every method uses exact five-minute
+net-demand averages, including BMP's shape objective. Recovery measures
+improvement in this score, not a percentage reduction in peak demand.
+
+\input{tables/bess_common_cost_comparison}
+
+
+The demand and settlement-price trajectories are reported in the main
+results, Figures~\ref{fig:penetration-demand} and~\ref{fig:penetration-prices}.
+
+\input{sections/07_mechanism_results}
+
+\clearpage
+\subsection{MFG Adoption Diagnostics}
+\label{subsec:adoption-diagnostics}
+
+These supporting diagnostics use the three-share PV grid and
+50\% and 100\% battery ownership. The main results add 7.5\% PV. The
+largest absolute adjacent five-minute ramp at 50\% battery ownership is
+0.172, 0.171 and 0.164 kW/household/hour
+under MFG at 3.63\%, 5\% and 10\% PV adoption. The corresponding ToU
+ramps are 0.493, 0.700 and 1.455.
+Absolute ramps remain comparable when recovery denominators differ.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{pv_growth/recovery_and_ramps.pdf}
+\caption{MFG performance under greater PV adoption. Panel (a) normalizes
+recovery against each PV share's no-battery and full-ownership BMP cases.
+Panel (b) compares the largest absolute adjacent five-minute net-demand
+ramp, fixing battery ownership at 50\% of PV owners for MFG and ToU.
+Operator parameters and measurement grids are common.}
+\label{fig:pv-growth-recovery}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{pv_growth/net_demand.pdf}
+\caption{Net demand with greater PV adoption, without batteries and
+under MFG at 50\% and 100\% battery ownership among PV owners. Shared
+axes show five-minute population averages: positive for imports,
+negative for exports. Battery size per owner is unchanged.}
+\label{fig:pv-growth-demand-historical}
+\end{figure}
+
+\input{tables/adoption_comparison_full_ownership}

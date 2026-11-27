@@ -1,0 +1,77 @@
+\subsection{Dispatch Proof and HJB--Fokker--Planck Connection}
+\label{app:theory-details}
+\label{app:vpp-mfc-derivation}
+
+\paragraph{Proof of Lemma~\ref{lem:dispatch-regularity}.}
+Eliminate fixed variables and redundant constant inequalities, and introduce
+positive slacks for the remaining operating inequalities. In dimensionless
+coordinates write $Ax=b_0+TY$ for the resulting balance, reservoir and slack
+equalities, and let $G(x)$ be the regularized objective. The strict coordinate
+domain $\Omega$ has $0<z_j<1$ for finite-width physical variables and positive
+operating slacks. Its image under the affine equations defines $\mathcal D$.
+Convexity follows by mixing strictly feasible dispatches. Full row rank of $A$
+gives a right inverse, so a sufficiently small change of $Y$ can be matched
+by a small change of $x$ within $\Omega$; hence $\mathcal D$ is open.
+
+Generation entropy and positive bound/slack barriers give a positive definite
+Hessian of $G$; the hydro and water curves are convex. For fixed $Y$, finite
+physical bounds and the linear slack equations bound all primal coordinates.
+The barriers diverge when a remaining bound or inequality becomes active,
+whereas the other terms are bounded below on this feasible closure. Thus
+sublevel sets are compact inside $\Omega$, giving existence and uniqueness.
+For a convergent load sequence $Y^j\to Y$ with finite limiting cost, the same
+bounds apply uniformly. A convergent subsequence of optimal primal variables
+therefore remains inside $\Omega$ and is feasible at $Y$. Continuity of $G$
+proves lower semicontinuity of the extended value, including divergence at
+an excluded boundary. Convexity of the value follows by mixing dispatches.
+
+The KKT system and its Jacobian are
+\[
+ \nabla G(x)-A^T\lambda=0,\quad Ax=b_0+TY,\qquad
+ \begin{pmatrix}\nabla^2G(x)&-A^T\\A&0\end{pmatrix}.
+\]
+A null vector $(v,\eta)$ has $Av=0$ and
+$v^T\nabla^2G(x)v=0$, hence $v=0$; full row rank gives $\eta=0$.
+The implicit function theorem yields smooth primal variables and multipliers.
+The envelope derivative is $\nabla_YV_\varepsilon=T^T\lambda$, including the
+load dependence of reserve requirements. Therefore $V_\varepsilon$ is $C^2$.
+Composition with the regional averaging map $M$ gives the stated
+Fr\'echet derivatives, and symmetry of the cost Hessian gives weighted
+self-adjointness. This argument covers the full regional system.
+
+\paragraph{Connection to HJB and population laws.}
+An admissible physical power yields $u_k=z_k/P_k$ with identical dynamics
+and cost; conversely, replacing outward commands by zero preserves
+trajectories and lowers cost. Viable powers are $[0,P_k]$ at $b=0$,
+$[-P_k,0]$ at $b=E_k$, and $[-P_k,P_k]$ inside. This equivalence adds
+neither reflection nor a terminal SOC constraint.
+
+The equivalent constrained formulation has continuous drift $\dot B=z_k$;
+$\psi_k$ is discontinuous for outward commands at a boundary. For the
+Markov demand and piecewise-continuous signals used here, the viscosity
+interpretation uses the physical-power Hamiltonian: subsolution in the
+battery interior, supersolution up to its boundaries, matching values at
+price switches, and $V(T)=0$ \citep{fleming2006controlled}. No Dirichlet
+battery value is imposed. A sufficiently regular value function and a
+measurable minimizing selector with a well-posed viable closed loop yield
+optimality by It\^o verification. The process theorem does not prove
+existence of this selector and closed loop; a viscosity solution alone
+supplies no pointwise gradient.
+
+For such a feedback, It\^o's formula gives the weak Fokker--Planck identity
+\[
+\begin{gathered}
+\langle\varphi,m_k^u(t)\rangle-\langle\varphi,m_{0,k}\rangle
+=\int_0^t\langle\mathcal L_s^{u_k}\varphi,m_k^u(s)\rangle\,ds,\\
+\mathcal L_s^{u_k}\varphi
+=\psi_k(b,u_k(s,b,d))\,\partial_b\varphi
++a_L(s)d\,\partial_d\varphi
++\frac{\sigma_D^2d^2}{2}\,\partial_{dd}\varphi .
+\end{gathered}
+\]
+Here $\langle\varphi,m\rangle=\int\varphi\,dm$. Tests are smooth up to the
+battery boundaries, with unrestricted boundary values and compact support
+in $d>0$. Thus boundary atoms are allowed, without reflection, and
+$Q^z=Q^u$. An optimal selector satisfying price consistency represents
+the process equilibrium through HJB--FP; coupled PDE well-posedness and
+feedback uniqueness at unvisited states are not asserted.

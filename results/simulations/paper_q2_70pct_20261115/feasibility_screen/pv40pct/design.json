@@ -1,0 +1,19 @@
+{
+  "pv_share": 0.4,
+  "type_shares": [
+    0.6,
+    0.13924,
+    0.15464,
+    0.10611999999999999
+  ],
+  "maximum_population_mass_error": 6.938893903907228e-18,
+  "balancing_iterations": 34,
+  "conditional_initial_demand_kw": [
+    0.1288714667640733,
+    0.19878503200217934,
+    0.255730510448978,
+    0.35788193311701777
+  ],
+  "per_battery_owner_capacity_kwh": 12.441252680000002,
+  "per_battery_owner_power_kw": 6.220626340000001
+}

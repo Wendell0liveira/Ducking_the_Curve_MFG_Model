@@ -1,0 +1,39 @@
+\subsection{Model Exploration}
+\label{subsec:operation-comparison}
+Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
+responding to the MFG equilibrium price at reference PV adoption and
+25\% battery ownership. We select a demand path with 23.21 kWh of daily
+consumption and 20.82 kWh of PV generation, covering 89.7\% of daily demand.
+The plots show that, during solar hours, the
+battery absorbs part of the PV surplus, increasing stored energy and
+reducing grid exports. When the price rises in the evening, the household
+draws on that energy, reducing its reliance on the grid, as expected.
+The signed difference between the two grid-exchange curves is the
+realized battery power $\psi_k(B_t^k,u_t^k)$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
+\caption{Operation of a matched medium-PV household under MFG. From top:
+settlement price, grid exchange, physical battery power and stored energy.
+The demand path is selected so daily PV generation covers approximately
+90\% of consumption. Dashed grid exchange is the same demand and PV
+realization without a battery. Positive grid exchange is import; negative
+exchange is export.}
+\label{fig:mfg-household-operation}
+\end{figure}
+Figure~\ref{fig:matched-household-operation} retains the same household,
+demand, PV, sizing and initial storage. We now compare household operation
+under the MFG price, the ToU tariff and a VPP-assigned policy.
+At 18{:}00 the ToU rate jumps from 1.136498 to 1.436498 R\$/kWh.
+The household immediately increases discharge, producing the step in
+battery power and the drop in grid exchange. The equilibrium price
+spreads discharge across the evening, similarly to the VPP-assigned policy.
+\begin{figure}[H]\centering
+    
+\includegraphics[width=\linewidth]{results_study/02_matched_household.pdf}
+\caption{Matched household operation across incentives: grid exchange,
+battery power and stored energy. All curves share demand and PV output
+and start with empty storage. MFG and VPP use their respective population
+solutions.}
+\label{fig:matched-household-operation}
+\end{figure}

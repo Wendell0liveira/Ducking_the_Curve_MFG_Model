@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-22",
+  "platform": "Windows x86_64",
+  "python": "3.12.6",
+  "julia": "1.12.6",
+  "isolation": {
+    "relocated_repository_copy": true,
+    "python_new_virtual_environment": true,
+    "python_system_site_packages": false,
+    "pythonpath_cleared": true,
+    "julia_initially_empty_depot": true,
+    "latex": "Existing MiKTeX installation; separate writable cache"
+  },
+  "python_packages": {
+    "casadi": "3.8.2",
+    "cffi": "2.1.1",
+    "clarabel": "0.11.1",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.68.0",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "packaging": "26.3",
+    "pillow": "13.0.0",
+    "pycparser": "3.12",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "scipy": "1.18.1",
+    "tzdata": "2026.6"
+  },
+  "saved_result_audit": {
+    "passed": true,
+    "total_records": 120,
+    "optimizer_certificates": 59,
+    "reference_lp_comparisons": 30,
+    "bmp_qp_checks": 16,
+    "feasible_dispatch_records": 120,
+    "max_balance_error": 7.986500349943526e-12,
+    "max_cost_error": 8.881784197001252e-16
+  },
+  "fresh_case": {
+    "pv_share": 0.0362836702330571,
+    "battery_ownership_percent": 25,
+    "grid": {
+      "Nb": 141,
+      "Nd": 141,
+      "household_intervals": 1000,
+      "operator_intervals": 288
+    },
+    "methods": [
+      "baseline",
+      "mfg",
+      "tou",
+      "vpp",
+      "bess",
+      "bmp"
+    ],
+    "common_costs": {
+      "baseline": 3.229274702281619,
+      "mfg": 3.219299945931349,
+      "tou": 3.2188454466965655,
+      "vpp": 3.2187321600581744,
+      "bess": 3.217433947162578,
+      "bmp": 3.220671386789813
+    },
+    "common_cost_difference_from_release": {
+      "baseline": 1.0835776720341528e-13,
+      "mfg": 5.186651108601836e-11,
+      "tou": -5.773159728050814e-15,
+      "vpp": 3.955843030922779e-07,
+      "bess": 0.0,
+      "bmp": 0.0
+    },
+    "maximum_absolute_common_cost_difference": 3.955843030922779e-07,
+    "mfg": {
+      "converged": true,
+      "iterations": 4,
+      "signal_residual": 2.0600520844737957e-08,
+      "fresh_hjb_gap": 0.0,
+      "global_optimality_claim": null,
+      "kind": "convex potential equilibrium",
+      "local_cost": 0.029685580602176406,
+      "bill": 4.875915640280067,
+      "objective": 4.905601220882244,
+      "worker_response_id": 10
+    },
+    "vpp": {
+      "passed": true,
+      "pv_share": 0.0362836702330571,
+      "battery_ownership": 25,
+      "first_order_gap": 6.619927670607885e-10,
+      "probe_checks": [
+        {
+          "amplitude": -0.01,
+          "change": 4.852520731901677e-06,
+          "passed": true
+        },
+        {
+          "amplitude": 0.01,
+          "change": 4.696046971730539e-06,
+          "passed": true
+        }
+      ],
+      "balance_error": 5.551115123125783e-16,
+      "stationarity": 1.584293633782874e-10,
+      "reserve_margin_gw": 1.6817861828485094,
+      "entropy": 0.0125,
+      "barrier": 5e-09,
+      "operator_steps": 288,
+      "control_steps": 1000,
+      "reporting_minutes": 5,
+      "preference_scale": 12.347152234666684,
+      "global_optimality_claim": false
+    },
+    "benchmarks": {
+      "passed": true,
+      "pv_share": 0.0362836702330571,
+      "battery_ownership": 25,
+      "bess_fresh_oracle_gap": 1.6956833506776015e-11,
+      "bmp_fresh_qp_gap": 4.541497925425232e-12,
+      "bess_trajectory_sha256": "d403d548dc89e58bacd4a72fe6e744526a82b24e38b41f6e08165a4eed64dacd",
+      "bmp_trajectory_sha256": "47bb3527588dfd67eb5131d0b8f4416094e43719b4d040ded013e695920e2cc0",
+      "initialization": "Prior objective-identical BESS controls used only as a warm start"
+    },
+    "independent_audit_after_rerun": {
+      "passed": true,
+      "complete_campaign": false,
+      "checked_records": 120,
+      "optimizer_certificates": 59,
+      "physical_reconstructions": 59,
+      "weight_factor": 0.7
+    },
+    "resume_passed": true
+  },
+  "publication_checks": {
+    "saved_result_figures_and_tables_regenerated": true,
+    "regenerated_tables_match_release": true,
+    "standalone_overleaf_package_compiled": true,
+    "pdf_pages": 43,
+    "undefined_references_or_citations": false,
+    "visually_inspected_pages": [
+      28,
+      29,
+      32
+    ],
+    "fresh_solution_household_replays_regenerated": true,
+    "seeded_demand_paths_preserved": true,
+    "fresh_solution_figures_and_overleaf_package_regenerated": true,
+    "fresh_solution_standalone_package_compiled": true,
+    "visually_inspected_fresh_solution_pages": [
+      28,
+      39
+    ],
+    "final_fresh_pdf_undefined_references_or_citations": false
+  },
+  "limits": {
+    "entire_27_scenario_campaign_recomputed_in_clean_environment": false,
+    "linux_or_macos_execution_tested": false,
+    "fresh_solutions_use_supplied_numerical_warm_starts": true,
+    "vpp_and_bess_certificates_do_not_assert_global_optimality": true
+  }
+}

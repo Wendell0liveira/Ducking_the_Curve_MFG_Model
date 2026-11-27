@@ -1,0 +1,90 @@
+{
+  "initializer_only": true,
+  "pv_share": 0.1,
+  "battery_ownership": 10,
+  "capacity_kwh": 0.1244125268,
+  "power_kw": 0.0622062634,
+  "control_steps": 1000,
+  "operator_steps": 288,
+  "initial_storage": 0,
+  "terminal_constraint": "free",
+  "lp_common_cost": 2.77856323393201,
+  "history": [
+    {
+      "iteration": 1,
+      "cost": 2.7357795910585136,
+      "missing": 178.7817930656829
+    },
+    {
+      "iteration": 2,
+      "cost": 2.7704666475681328,
+      "missing": 131.95275320088263
+    },
+    {
+      "iteration": 3,
+      "cost": 2.7764184786759616,
+      "missing": 50.35058755641563
+    },
+    {
+      "iteration": 4,
+      "cost": 2.7780689755970687,
+      "missing": 25.65397783884646
+    },
+    {
+      "iteration": 5,
+      "cost": 2.7784290890721355,
+      "missing": 23.166186665803252
+    },
+    {
+      "iteration": 6,
+      "cost": 2.778529669033984,
+      "missing": 16.668064391961707
+    },
+    {
+      "iteration": 7,
+      "cost": 2.778551737724087,
+      "missing": 9.002505097303128
+    },
+    {
+      "iteration": 8,
+      "cost": 2.7785569472328056,
+      "missing": 4.081974953133795
+    },
+    {
+      "iteration": 9,
+      "cost": 2.7785609131996747,
+      "missing": 1.76895600326975
+    },
+    {
+      "iteration": 10,
+      "cost": 2.77856251696157,
+      "missing": 0.3809843289593573
+    },
+    {
+      "iteration": 11,
+      "cost": 2.7785629488180095,
+      "missing": 0.20409874765687164
+    },
+    {
+      "iteration": 12,
+      "cost": 2.7785631859338142,
+      "missing": 0.02721316635393123
+    },
+    {
+      "iteration": 13,
+      "cost": 2.7785632339320085,
+      "missing": 0.006803291588767024
+    },
+    {
+      "iteration": 14,
+      "cost": 2.7785632339320068,
+      "missing": 0.003337461520004581
+    },
+    {
+      "iteration": 15,
+      "cost": 2.77856323393201,
+      "missing": 1.8189894035458565e-12
+    }
+  ],
+  "final_target": "Unchanged smoothed operator physical cost plus wear"
+}

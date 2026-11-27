@@ -1,0 +1,12 @@
+{
+  "converged": true,
+  "iterations": 4,
+  "signal_residual": 1.8545840863026797e-08,
+  "fresh_hjb_gap": 0.0,
+  "global_optimality_claim": null,
+  "kind": "convex potential equilibrium",
+  "local_cost": 0.027664377281986806,
+  "bill": 4.902761965720247,
+  "objective": 4.9304263430022335,
+  "worker_response_id": 4
+}

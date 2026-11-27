@@ -1,0 +1,60 @@
+\subsection{Synchronization Under ToU and MFG}
+\label{subsec:synchronization}
+
+Figure~\ref{fig:household-synchronization} compares synchronization
+under ToU and MFG at full battery ownership among PV owners.
+The largest five-minute net-demand ramp at full ownership is
+1.561 kW/household/hour under ToU and
+0.158 under MFG.
+Tariff transitions and endogenous price feedback therefore produce
+different synchronization patterns despite identical physical storage.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{mechanism_comparisons/synchronization.pdf}
+\caption{Synchronization at 100\% battery ownership among PV owners.
+Each row in (a)--(b) is the same matched medium-PV household demand path;
+red denotes charging and blue discharging, normalized by its power limit.
+Vertical bands indicate similar actions at the same time, not uncertainty.
+Panel (c) shows fleet battery power per population household, positive
+for charging. Panel (d) shows changes between adjacent five-minute net-demand
+averages divided by $1/12$ hour. Panel (e) enlarges net demand around the
+selected ToU tariff transition. Lower panels use population expectations
+across all types; dotted lines show the no-battery reference.}
+\label{fig:household-synchronization}
+\end{figure}
+
+\clearpage
+\subsection{Private Incentives Under Centralized Coordination}
+\label{subsec:private-incentives}
+
+Let $C_k(u;r)$ be expected private cost, including settlement, quadratic
+exchange penalties and battery wear. The avoidable cost of a VPP
+assignment, holding its settlement price fixed, is
+\[
+ \mathfrak g_k^{\rm VPP}
+ =C_k(u_k^{\rm VPP};r^{\rm VPP})
+  -\min_{u_k}C_k(u_k;r^{\rm VPP}).
+\]
+This is an atomistic deviation, with no population repricing. MFG gaps are below $10^{-8}$ R\$ per owner per day. The largest
+VPP deviation gain among tested types and ownership shares is 0.883
+R\$ per owner per day. At full ownership, the population-weighted
+VPP-minus-MFG private-cost change is $+0.01087$ for owners and
+$-0.02053$ for nonowners, summing to $-0.00966$
+R\$/population household/day. These are uncompensated cost changes
+at each mechanism's own settlement price; the deviation gains hold
+the VPP settlement price fixed.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{mechanism_comparisons/private_incentives.pdf}
+\caption{Private incentives and the distribution of VPP costs.
+Panel (a) gives the gain from an owner's private best response at the
+VPP settlement price. Panel (b) gives population-weighted cost changes
+relative to MFG; the first two groups sum to the whole-population bar.
+Its unit is centavos per population household/day, whereas (a) is R\$
+per owner/day. Positive cost changes mean a loss. At 25\% ownership,
+(c) distinguishes the settlement price from the VPP optimization signal
+and (d) compares controls for the same medium-PV demand path. The path
+is selected by median daily demand and uses one VPP mixture member for
+the day; (a)--(b) use full expected costs.}
+\label{fig:private-incentives}
+\end{figure}

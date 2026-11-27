@@ -1,0 +1,32 @@
+{
+  "50": {
+    "dispatch": {
+      "feasible": true,
+      "solver_status": 0,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "balance_and_dynamics_error": 4.831690603168681e-13,
+      "inequality_error": 9.769962616701378e-15,
+      "bound_error": 0.0,
+      "primal_dual_gap": 0.0
+    },
+    "common_cost": 2.897516712803506,
+    "saving_percent": 1.910958745497926,
+    "ramp": 1.0773871365305594,
+    "ramp_hour": 21.0
+  },
+  "100": {
+    "dispatch": {
+      "feasible": true,
+      "solver_status": 0,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "balance_and_dynamics_error": 5.968558980384842e-13,
+      "inequality_error": 7.993605777301127e-15,
+      "bound_error": 0.0,
+      "primal_dual_gap": 0.0
+    },
+    "common_cost": 2.9404003817240536,
+    "saving_percent": 0.4592266635724873,
+    "ramp": 3.334162420947004,
+    "ramp_hour": 5.666666666666667
+  }
+}

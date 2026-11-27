@@ -1,0 +1,34 @@
+\section{Mathematical Details}
+\subsection{Dispatch Regularization}
+\label{app:operator-regularization}
+
+The smooth dispatch uses the hydro and water cost curves in Section~\ref{subsec:operator-dispatch}. For each positive-capacity
+generation variable $x_{j,n}$ with capacity $U_{j,n}$, let $y=x_{j,n}/U_{j,n}$.
+The generation entropy in normalized household units is
+\[
+ \mathcal E_\mu=\frac{\mu}{S}\sum_{j,n}\Delta_nU_{j,n}
+ \{y_{j,n}\log y_{j,n}+(1-y_{j,n})\log(1-y_{j,n})\}.
+\]
+The entropy coefficient is $\mu=0.0125$ R\$/kWh \citep{weed2018entropic}.
+
+For every remaining physical coordinate let
+$z_j=(x_j-l_j)/W_j\in(0,1)$, where $W_j=u_j-l_j>0$.
+For inequality $a_i^Tx\le b_i(Y)$ introduce normalized positive slack
+$s_i=(b_i(Y)-a_i^Tx)/\sigma_i$, with
+$\sigma_i=\max\{\sum_j|a_{ij}|W_j,10^{-3}\}$ in the corresponding
+power or energy units. The explicit log barrier is
+\[
+ \mathcal L_\nu=-\nu\sum_j\omega_j\log[z_j(1-z_j)]
+                -\nu\sum_i\eta_i\log s_i.
+\]
+Here $\nu=5\times10^{-9}$ R\$/kWh.
+For interval power coordinates $\omega_j=\Delta_nW_j/S$; daily energy
+coordinates use $\omega_j=W_j/S$. Inequality weights are
+$\eta_i=\Delta_n\sigma_i/S$, except hourly-average ramp inequalities,
+which use $\eta_i=\sigma_i/S$. Fixed coordinates and redundant constant
+inequalities are eliminated before forming the barriers.
+
+The regional physical cost uses the fixed multiplier $\zeta$, while
+$\mu$ and $\nu$ above already have household price-signal units. Entropy
+and barrier contributions are excluded from reported physical costs.
+Section~\ref{subsec:numerical-vpp-mfc} gives the implicit KKT system for prices and the VPP bill gradient.

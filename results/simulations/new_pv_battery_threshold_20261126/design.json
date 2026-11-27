@@ -1,0 +1,44 @@
+{
+  "reference_pv_share": 0.0362836702330571,
+  "legacy_battery_ownership": 0.0,
+  "new_pv_shares": [
+    0.05,
+    0.075,
+    0.1
+  ],
+  "attachment_grid_percent": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "policy_rates_percent": [
+    0,
+    25,
+    50,
+    75,
+    85,
+    90,
+    100
+  ],
+  "constant_household_exchange_scale": 12.347152234666684,
+  "preference_reference": "Paper 70% weight at 25% reference-PV battery ownership; held constant",
+  "battery_energy_kwh_per_kwp": 2.0,
+  "battery_power_kw_per_kwp": 1.0,
+  "legacy_pv_demand_laws": "Fixed exactly",
+  "new_pv_laws": "IPF split of reference non-PV cohort",
+  "score": "dt*sum((Q-mean(Q))^2)+2/dt*sum(diff(Q)^2); five-minute means; no boundary jump",
+  "comparison": "Same score at current PV penetration without storage",
+  "entropy": 0.0125,
+  "barrier": 5e-09,
+  "operator_intervals": 288,
+  "household_intervals": 1000,
+  "Nb": 141,
+  "Nd": 141,
+  "reporting_intervals": 288,
+  "reporting_minutes": 5.0,
+  "shape_source": "exact five-minute mean aggregate net demand",
+  "bmp_objective_grid": "same fixed five-minute grid",
+  "coupling": "energy-preserving averages and weighted adjoints"
+}

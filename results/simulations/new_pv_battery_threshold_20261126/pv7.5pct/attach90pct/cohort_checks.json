@@ -1,0 +1,11 @@
+{
+  "pv_share": 0.075,
+  "attachment_percent": 90.0,
+  "legacy_battery_share": 0,
+  "battery_share_all_households": 0.03484469679024861,
+  "exchange_scale": 12.347152234666684,
+  "maximum_demand_marginal_error": 6.938893903907228e-18,
+  "legacy_pv_laws_unchanged": true,
+  "population_mass": 1.0000000000000002,
+  "balancing_iterations": 19
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "pv_share": 0.0362836702330571,
+  "battery_ownership": 0.25,
+  "type": "medium_pv_battery",
+  "representative_path_index_zero_based": 181,
+  "selection": "Closest daily PV-generation-to-demand ratio to the specified target, before viewing battery responses",
+  "target_pv_coverage": 0.9,
+  "pv_generation_kwh": 20.81616302322279,
+  "daily_pv_generation_to_demand_ratio": 0.8967123886128237,
+  "daily_net_import_without_battery_kwh": 2.3977049767772094,
+  "daily_demand_kwh": 23.213867999999998,
+  "energy_capacity_kwh": 10.4178,
+  "power_capacity_kw": 5.2089,
+  "matched_paths": 192,
+  "vpp_complete_policy_component": 5,
+  "checks": [
+    {
+      "method": "tou",
+      "physical_error": 2.185751579730777e-15
+    },
+    {
+      "method": "mfg",
+      "physical_error": 2.0261570199409107e-15
+    },
+    {
+      "method": "vpp",
+      "physical_error": 8.529676964741385e-15
+    }
+  ],
+  "trajectories": "Physical SOC replay for the illustration; exact adjoint expectations for type/population results"
+}

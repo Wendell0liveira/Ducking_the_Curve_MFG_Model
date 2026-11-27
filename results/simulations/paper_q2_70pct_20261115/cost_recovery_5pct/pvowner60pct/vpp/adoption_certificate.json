@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "pv_share": 0.0362836702330571,
+  "battery_ownership": 60,
+  "first_order_gap": 7.487530478160749e-14,
+  "probe_checks": [
+    {
+      "amplitude": -0.01,
+      "change": 3.419285136097017e-05,
+      "passed": true
+    },
+    {
+      "amplitude": 0.01,
+      "change": 3.4335186025913345e-05,
+      "passed": true
+    }
+  ],
+  "balance_error": 7.216449660063518e-16,
+  "stationarity": 1.6785084780424064e-10,
+  "reserve_margin_gw": 1.8232426768825376,
+  "entropy": 0.0125,
+  "barrier": 5e-09,
+  "operator_steps": 288,
+  "control_steps": 1000,
+  "reporting_minutes": 5,
+  "preference_scale": 5.1446467644444525,
+  "global_optimality_claim": false
+}

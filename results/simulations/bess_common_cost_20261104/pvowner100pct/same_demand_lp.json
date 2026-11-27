@@ -1,0 +1,9 @@
+{
+  "penetration": 100,
+  "method": "bess",
+  "price_mae": 0.0019462155481988891,
+  "price_max_error": 0.011915985115278138,
+  "smooth_physical_cost": 3.191732071762983,
+  "lp_cost": 3.1915188540187924,
+  "signed_cost_difference_pct": 0.006680760914901107
+}

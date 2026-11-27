@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "penetration": 50,
+      "amplitude": -0.01,
+      "reference": 4.859295414135996,
+      "objective": 4.859310813711041,
+      "change": 1.5399575044483527e-05,
+      "passed": true
+    },
+    {
+      "penetration": 50,
+      "amplitude": 0.01,
+      "reference": 4.859295414135996,
+      "objective": 4.8593109293451,
+      "change": 1.551520910414439e-05,
+      "passed": true
+    }
+  ],
+  "solution_sha256": "5c97adc89900b9f62adc38a7db7111ecffd4e7cbc6e024990b50390b80085e18"
+}

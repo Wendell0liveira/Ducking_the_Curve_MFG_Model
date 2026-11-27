@@ -1,0 +1,143 @@
+\clearpage
+\section{Theoretical Guarantees}
+\label{sec:theory}
+
+Fix the filtered probability spaces carrying the demand processes and initial states.
+Controls are progressively measurable. For each battery-owning type let
+$\mathcal U_k$ consist of $L^2$ physical powers $z_k$ satisfying
+$|z_k|\le P_k$ and $0\le B_{0,k}+\int_0^t z_k(s)ds\le E_k$ almost surely
+for every $t$. Outward commands are dominated by zero, so these powers
+represent optimal commands through $u_k=z_k/P_k$. Write
+\[
+\begin{aligned}
+q_k^z&=D_k-G_k+z_k,\qquad Q^z=\sum_k\pi_k\mathbb E[q_k^z],\\
+F(z)&=\sum_{k:P_k>0}\pi_k\mathbb E\int_0^T
+\left[\frac{\gamma_k}{2}(q_k^z)^2+c_{\rm bat}|z_k|\right]dt,
+\qquad \mathcal P(z)=F(z)+\mathcal C(Q^z).
+\end{aligned}
+\]
+Uncontrolled types have $z_k=0$. Assume finitely many positive-weight types,
+including at least one battery owner,
+square-integrable demand and PV, feasible initial states, finite positive
+battery capacities and powers, and $\gamma_k,c_{\rm bat}>0$ for battery owners.
+The product control space has norm
+$\|z\|^2=\sum_{k:P_k>0}\pi_k\mathbb E\int_0^T|z_k|^2dt$;
+$\mathcal U=\prod_k\mathcal U_k$ denotes its admissible subset.
+
+\begin{lemma}[Dispatch and price regularity]
+\label{lem:dispatch-regularity}
+Fix finite capacities, positive regularization coefficients and positive
+initial reservoir energies. After eliminating fixed variables and redundant
+constant inequalities, assume the balance-and-reservoir equality matrix has
+full row rank. Let $\mathcal D$ be the loads admitting a dispatch in
+$\operatorname{ri}\mathcal F(Y)$: all remaining generation, corridor and
+reservoir bounds and all operating-inequality slacks are strict. Then $\mathcal D$ is open and convex. On $\mathcal D$,
+dispatch and balance prices are unique and smooth, and $V_\varepsilon$ is
+convex and $C^2$. Its extension by $+\infty$ outside $\mathcal D$ is lower
+semicontinuous. Consequently $\mathcal C$ has the same convexity and
+lower-semicontinuity properties, and on $\mathcal O$,
+\[
+D\mathcal C(Q)[h]=\langle\mathcal R[Q],h\rangle_H.
+\]
+The price operator is continuously Fr\'echet differentiable there, with the
+bounded, self-adjoint derivative given in Section~\ref{subsec:operator-dispatch}.
+Derivative bounds are local, not uniform near the feasible-domain boundary.
+\end{lemma}
+\begin{proof}
+The barrier compactness and nonsingular KKT argument are given in
+Appendix~\ref{app:theory-details}; composition with the bounded map $M$
+gives the trajectory-space assertions.
+\end{proof}
+
+We use the variational approach to potential mean field games of controls
+\citep{graber2021potential,hofer2026potential}. Here the regularized dispatch
+value supplies the interaction term in the potential, since its derivative
+with respect to aggregate exchange is the price households face.
+
+\begin{proposition}[MFG existence and uniqueness]
+\label{prop:mfg-potential}
+If $\bar L^{\rm oth}+MQ^z\in\mathcal D$ for some $z\in\mathcal U$, then
+$\mathcal P$ has a unique minimizer. Minimizing $\mathcal P$ is equivalent
+to household optimality at $r=\mathcal R[Q^z]$. The equilibrium control
+processes, aggregate, dispatch and price are unique, with processes
+identified $dt\,d\mathbb P$-almost everywhere, not feedbacks at every state.
+\end{proposition}
+\begin{proof}
+The set $\mathcal U$ is convex, bounded and norm closed: progressive
+measurability and power bounds are closed in $L^2$, and
+\[
+\mathbb E\sup_{t\le T}\left|\int_0^t(z_k^j-z_k)ds\right|^2
+\le T\mathbb E\int_0^T|z_k^j-z_k|^2ds
+\]
+preserves the SOC bounds under norm limits. Thus $\mathcal U$ is weakly
+compact. The continuous affine map $z\mapsto Q^z$ and
+Lemma~\ref{lem:dispatch-regularity} make $\mathcal C(Q^z)$ convex and weakly
+lower semicontinuous, including at the dispatch boundary. The same holds
+for $F$. Since $q_k^z$ is affine with unit slope in $z_k$ and $|z_k|$ is
+convex, $F$ is norm continuous and strongly convex with modulus
+$\min_{k:P_k>0}\gamma_k$ in the stated norm. The direct method therefore
+gives a unique finite minimizer $z$, whose load lies in $\mathcal D$.
+
+For any $v\in\mathcal U$, a sufficiently short segment
+$z+\theta(v-z)$ remains in $\mathcal O$ after aggregation. Optimality and
+the derivative identity give
+$F'(z;v-z)+\langle r,Q^v-Q^z\rangle_H\ge0$.
+Convexity implies $F'(z;v-z)\le F(v)-F(z)$, hence
+\begin{equation}
+F(v)-F(z)+\langle r,Q^v-Q^z\rangle_H\ge0,
+\qquad v\in\mathcal U.
+\label{eq:potential-equilibrium-vi}
+\end{equation}
+Varying one type at a time gives exactly its price-taking cost comparison;
+thus every household is optimal. Conversely, summing those comparisons
+gives \eqref{eq:potential-equilibrium-vi}; the convex supporting inequality
+for $\mathcal C$ then yields $\mathcal P(v)\ge\mathcal P(z)$, also when
+$\mathcal P(v)=+\infty$. No gradient of $|z_k|$ is used: its directional
+derivative is $\operatorname{sgn}(z_k)h_k$ where $z_k\ne0$ and $|h_k|$
+where $z_k=0$. Unique dispatch and prices follow from the lemma.
+\end{proof}
+
+Thus marginal-cost pricing decentralizes the minimum of regularized system
+cost plus household penalties, under the same household constraints.
+This does not imply minimization of the physical LP cost or duck-curve
+attenuation objective. The result concerns control processes; its
+HJB--Fokker--Planck representation in Section~\ref{subsec:mfg-price-model}
+additionally requires an optimal Markov selector with a well-posed viable
+closed loop, as discussed in Appendix~\ref{app:theory-details}.
+
+\begin{proposition}[VPP existence and stationarity on a restricted load domain]
+\label{prop:vpp-existence}
+Let $K\subset\mathcal D$ be compact and convex, with
+$\mathcal U_K=\{z\in\mathcal U:\bar L^{\rm oth}+MQ^z\in K\}\ne\varnothing$.
+Then $F(z)+\mathcal B(Q^z)$, where
+$\mathcal B(Q)=\langle\mathcal R[Q],Q\rangle_H$, has a global minimizer
+on $\mathcal U_K$. At every minimizer,
+\[
+F'(z;v-z)+\langle\Lambda[Q^z],Q^v-Q^z\rangle_H\ge0
+\quad(v\in\mathcal U_K),\qquad
+\Lambda[Q]=\mathcal R[Q]+D\mathcal R[Q]^*Q.
+\]
+If its load lies in $\operatorname{int}K$, household optimality holds with
+signal $\Lambda[Q^z]$. At an active boundary the restricted inequality above
+is required. Neither uniqueness nor sufficiency of stationarity is asserted.
+\end{proposition}
+\begin{proof}
+The set $\mathcal U_K$ is weakly compact. Writing
+$Y=\bar L^{\rm oth}+MQ$, the bill equals
+$\langle p^\varepsilon(Y),Y-\bar L^{\rm oth}\rangle_\Delta$.
+It is weakly continuous in controls because averaged loads are
+finite-dimensional; $K$ keeps them away from dispatch singularities.
+Together with weak lower semicontinuity of $F$, this proves existence.
+The product rule gives
+$D\mathcal B(Q)[h]=\langle\mathcal R[Q],h\rangle_H+
+\langle D\mathcal R[Q]h,Q\rangle_H=\langle\Lambda[Q],h\rangle_H$.
+Directional optimality gives the stated inequality. At an interior load,
+short feasible segments permit every $v\in\mathcal U$, and the preceding
+typewise argument applies.
+\end{proof}
+
+The compact set $K$ is an assumption of the VPP existence result, not a
+constraint enforced by the numerical scheme. Since the bill need not be
+convex, the computed VPP is a stationary candidate without a global
+optimality certificate. Neither proposition establishes PDE well-posedness
+or convergence of the discretization or equilibrium iteration.

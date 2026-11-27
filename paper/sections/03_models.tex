@@ -1,0 +1,293 @@
+\section{Mean Field Game Model}
+\label{sec:models}
+
+Our main model is a mean field game (MFG) of household battery operation.
+Each household takes the electricity price as given when choosing its
+control, while the population\textquotesingle s aggregate grid exchange
+determines that price through hydrothermal dispatch. We present the
+household problem, population evolution, operator, and equilibrium
+consistency condition in this section.
+
+Time is measured in hours, \(t\in[0,T]\), with \(T=24\). The values for
+the demand process, PV profile, type weights and battery capacities
+are introduced in Section~\ref{sec:calibration}.
+
+Households will be grouped into finitely many types \(k\in\mathcal K\). A type has population weight \(\pi_k\), a deterministic PV profile \(G_k(t)\), battery capacity \(E_k\), and battery power \(P_k\). For the households without batteries, \(E_k=P_k=0\).
+
+\subsection{Household Types, Demand, and PV Generation}
+\label{subsec:common-household-state}
+
+The household state is
+\[
+  X_t^k=(B_t^k,D_t^k),
+\]
+where \(B_t^k\) is the battery state of charge and \(D_t^k\) is the underlying
+household demand before PV generation. We model this demand as a geometric Brownian motion with time-varying drift,
+
+\[
+  \mathrm dD_t^k
+  =
+  a_L(t)D_t^k\,\mathrm dt
+  +
+  \sigma_D D_t^k\,\mathrm dW_t^k,
+  \qquad
+  D_0^k\sim\nu_{0,k}.
+\]
+The population-level initial demand law is lognormal before assigning the types with solar and batteries in the aggregate population:
+\[
+  \log D_0 \sim \mathcal N(\mu_0,\tau_0^2),
+  \qquad
+  \bar\nu_0(\mathrm dx)
+  =
+  \frac{1}{x\tau_0\sqrt{2\pi}}
+  \exp\left[
+    -\frac{(\log x-\mu_0)^2}{2\tau_0^2}
+  \right]\mathrm dx,\qquad x>0.
+\]
+
+Types are assigned within this common demand distribution. Let \(p_k(d)\)
+be the probability that a household with initial demand \(d\) belongs to
+ type \(k\), with \(\sum_k p_k(d)=1\). For each positive-weight type,
+\[
+  \pi_k=\int_0^\infty p_k(x)\,\bar\nu_0(\mathrm dx),
+  \qquad
+  \nu_{0,k}(\mathrm dx)
+  =\frac{p_k(x)}{\pi_k}\,\bar\nu_0(\mathrm dx).
+\]
+
+So the demand distribution across all agents is lognormal, while the type-specific distributions are obtained from the type-assignment probabilities. Figure~\ref{fig:model-stylized-initial-distribution} illustrates a stylized representation of the total distribution of agents. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{model_stylized_initial_distribution.png}
+\caption{Stylized initial demand distribution and type probabilities. It
+illustrates how household types can be layered over the same demand
+state.}
+\label{fig:model-stylized-initial-distribution}
+\end{figure}
+
+\subsection{Battery Dynamics and Grid Exchange}
+\label{subsec:common-battery}
+
+We use \((b,d)\) for a household state: \(b\) is stored energy and \(d\)
+is demand. In demand integrals we use the dummy variable \(x\), evaluating
+the same functions at \(d=x\). The notation
+\(m_k(t,\mathrm db\,\mathrm dx)\) denotes integration against the joint
+probability law on \(\mathsf X_k=[0,E_k]\times(0,\infty)\); it does not
+assume that this law has a density.
+
+The battery is modelled with signed command controls. Positive control charges the battery and increases grid withdrawal; negative control discharges the battery. The state constraint is built into the battery vector field rather than into a state-dependent control set. Define the realized battery power
+\[
+  \psi_k(b,u)
+  =
+  \begin{cases}
+    \max\{P_k u,0\}, & b=0,\\
+    P_k u, & 0<b<E_k,\\
+    \min\{P_k u,0\}, & b=E_k.
+  \end{cases}
+\]
+Then
+
+\[
+  \mathrm dB_t^k = \psi_k(B_t^k,u_t^k)\,\mathrm dt,
+  \qquad
+  u_t^k\in[-1,1],
+  \qquad
+  B_t^k\in[0,E_k].
+\]
+Thus, if the battery is empty and the command is to discharge, the realized discharge is zero; if the battery is full and the command is to charge, the realized charge is zero. For types without batteries, \(P_k=E_k=0\), so we set \(u=0\).
+
+The household grid exchange for type \(k\) is
+\[
+  q_k(t,b,d,u)
+  =
+  d-G_k(t)+\psi_k(b,u).
+\]
+This convention makes \(q_k>0\) an import from the grid and \(q_k<0\) an
+export to the grid.
+
+\subsection{Household Cost and Control Under a Given Price Path}
+\label{subsec:private-household-control}
+
+Let \(H=L^2(0,T;\R)\), with inner product
+\(\langle f,g\rangle_H=\int_0^T f(t)g(t)\,\mathrm dt\).
+A given deterministic price path is an element \(r\in H\); its value at
+ time \(t\) is the scalar \(r(t)\), defined almost everywhere. A
+battery-owning household of type \(k\) minimizes
+\[
+  J_k^r(t,b,d;u)
+  =
+  \mathbb E_{t,b,d}
+  \left[
+    \int_t^T
+    \ell_k\bigl(s,B_s^k,D_s^k,u_s^k;r(s)\bigr)
+    \,\mathrm ds
+  \right],
+\]
+with zero terminal value. The running cost is
+\[
+\begin{aligned}
+  \ell_k(t,b,d,u;\varrho)
+  &=
+  \varrho\,q_k(t,b,d,u)
+  +\frac{\gamma_k}{2}q_k(t,b,d,u)^2
+  +c_{\mathrm{bat}}P_k|u| .
+\end{aligned}
+\]
+
+Here \(\varrho\in\R\) is a scalar price argument, so a given path enters
+as \(\ell_k(t,b,d,u;r(t))\). The first term prices the realized grid exchange. The second term penalizes large 
+household net exchanges in either direction and serves as a convex reduced-form 
+household penalty. It is not an additional electricity settlement or operator generation cost. 
+The final term penalizes commanded battery throughput.
+We assume $\gamma_k>0$ and $c_{\mathrm{bat}}>0$
+for battery-owning types. For uncontrolled types we set $\gamma_k=0$. The
+realized-power map \(\psi_k\) remains in the dynamics and grid exchange. At an
+empty or full battery, any command pointing outside the state interval produces
+the same state and exchange as \(u=0\), but has a strictly larger operating cost.
+Such a command is therefore never optimal. Hence
+\(P_k u_k^r=\psi_k(b,u_k^r)\) along an optimal trajectory.
+
+The value function is
+\[
+ V_k^r(t,b,d)=\inf_{\alpha\in\mathcal A_k(t,b,d)}J_k^r(t,b,d;\alpha),
+\]
+where \(\mathcal A_k(t,b,d)\) consists of admissible progressively measurable
+commands in \([-1,1]\) for the stated dynamics, starting from \((b,d)\).
+The superscript \(r\) records the entire price path used in this optimization.
+From stochastic control, the value function \(V_k^r(t,b,d)\) solves the constrained HJB equation
+\[
+\begin{aligned}
+  -\partial_t V_k^r(t,b,d)
+  =
+  \min_{u\in[-1,1]}
+  \Bigl\{
+    &\ell_k(t,b,d,u;r(t))
+    +\psi_k(b,u)\,\partial_b V_k^r(t,b,d) \\
+    &+a_L(t)d\,\partial_d V_k^r(t,b,d)
+    +\frac{1}{2}\sigma_D^2 d^2\,\partial_{dd}V_k^r(t,b,d)
+  \Bigr\},
+  \qquad
+  V_k^r(T,b,d)=0 .
+\end{aligned}
+\]
+
+
+The associated feedback is the minimizing command,
+\begin{equation}
+ u_k^r(t,b,d)=\operatorname*{arg\,min}_{a\in[-1,1]}
+ \left\{\ell_k(t,b,d,a;r(t))
+       +\psi_k(b,a)\,\partial_bV_k^r(t,b,d)\right\}.
+ \label{eq:generic-household-feedback}
+\end{equation}
+The demand drift and diffusion terms in the HJB do not depend on \(a\),
+so they do not enter this minimization. Here \(\arg\min\) denotes the
+unique minimizing command: the objective is strictly convex on viable
+commands when \(\gamma_k>0\), and outward commands at a boundary are
+dominated by zero. The realized command is
+\(u_t^k=u_k^r(t,B_t^k,D_t^k)\). The HJB and feedback formulas are read
+classically where derivatives exist; the state-constrained viscosity
+interpretation and its relation to control processes are described in
+Appendix~\ref{app:theory-details}.
+
+\subsection{From Feedback Controls to Aggregate Demand}
+\label{subsec:common-aggregation}
+
+For a collection of admissible feedbacks \(u=(u_k)_{k\in\mathcal K}\), let
+\(m_k^u(t,\mathrm db\,\mathrm dx)\) be the law of \((B_t^k,D_t^k)\)
+under \(u_k\), from a fixed initial joint law \(m_{0,k}\) whose demand
+marginal is \(\nu_{0,k}\). Battery initial conditions are specified in the
+simulation design. Define
+\begin{equation}
+ Q^u(t)=\sum_{k\in\mathcal K}\pi_k
+ \int_{\mathsf X_k}q_k\bigl(t,b,x,u_k(t,b,x)\bigr)
+ \,m_k^u(t,\mathrm db\,\mathrm dx).
+ \label{eq:generic-aggregate}
+\end{equation}
+Thus the control determines both the integrand and the population law.
+The population law evolves according to the
+Fokker--Planck equation
+\[
+ \partial_t m_k^u
+ +\partial_b\!\left(\psi_k(b,u_k)m_k^u\right)
+ +\partial_d\!\left(a_L(t)d\,m_k^u\right)
+ =\frac{\sigma_D^2}{2}\partial_{dd}\!\left(d^2m_k^u\right),
+ \qquad m_k^u(0)=m_{0,k}.
+\]
+Here \(u_k=u_k(t,b,d)\). The equation is understood in weak form,
+with the battery state constraint encoded by \(\psi_k\).
+For the best response to a price path, we abbreviate
+\begin{equation}
+ u^r=(u_k^r)_k,\qquad m_k^r:=m_k^{u^r},\qquad Q^r:=Q^{u^r}.
+ \label{eq:price-response-notation}
+\end{equation}
+In particular, \(Q^r\) denotes the response to a \emph{given} price;
+it does not by itself impose any equilibrium condition.
+Square-integrable demand, deterministic PV profiles in \(H\), and bounded
+battery power give \(Q^u\in H\).
+
+\input{sections/03_operator_dispatch}
+
+\subsection{Mean Field Game Equilibrium}
+\label{subsec:mfg-price-model}
+
+Households are infinitesimal price takers: each solves the household
+problem above for a given price path, without internalizing its own
+effect on the aggregate price \citep{lasry2007mean,huang2006large}.
+This is a mean field game of controls in the sense of
+\citet{cardaliaguet2018controls}. The price depends on aggregate grid
+exchange \(Q\), whose endogenous component is the charging or discharging
+power chosen by households, averaged over their state distributions.
+At equilibrium, the backward HJB and forward Fokker--Planck equations
+are coupled through the optimal feedback, aggregate demand, and price.
+For each battery-owning type \(k\), the MFG system is
+\begin{equation}
+ \left\{
+ \begin{aligned}
+ -\partial_t V_k^{\mathrm{MFG}}
+ &=\min_{a\in[-1,1]}
+   \left\{\ell_k(t,b,d,a;r^{\mathrm{MFG}}(t))
+   +\psi_k(b,a)\,\partial_bV_k^{\mathrm{MFG}}\right\}\\
+ &\quad+a_L(t)d\,\partial_dV_k^{\mathrm{MFG}}
+   +\frac{\sigma_D^2d^2}{2}\,\partial_{dd}V_k^{\mathrm{MFG}},
+ \\[0.6em]
+ \partial_t m_k^{\mathrm{MFG}}
+ &=-\partial_b\!\left(\psi_k(b,u_k^{\mathrm{MFG}})
+                    m_k^{\mathrm{MFG}}\right)
+   -\partial_d\!\left(a_L(t)d\,m_k^{\mathrm{MFG}}\right)\\
+ &\quad+\frac{\sigma_D^2}{2}\,
+   \partial_{dd}\!\left(d^2m_k^{\mathrm{MFG}}\right),
+ \\[0.6em]
+ u_k^{\mathrm{MFG}}(t,b,d)
+ &=\operatorname*{arg\,min}_{a\in[-1,1]}
+   \left\{\ell_k(t,b,d,a;r^{\mathrm{MFG}}(t))
+   +\psi_k(b,a)\,\partial_bV_k^{\mathrm{MFG}}\right\},
+ \\[0.6em]
+ Q^{\mathrm{MFG}}(t)
+ &=\sum_{k\in\mathcal K}\pi_k\int_{\mathsf X_k}
+   q_k\bigl(t,b,x,u_k^{\mathrm{MFG}}(t,b,x)\bigr)
+   \,m_k^{\mathrm{MFG}}(t,\mathrm db\,\mathrm dx),
+ \\[0.6em]
+ r^{\mathrm{MFG}}
+ &=\mathcal R[Q^{\mathrm{MFG}}],
+ \\[0.6em]
+ V_k^{\mathrm{MFG}}(T,b,d)
+ &=0,\qquad m_k^{\mathrm{MFG}}(0)=m_{0,k}.
+ \end{aligned}
+ \right.
+ \label{eq:mfg-equilibrium}
+\end{equation}
+Here \(V_k^{\mathrm{MFG}}\) and \(u_k^{\mathrm{MFG}}\) are evaluated at
+\((t,b,d)\), while \(m_k^{\mathrm{MFG}}(t)\) denotes the joint law.
+The HJB is solved
+backward from zero terminal value, while the population law evolves
+forward from \(m_{0,k}\). The battery state constraint
+\(b\in[0,E_k]\) is encoded by \(\psi_k\); the HJB has the
+state-constrained interpretation and the Fokker--Planck equation is
+understood in weak form, as above. Types without batteries enter the
+aggregate with \(u_k^{\mathrm{MFG}}\equiv0\) and their uncontrolled laws.
+The last coupling condition requires the price used in household
+optimization to equal the hydrothermal price generated by its aggregate
+response.
+The existence and uniqueness result is given in
+Proposition~\ref{prop:mfg-potential}.

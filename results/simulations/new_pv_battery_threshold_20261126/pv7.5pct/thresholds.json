@@ -1,0 +1,37 @@
+{
+  "pv_share": 0.075,
+  "mfg_crossings": [
+    {
+      "failing_percent": 84.0,
+      "passing_percent": 84.5
+    }
+  ],
+  "mfg_grid_monotone": true,
+  "grid_rates": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "grid_score_changes": [
+    0.33626745188854057,
+    0.22098721891101658,
+    0.1190215658560766,
+    0.029433071769234043,
+    -0.0488230503559004
+  ],
+  "resolution_percentage_points": 1.0,
+  "tou_passing_intervals_percent": [],
+  "tou_roots_percent": [],
+  "tou_maximum_affine_error": 5.204170427930421e-15,
+  "verified_policy_rates": [
+    0,
+    25,
+    50,
+    75,
+    85,
+    90,
+    100
+  ]
+}

@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{arxiv}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+
+\graphicspath{{figures/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Ducking the Curve: A Mean Field Game Model for Household Battery Incentives in Brazil's Solar Transition}
+\author{Wendell Oliveira\\Escola de Matematica Aplicada, Fundacao Getulio Vargas}
+\date{\today}
+\runningtitle{Ducking the Curve}
+\input{repository}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study household battery incentives in Brazil through a mean field game
+whose electricity price derives from constrained regional hydrothermal
+dispatch calibrated with data from Brazil's system operator (ONS).
+Households schedule their batteries
+independently in response to the marginal cost of serving aggregate demand
+as rooftop solar and battery adoption increase. Using the regularized
+dispatch value as the interaction term in a convex potential, we establish
+existence and uniqueness of equilibrium under the stated assumptions.
+We compare duck-curve attenuation and operating costs with those under
+a time-of-use tariff and centralized storage control. On the modeled day,
+both pricing schemes shift solar energy to hours of higher demand. Under
+the time-of-use tariff, households change battery power at the same hours,
+and at high adoption this synchronization can raise operating costs above
+the no-storage baseline. Marginal-cost pricing spreads the response over
+time. At the calibrated solar adoption rate of 3.63\%, with batteries in
+every solar household, decentralized operation achieves 71.1\% of the
+duck-curve shape improvement delivered by the benchmark planner and
+92.6\% of the operating-cost saving achieved by centralized storage,
+with aggregate energy and power matched across mechanisms.
+\end{abstract}
+
+\begin{keywords}
+mean field games; stochastic control; distributed solar; battery storage; tariff design; duck curve; Brazil
+\end{keywords}
+
+\input{sections/01_introduction}
+\input{sections/03_models}
+\input{sections/02_scenarios}
+\input{sections/04_theoretical_guarantees}
+\input{sections/05_numerical_methods}
+\input{sections/06_calibration}
+\input{sections/07_results}
+\input{sections/08_conclusion}
+\clearpage
+\input{sections/code_availability}
+
+\appendix
+\input{sections/appendix_dispatch_regularization}
+\input{sections/appendix_theory}
+\input{sections/appendix_results_validation}
+\input{sections/appendix}
+
+
+\begingroup
+\raggedright
+\small
+\interlinepenalty=10000
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

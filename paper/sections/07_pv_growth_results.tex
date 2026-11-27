@@ -1,0 +1,87 @@
+\subsection{Batteries Required with New PV Installations}
+\label{subsec:pv-growth-results}
+
+What share of new PV systems must include batteries so that additional
+solar adoption does not worsen the duck curve? We start from the current
+PV share $p_0=3.63\%$, without batteries, and increase adoption to
+$p=5\%$, $7.5\%$ and $10\%$. Each policy gives batteries to a fixed
+fraction $a$ of \emph{new} PV systems, without retrofitting existing ones.
+Batteries occupy $a(p-p_0)$ of all households. Battery sizing, population
+demand, operator background, tariff and household preferences stay fixed
+(Appendix~\ref{app:new-pv-threshold}).
+
+The policy motivation is Australia's Cheaper Home Batteries Program,
+which supports batteries connected to new or existing solar
+\citep{australia2025homebatteries}. Our rule applies only to new systems;
+it is an installation scenario for the Brazilian calibration.
+
+For five-minute mean exchange $Q$, the shape score combines daily load
+variability and ramps:
+\[
+ D(Q)=\Delta t\sum_n(Q_n-\bar Q)^2+
+       \frac{2}{\Delta t}\sum_{n=2}^{288}(Q_n-Q_{n-1})^2,
+ \qquad \Delta t=1/12\text{ hour}.
+\]
+Each trajectory is centered on its own daily mean, removing changes in
+total energy; only within-day ramps enter. Unlike BMP recovery in
+Section~\ref{sec:results}, every policy is compared with the
+\emph{same current-PV, no-battery baseline} $Q_0$.
+The no-deterioration threshold is
+\[
+ a^*(p)=\inf\{a\in[0,1]:D(Q_{p,a})\le D(Q_0)\}.
+\]
+
+Figure~\ref{fig:new-pv-attachment} follows fixed battery policies as total
+PV penetration grows. Each curve equips 0\%, 25\%, 50\%, 75\%, 85\%,
+90\% or 100\% of new PV systems. The vertical axis reports
+the percentage change in $D$ relative to today; negative values mean improvement.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{results_study/07_new_pv_attachment.pdf}
+\caption{Fixed battery requirements for new PV as total PV penetration
+grows. Each curve holds the share of new systems receiving batteries
+constant; existing PV remains without storage. The dashed line is today's
+score, and green marks improvement. Markers at 5\%, 7.5\% and 10\% PV are
+solved cases. Connecting lines do not represent additional equilibria.}
+\label{fig:new-pv-attachment}
+\end{figure}
+
+Under MFG, the conservative passing attachment shares are 78.5\%, 84.5\%, 90.0\%
+at 5\%, 7.5\% and 10\% PV, respectively
+(Table~\ref{tab:new-pv-threshold}). Each crossing lies between a failing
+and a passing equilibrium, separated by 0.5 percentage points. The score
+decreases across the tested attachment rates at each PV share.
+
+The requirement rises with PV adoption: roughly nine in ten new systems
+need batteries at 10\% PV. A 90\% rule meets the criterion at all three
+tested PV levels.
+
+At the fixed tariff, ToU exchange is affine in $a$, so $D$ is quadratic.
+Its exact constrained optima are reported in Table~\ref{tab:new-pv-threshold}.
+At 5\% PV, 71.0--100\% attachment meets the criterion. At 7.5\% and 10\%
+PV, no attachment rate does: even the minimum scores are 12.4\% and
+56.9\% worse than today. At 10\% PV, adding batteries beyond the optimum
+of 70.4\% attachment increases the score.
+
+\input{tables/new_pv_battery_threshold}
+
+Figure~\ref{fig:new-pv-profiles} explains why full attachment need not
+improve the score. Without batteries, added PV deepens the midday trough
+while leaving the evening peak largely unchanged. Both controls fill the
+trough and lower the peak, but ToU introduces abrupt switches. At 10\% PV,
+full attachment worsens $D$ by 71.3\% under ToU and improves it by
+10.6\% under MFG. ToU's flatness contribution falls from
+64.7\% to 49.8\% of the reference combined score, but weighted ramping
+rises from 35.3\% to 121.5\%, outweighing that gain; 76.0\% of its ramping contribution
+falls within ten minutes of tariff transitions. Battery uptake therefore
+needs operating incentives that avoid synchronized ramps.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{results_study/09_pv_net_demand_profiles.pdf}
+\caption{Five-minute aggregate net demand at 5\%, 7.5\% and 10\% PV,
+using identical axes. Dashed gray is the current 3.63\% PV baseline without
+batteries; solid gray is the higher-PV case without batteries. ToU and MFG
+give batteries to every new PV installation, with existing systems left
+without storage. Negative net demand denotes export.}
+\label{fig:new-pv-profiles}
+\end{figure}

@@ -1,0 +1,58 @@
+\section{Numerical Verification}
+\label{app:results-validation}
+
+All 120 method records satisfy the dispatch constraints in an independent
+reconstruction. The largest MFG price residual is $6.68\times10^{-7}$
+R\$/kWh (tolerance $10^{-6}$). Across the 27 MFG, 16 VPP and 16 BESS
+solutions, the largest optimality or stationarity gap is $9.65\times10^{-9}$
+R\$/household/day (tolerance $10^{-8}$). The VPP and BESS checks establish
+finite-grid stationarity. Primal-dual checks verify the 16 BMP solutions.
+
+At each of the 30 final demand profiles at reference PV adoption, we also
+solved the regional linear program with demand held fixed. The largest
+absolute difference in physical dispatch cost was 0.00668\%, and the largest
+mean price difference was 0.004479 R\$/kWh.
+Table~\ref{tab:regularized-results} shows the full-ownership comparison.
+\input{tables/regularization_lp_comparison}
+
+\subsection{New-PV Battery Attachment Experiment}
+\label{app:new-pv-threshold}
+The legacy PV share is $p_0=0.03628367$, with zero legacy batteries.
+For each PV size $k$, the legacy mass $p_0\pi_k$ and its conditional demand
+law remain unchanged. New PV mass $(p-p_0)\pi_k$ is drawn from the original
+non-PV cohort. Iterative proportional fitting partitions that cohort into
+remaining non-PV households and the three new-PV sizes, using the reference
+demand/type association as its prior. The full population demand marginal
+is preserved to $10^{-13}$. Within each new-PV size, fractions $a$ and
+$1-a$ receive and do not receive batteries independently of demand.
+Thus changing $a$ changes storage alone, while changing $p$ converts
+previously non-PV households without changing the legacy fleet or total
+demand. No battery is assigned to an existing PV household.
+
+All households use the fixed exchange coefficient
+$\chi=0.112/(p_0\times0.25)=12.34715223$, and
+$\gamma_k=\chi/P_k^2$ for battery owners. This is the paper's 70\%
+preference at the 25\% reference ownership case, held constant instead of
+rescaled as batteries enter. Each battery retains $E_k=2K_k$ kWh and
+$P_k=K_k$ kW for PV capacity $K_k$ kWp. ToU keeps the same bill-matched
+tariff as the main comparison. MFG uses 1,000 household time intervals,
+$141\times141$ states and 288 regional dispatch intervals.
+
+MFG equilibria are solved at attachment rates 0\%, 25\%, 50\%, 75\%,
+85\%, 90\% and 100\%, with additional solves refining each failing/passing
+bracket to at most one percentage point.
+All 23 positive-storage
+equilibria pass fresh-response checks: the largest price residual is
+$8.67\times10^{-7}$ R\$/kWh and the largest HJB gap is
+$1.40\times10^{-14}$ R\$/household/day. Regional balances,
+generation bounds, hourly ramps, flows, reservoir accounting and reserves
+are independently reconstructed. Storage accounting and population mass
+are checked for both mechanisms.
+
+At the fixed ToU tariff, cohort weights leave household schedules unchanged,
+so $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+
+a(Q^{\rm ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ exactly, and its score is quadratic
+in $a$. Independent solves at the seven policy shares verify this identity
+within $10^{-10}$ kW/household. We compute every passing interval of the
+quadratic and check ToU feasibility with independent LPs. All
+52 new method records are dispatch-feasible.
