@@ -1,27 +1,27 @@
 \clearpage
 \section{Results}
 \label{sec:results}
-First we follow one household through the day to see when it charges its
-battery and when it draws on stored energy. We then look at the load the
-operator sees. At today's PV adoption rate of 3.63\%, we vary the share
-of PV owners who have batteries. Finally, we let PV adoption grow and ask
-what happens if some of the new installations pair solar with storage.
-We use the same sizing rule and numerical settings across mechanisms.
+First we look at how a household operates its battery in our model. We then
+compare the different scenarios at the current PV adoption rate of 3.63\%,
+varying only the share of PV owners who have batteries. Finally, we ask how
+installing new hybrid systems affects the duck curve. We use the same
+battery sizing rule and numerical settings across the comparisons.
 
-We report daily operating cost in R\$ per household, averaged over the
-whole population. We add thermal generation costs, hydro utilization costs and the
-opportunity cost of stored water in the regional dispatch, then add the cost of battery wear
-from charging and discharging. This measure excludes settlement transfers,
-dispatch regularization, household exchange penalties and equipment investment.
+We report the daily operating cost in R\$ per household. To calculate it,
+we sum the thermal generation costs, hydro utilization costs and the opportunity cost of water
+for the regional dispatch, divide by the number of households, and add the
+cost of battery wear per household. We exclude settlement transfers,
+dispatch regularization, household exchange penalties and investment costs.
 
-To measure the shape of the duck curve, let $Q_n$ be average grid exchange
-per household in five-minute interval $n$, and $A_n$ the corresponding
-exchange without batteries at the same PV share. Write $\bar A$ for
-the daily mean of $A$ and $\Delta t=1/12$ hour. The first term in $S$
-captures the depth of the midday valley and the height of the evening peak
-through their deviations from $\bar A$. The second captures how sharply
-load changes between intervals. Taking $Q_0=A_1$ for the first ramp, we
-define the shape score and its percentage recovery by
+To measure the shape of the duck curve, we use five-minute mean grid
+exchange per household, $Q_n$, and the corresponding exchange without
+batteries, $A_n$, at the same PV share. Let $\bar A$ be the daily mean of
+$A$ and $\Delta t=1/12$ hour. We score the daily load shape by its deviation
+from $\bar A$ and by the squared changes between five-minute intervals.
+The first term captures the valley and the peak. The second captures how
+quickly load rises or falls between them. Taking $Q_0=A_1$ for the first
+ramp, the score and percentage recovery are
+
 \begin{equation}
 \label{eq:results-shape-recovery}
  S(Q)=\Delta t\sum_{n=1}^{288}(Q_n-\bar A)^2+

@@ -68,87 +68,86 @@ mean field games; stochastic control; distributed solar; battery storage; tariff
 
 \section{Introduction}
 \label{sec:introduction}
-In 2025, solar photovoltaics (PV) accounted for 513~GW of the roughly
-693~GW of renewable power capacity added worldwide \citep{irena2026powersystem}.
-Part of this growth comes from residential rooftop systems. As more households
-generate their own electricity, the net load the operator sees can fall sharply
-during sunny hours and rise just as quickly in the evening, when solar output
-drops and demand increases. This is the duck curve. It poses a problem for
-operators, who may need to curtail generation at midday and then bring more
-expensive resources online quickly at sunset
-\citep{caiso2016duckcurve,denholm2015duckchart}. Storage offers a direct way
-to ease both pressures by absorbing solar energy during sunny hours and
-discharging as demand rises in the evening.
+In 2025, solar photovoltaics (PV) accounted for 513~GW out of the roughly
+693~GW of renewable capacity added worldwide \citep{irena2026powersystem}.
+A share of this growth comes from residential rooftop systems. As more
+households install them, net load can fall sharply during sunny hours and
+quickly recover in the evening, when solar output is dropping and demand is
+increasing. This is the duck curve, and it is a problem because operators
+may need to curtail generation at midday and then bring more expensive
+resources online quickly at sunset \citep{caiso2016duckcurve,denholm2015duckchart}.
+Storage is an obvious answer here. A battery can absorb solar energy during
+the sunny hours and discharge as demand rises in the evening.
 
 Time-of-use (ToU) tariffs offer one way to encourage flexibility at the
 household level and change the load the operator sees. France offers
 residential customers peak and off-peak rates, and utilities in US states
-including Hawaii have adopted ToU rates
-\citep{mediation2026heures,schittekatte2024retail}. Brazil is also considering
-wider use of time-of-use pricing through the proposed \emph{Tarifa Hora Certa}
-\citep{aneel2026horacerta}. A price schedule known in advance gives households
-a reason to move consumption out of expensive hours. For a household with
-rooftop PV, the prospect of storing surplus midday generation to avoid
-evening purchases can also be a reason to install a battery.
+including Hawaii have adopted ToU rates \citep{mediation2026heures,schittekatte2024retail}.
+Brazil is discussing wider use of this model through the proposed
+\emph{Tarifa Hora Certa} \citep{aneel2026horacerta}. A price schedule known
+in advance can motivate households to move consumption out of expensive
+hours. For a household with rooftop PV, the prospect of using surplus
+midday generation to avoid evening purchases can also be a reason to
+install a battery.
 
-Falling battery costs are making residential hybrid systems, which pair
-rooftop PV and storage, more affordable. In Germany, around 80\% of new
-residential PV installations included a battery in 2025. In the United
-States, the share rose from 25\% in 2024 to 37\% in 2025
-\citep{iea2026renewables,barbose2026distributed}. The International Energy
-Agency expects residential storage deployment to grow faster than standalone
-rooftop PV through 2031 \citep{iea2026renewables}. As this pairing becomes
-more common, a fixed ToU tariff gives a growing fleet of batteries a reason
-to switch at the same instant. Discharging when the price rises can lower
-each household's bill. If enough households do it at once, their combined
-response can create a new ramp in the very net load the batteries could help smooth.
+The falling cost of batteries is making hybrid systems, which pair rooftop
+PV and storage, more affordable. In Germany, around 80\% of new residential
+PV installations included a battery in 2025. In the US, the share rose
+from 25\% in 2024 to 37\% in 2025 \citep{iea2026renewables,barbose2026distributed}.
+The International Energy Agency expects residential storage deployment to
+grow faster than standalone rooftop PV through 2031 \citep{iea2026renewables}.
+With this pairing becoming common, a fixed ToU tariff gives a growing
+fleet of batteries a reason to switch at the same instant. Discharging
+when the price rises can lower each household's bill, yet the combined
+change in power can create a new ramp in net load, much like the one we
+see in the duck curve.
 
-Storage can also be coordinated directly. California uses grid-scale battery
-energy storage systems (BESS) to shift energy into the evening
-\citep{cec2025storage}. Australia supports residential batteries
-\citep{australia2025homebatteries}, and some of these batteries are coordinated
-through virtual power plants (VPPs) \citep{aemo2021vpp,arena2019savpp}.
-These arrangements give us benchmarks for what households responding
-independently to a price signal can achieve with the same storage capacity.
+Storage can also be coordinated directly. California uses grid-scale
+battery energy storage systems (BESS) \citep{cec2025storage}, while
+Australia supports residential batteries, some of which are coordinated
+centrally by virtual power plants (VPPs)
+\citep{australia2025homebatteries,aemo2021vpp,arena2019savpp}. These
+arrangements give us benchmarks for what households responding
+independently can achieve.
 
 Research on decentralized flexibility shows that broadcast prices can
-coordinate flexible loads \citep{depaola2018scheduling} and that common tariff
-windows can synchronize their response \citep{flath2016coordination}. In the
-mean field literature, a close precedent is \citet{alasseur2020storage}, who
-formulate an extended mean field game (MFG) with common noise and obtain
-explicit solutions in a linear--quadratic setting. Their price is a function
-of aggregate net demand at each instant, and both storage levels and charging
-and discharging rates are unconstrained. Here we enforce battery energy and
-power limits. We derive the price from regional hydrothermal dispatch, so the
-cost of meeting demand at one hour depends on the full day's demand profile.
-Drawing the price from dispatch costs has a practical motivation. The
-\emph{Meta II} study of short-term wholesale pricing in Brazil compares its
-cost-based approach with arrangements in countries including Mexico, South
-Korea and Vietnam \citep{psr2023costpricing}.
+coordinate flexible loads \citep{depaola2018scheduling} and that common
+tariff windows can synchronize their response \citep{flath2016coordination}.
+In the mean field literature, a close precedent is \citet{alasseur2020storage},
+who formulate an extended mean field game (MFG) with common noise and
+obtain explicit solutions in a linear--quadratic setting. They prescribe
+the price through an inverse demand function of aggregate net demand at
+each instant. In their linear--quadratic model, storage levels and charging
+and discharging rates are unconstrained. Here we enforce battery energy
+and power bounds, and we derive the price from regional hydrothermal
+dispatch. The price at one hour depends on the full demand profile over
+the day. This way of linking prices to dispatch costs is familiar in Brazil.
+The \emph{Meta II} study also discusses cost-based wholesale pricing in
+Mexico, South Korea and Vietnam \citep{psr2023costpricing}.
 
-\citet{gomes2023supply} characterize the market-clearing price under random
-supply in a linear--quadratic setting. \citet{babonneau2021dispatch} connect
-prosumer demand response to dispatch at the nodes of a power network. In
-their stochastic formulation, the mean field equilibrium supplies demand
-distributions for a robust dispatch problem. Here the feedback runs through
-the price households face over the day. Their battery schedules determine
-aggregate net demand, and the marginal cost of serving that demand gives
-households the price at which they choose those schedules.
+\citet{gomes2023supply} obtain a tractable linear--quadratic characterization
+of the price through market clearing under random supply.
+\citet{babonneau2021dispatch} connect prosumer demand to power dispatch.
+In their stochastic model, the mean field game gives them a distribution
+of demand to use in a robust dispatch problem. In our model, households
+choose when to charge and discharge at the price they face, and dispatch
+at the resulting net demand determines that same price.
 
-Our goal is to understand how prices affect the operation of batteries that
-households have already installed, and what their decisions add up to for
-the operator. This leads to the following question.
+Our goal with the model is to understand how prices affect the operation
+of installed batteries and what happens when we add up those household
+decisions.
+
 \begin{quote}
 \emph{How much of the duck-curve attenuation achievable by coordinated
 storage can be recovered through decentralized price signals?}
 \end{quote}
 
-We study residential hybrid systems over one day. In our main model,
-households face a price derived from the marginal cost of constrained
-regional hydrothermal dispatch. We hold aggregate battery energy and power
-capacity fixed and compare this outcome with a fixed ToU tariff and with two
-forms of direct coordination, a VPP operating household batteries and a
-centralized BESS.
+We study the operation of residential hybrid systems over one day. In our
+main model, we derive the price households see from the marginal cost of
+constrained regional hydrothermal dispatch. We keep battery energy and
+power capacity fixed across the comparisons. Households can face this
+price or the usual fixed ToU tariff, and we use the VPP and centralized
+BESS as benchmarks for what direct coordination can achieve.
 
 \begin{samepage}
 Section~\ref{sec:models} introduces the MFG, the household decision,
@@ -1469,27 +1468,27 @@ coefficients and processed inputs.
 \clearpage
 \section{Results}
 \label{sec:results}
-First we follow one household through the day to see when it charges its
-battery and when it draws on stored energy. We then look at the load the
-operator sees. At today's PV adoption rate of 3.63\%, we vary the share
-of PV owners who have batteries. Finally, we let PV adoption grow and ask
-what happens if some of the new installations pair solar with storage.
-We use the same sizing rule and numerical settings across mechanisms.
+First we look at how a household operates its battery in our model. We then
+compare the different scenarios at the current PV adoption rate of 3.63\%,
+varying only the share of PV owners who have batteries. Finally, we ask how
+installing new hybrid systems affects the duck curve. We use the same
+battery sizing rule and numerical settings across the comparisons.
 
-We report daily operating cost in R\$ per household, averaged over the
-whole population. We add thermal generation costs, hydro utilization costs and the
-opportunity cost of stored water in the regional dispatch, then add the cost of battery wear
-from charging and discharging. This measure excludes settlement transfers,
-dispatch regularization, household exchange penalties and equipment investment.
+We report the daily operating cost in R\$ per household. To calculate it,
+we sum the thermal generation costs, hydro utilization costs and the opportunity cost of water
+for the regional dispatch, divide by the number of households, and add the
+cost of battery wear per household. We exclude settlement transfers,
+dispatch regularization, household exchange penalties and investment costs.
 
-To measure the shape of the duck curve, let $Q_n$ be average grid exchange
-per household in five-minute interval $n$, and $A_n$ the corresponding
-exchange without batteries at the same PV share. Write $\bar A$ for
-the daily mean of $A$ and $\Delta t=1/12$ hour. The first term in $S$
-captures the depth of the midday valley and the height of the evening peak
-through their deviations from $\bar A$. The second captures how sharply
-load changes between intervals. Taking $Q_0=A_1$ for the first ramp, we
-define the shape score and its percentage recovery by
+To measure the shape of the duck curve, we use five-minute mean grid
+exchange per household, $Q_n$, and the corresponding exchange without
+batteries, $A_n$, at the same PV share. Let $\bar A$ be the daily mean of
+$A$ and $\Delta t=1/12$ hour. We score the daily load shape by its deviation
+from $\bar A$ and by the squared changes between five-minute intervals.
+The first term captures the valley and the peak. The second captures how
+quickly load rises or falls between them. Taking $Q_0=A_1$ for the first
+ramp, the score and percentage recovery are
+
 \begin{equation}
 \label{eq:results-shape-recovery}
  S(Q)=\Delta t\sum_{n=1}^{288}(Q_n-\bar A)^2+
@@ -1509,11 +1508,12 @@ The same denominator applies at every ownership share in the comparison.
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
 Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
-responding to the MFG price. Here 3.63\% of households have rooftop PV,
-and one in four of those households has a battery. During sunny hours,
-the battery absorbs part of the household's surplus generation. Stored
-energy rises and exports fall. When the price rises in the evening, the
-household draws on that energy and buys less from the grid.
+responding to the MFG equilibrium price. Here we are at the reference PV
+adoption rate of 3.63\%, and 25\% of PV owners have a battery. The household
+operates its battery as we would expect. During sunny hours the battery
+absorbs part of the PV surplus, increasing stored energy and reducing
+exports. When the price rises in the evening, the household draws on that
+energy and relies less on the grid.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
@@ -1525,12 +1525,9 @@ realization without a battery. Positive grid exchange is import; negative
 exchange is export.}
 \label{fig:mfg-household-operation}
 \end{figure}
-Figure~\ref{fig:matched-household-operation} keeps the household, its
-demand and its solar generation the same. What changes is who decides
-when to charge and discharge. The household responds to the MFG price
-or to the posted ToU tariff, while the VPP assigns it a schedule. Under
-ToU, the start of the peak rate at 18:00 gives the household a specific
-time to draw on its battery.
+Figure~\ref{fig:matched-household-operation} follows the same household.
+Now we compare how it operates the battery under the MFG price, the ToU
+tariff and a schedule assigned by the VPP.
 
 \begin{figure}[H]\centering
     
@@ -1546,14 +1543,15 @@ solutions.}
 \label{subsec:cost-recovery}
 \label{subsec:net-demand-prices}
 
-Figure~\ref{fig:penetration-demand} shows what the operator sees when
-many households operate their batteries at once. Each panel follows one
-mechanism as more PV owners acquire storage. Under ToU, households shift
-midday solar energy into the evening, but many start discharging at the
-same tariff change. When every PV owner has a battery, the largest
-five-minute ramp reaches 1.240~kW per household per hour under ToU,
-almost eight times the 0.158 under MFG. The household trajectories in
-Figure~\ref{fig:household-synchronization} show how those switches coincide.
+Figure~\ref{fig:penetration-demand} now looks at aggregate net demand,
+the load the operator sees. Each panel gives one of the scenarios, and
+the curves follow the increase in battery ownership among PV households.
+Under ToU we see the shift of solar energy from midday into the evening,
+but many households begin discharging at the same tariff change. At full
+ownership the largest five-minute ramp is 1.240~kW per household per hour
+under ToU, almost eight times the 0.158 under MFG.
+Figure~\ref{fig:household-synchronization} shows how those switches
+coincide across households.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.90\linewidth]{results_study/04_current_net_demand.pdf}
@@ -1564,9 +1562,7 @@ case. Positive values are net imports.}
 \end{figure}
 
 Figure~\ref{fig:penetration-prices} gives the dispatch price associated
-with each of those load profiles. In the ToU panel we can see how the
-operator's marginal price changes even though households face the same
-posted tariff at every ownership level.
+with each of the load profiles in Figure~\ref{fig:penetration-demand}.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.90\linewidth]{results_study/05_current_prices.pdf}
@@ -1579,7 +1575,7 @@ the batteries operate. Dashed curves give the no-battery reference.}
 
 Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
 with the shape recovery in equation~\eqref{eq:results-shape-recovery}.
-Points farther left cost less to serve. Points higher up recover more
+Points farther left mean lower operating cost. Points higher up recover more
 of the benchmark improvement.
 
 \begin{figure}[H]\centering
@@ -1595,27 +1591,29 @@ at a daily cost of 3.1970~R\$ per household. That captures 92.6\% of the
 operating-cost saving achieved by BESS. VPP gives the greatest shape
 improvement (83.1\%), and BESS has the lowest operating cost (3.1944~R\$).
 
-Under ToU the two measures initially improve together. Shape recovery
-peaks at 32.7\% when 45\% of PV owners have batteries. Beyond that point,
-operating cost continues to fall, but the synchronized changes in battery
-power produce larger ramps. By 75\% ownership, the load shape is worse
+Under ToU we can see how cost and shape recovery come apart as more
+households install batteries. At first the recovery rises, reaching
+32.7\% when 45\% of PV owners have batteries. After that, operating cost
+keeps falling, but more batteries switch together and the ramps get larger. By 75\% ownership, the load shape is worse
 than it was without batteries. At full ownership, ToU still saves 0.86\%
 in operating cost relative to no storage.
 
 \subsection{Batteries Required with New PV Installations}
 \label{subsec:pv-growth-results}
 
-As more households install rooftop PV, the midday valley deepens.
-Can new hybrid systems keep the duck curve from getting worse?
-We start with the current PV share $p_0=3.63\%$ and no residential
-batteries, then raise PV adoption to $p=5\%$, $7.5\%$ and $10\%$.
-At each level we give batteries to a fraction $a$ of the new PV systems.
-Existing installations keep operating as before, so the share of all
-households with a battery is $a(p-p_0)$. Australia's Cheaper Home
-Batteries Program, which supports batteries paired with new or existing
-solar, motivates this experiment \citep{australia2025homebatteries}.
-Here we ask how far a requirement on new installations alone can take us.
-Appendix~\ref{app:new-pv-threshold} gives the population construction.
+Adding more rooftop PV deepens the midday valley in our model. What we
+want to know here is how many of the new systems would need a battery
+to keep the duck curve from getting worse. We start from the current
+PV share $p_0=3.63\%$, without batteries, and increase adoption to
+$p=5\%$, $7.5\%$ and $10\%$. Each policy gives batteries to a fixed
+fraction $a$ of the new PV systems, and we keep the existing ones as
+they are. The share of all households with a battery is then $a(p-p_0)$
+(Appendix~\ref{app:new-pv-threshold}).
+
+The policy motivation comes from Australia's Cheaper Home Batteries
+Program, which subsidizes batteries connected to new or existing solar
+\citep{australia2025homebatteries}. Here we consider batteries on new
+installations only.
 
 For five-minute mean exchange $Q$, the shape score combines daily load
 variability and ramps:
@@ -1678,42 +1676,43 @@ without storage. Negative net demand denotes export.}
 \section{Conclusion}
 \label{sec:conclusion}
 
-The MFG price links the incentive a household sees to the marginal cost of
-serving its demand through constrained regional dispatch. At current PV
-adoption, when every PV owner has a battery, households responding to that
-price capture 92.6\% of the operating-cost saving achieved by central
-storage and 71.3\% of the benchmark improvement in load shape. Under a
-fixed ToU tariff, all households see the peak rate begin at the same
-instant. Under MFG, the price responds to the load their schedules produce.
-On the modeled day, the largest five-minute ramp is 87.3\% smaller under
-MFG than under ToU.
+The MFG price links the incentive a household sees to the cost of meeting
+demand in the constrained dispatch. At current PV adoption, when every PV
+owner has a battery, MFG recovers 92.6\% of the operating-cost saving
+achieved by BESS and 71.3\% of the benchmark improvement in the duck
+curve. Even at this level of battery ownership, we do not see the large
+ramps that appear under the fixed ToU tariff. The largest five-minute
+ramp on the modeled day is 87.3\% smaller under MFG.
 
-When only new PV installations receive batteries, a high share of those
-installations must include storage to keep the duck curve from worsening.
-How the batteries operate also matters. At 10\% PV adoption, even when
-every new system has a battery, ToU worsens the shape score by 29.4\%
-relative to today's fleet without storage. With the same batteries, MFG
-improves it by 9.2\%.
+When only new PV systems receive batteries, we see that a high share of
+the new installations needs storage to keep the net load shape from
+getting worse. At 10\% PV adoption, the first share that meets this target
+under MFG is 91\% of new installations. Under ToU, even putting a battery on
+every new system leaves the shape score 29.4\% worse than it is today
+without batteries. At that same full attachment rate, MFG improves the
+score by 9.2\%.
 
-The convex potential gives a system-level interpretation of these
-household decisions. It combines household exchange penalties and
-battery wear with the regularized dispatch cost. Under the assumptions
-of Proposition~\ref{prop:mfg-potential}, it has a unique minimizer.
-At the price associated with that minimizer, each household finds its own
-battery schedule optimal. This is how households pursuing their own
-objectives can implement the schedule that minimizes the potential,
-even though none of them chooses a schedule for the fleet.
+The convex potential combines households' exchange penalties and battery
+wear with the regularized cost of dispatch. Under the assumptions of
+Proposition~\ref{prop:mfg-potential}, this objective has a unique
+minimizer. The potential comes from the theory of potential MFGs, but
+what interests us here is what it says about coordination. We can read
+it as a system-level objective and still understand the outcome from
+the point of view of one household. At the price that comes out of
+dispatch, that household would choose the same battery schedule for
+itself.
 
-We have focused on how households operate batteries they already own.
-Tariff design also affects whether a battery pays for itself and whether
-a household shifts its consumption. Here we take ownership and the demand
-process as given. Bringing those decisions into the model would let us
-study how the same tariff shapes both investment and day-to-day operation.
+In this work we focused on battery operation and on how much coordination
+we can get through the price households see. Tariff design also affects
+whether it pays to install a battery in the first place. Households may
+also change when they consume electricity. Here we took both ownership
+and the demand process as given.
 
-A natural extension is to let solar generation be stochastic for both
-households and the operator. We could then ask how the marginal-cost
-price responds when less solar energy arrives than expected, and whether
-household batteries still ease the evening ramp.
+A natural extension would be to let solar generation be stochastic on
+both the household and operator sides. We could then ask how well
+marginal-cost pricing coordinates the batteries when solar generation
+changes unexpectedly, and whether their response still helps the
+operator meet the evening ramp.
 
 \clearpage
 \section*{Code and Data Availability}

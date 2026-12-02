@@ -1,11 +1,12 @@
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
 Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
-responding to the MFG price. Here 3.63\% of households have rooftop PV,
-and one in four of those households has a battery. During sunny hours,
-the battery absorbs part of the household's surplus generation. Stored
-energy rises and exports fall. When the price rises in the evening, the
-household draws on that energy and buys less from the grid.
+responding to the MFG equilibrium price. Here we are at the reference PV
+adoption rate of 3.63\%, and 25\% of PV owners have a battery. The household
+operates its battery as we would expect. During sunny hours the battery
+absorbs part of the PV surplus, increasing stored energy and reducing
+exports. When the price rises in the evening, the household draws on that
+energy and relies less on the grid.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
@@ -17,12 +18,9 @@ realization without a battery. Positive grid exchange is import; negative
 exchange is export.}
 \label{fig:mfg-household-operation}
 \end{figure}
-Figure~\ref{fig:matched-household-operation} keeps the household, its
-demand and its solar generation the same. What changes is who decides
-when to charge and discharge. The household responds to the MFG price
-or to the posted ToU tariff, while the VPP assigns it a schedule. Under
-ToU, the start of the peak rate at 18:00 gives the household a specific
-time to draw on its battery.
+Figure~\ref{fig:matched-household-operation} follows the same household.
+Now we compare how it operates the battery under the MFG price, the ToU
+tariff and a schedule assigned by the VPP.
 
 \begin{figure}[H]\centering
     

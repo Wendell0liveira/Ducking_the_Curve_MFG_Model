@@ -1,39 +1,40 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The MFG price links the incentive a household sees to the marginal cost of
-serving its demand through constrained regional dispatch. At current PV
-adoption, when every PV owner has a battery, households responding to that
-price capture 92.6\% of the operating-cost saving achieved by central
-storage and 71.3\% of the benchmark improvement in load shape. Under a
-fixed ToU tariff, all households see the peak rate begin at the same
-instant. Under MFG, the price responds to the load their schedules produce.
-On the modeled day, the largest five-minute ramp is 87.3\% smaller under
-MFG than under ToU.
+The MFG price links the incentive a household sees to the cost of meeting
+demand in the constrained dispatch. At current PV adoption, when every PV
+owner has a battery, MFG recovers 92.6\% of the operating-cost saving
+achieved by BESS and 71.3\% of the benchmark improvement in the duck
+curve. Even at this level of battery ownership, we do not see the large
+ramps that appear under the fixed ToU tariff. The largest five-minute
+ramp on the modeled day is 87.3\% smaller under MFG.
 
-When only new PV installations receive batteries, a high share of those
-installations must include storage to keep the duck curve from worsening.
-How the batteries operate also matters. At 10\% PV adoption, even when
-every new system has a battery, ToU worsens the shape score by 29.4\%
-relative to today's fleet without storage. With the same batteries, MFG
-improves it by 9.2\%.
+When only new PV systems receive batteries, we see that a high share of
+the new installations needs storage to keep the net load shape from
+getting worse. At 10\% PV adoption, the first share that meets this target
+under MFG is 91\% of new installations. Under ToU, even putting a battery on
+every new system leaves the shape score 29.4\% worse than it is today
+without batteries. At that same full attachment rate, MFG improves the
+score by 9.2\%.
 
-The convex potential gives a system-level interpretation of these
-household decisions. It combines household exchange penalties and
-battery wear with the regularized dispatch cost. Under the assumptions
-of Proposition~\ref{prop:mfg-potential}, it has a unique minimizer.
-At the price associated with that minimizer, each household finds its own
-battery schedule optimal. This is how households pursuing their own
-objectives can implement the schedule that minimizes the potential,
-even though none of them chooses a schedule for the fleet.
+The convex potential combines households' exchange penalties and battery
+wear with the regularized cost of dispatch. Under the assumptions of
+Proposition~\ref{prop:mfg-potential}, this objective has a unique
+minimizer. The potential comes from the theory of potential MFGs, but
+what interests us here is what it says about coordination. We can read
+it as a system-level objective and still understand the outcome from
+the point of view of one household. At the price that comes out of
+dispatch, that household would choose the same battery schedule for
+itself.
 
-We have focused on how households operate batteries they already own.
-Tariff design also affects whether a battery pays for itself and whether
-a household shifts its consumption. Here we take ownership and the demand
-process as given. Bringing those decisions into the model would let us
-study how the same tariff shapes both investment and day-to-day operation.
+In this work we focused on battery operation and on how much coordination
+we can get through the price households see. Tariff design also affects
+whether it pays to install a battery in the first place. Households may
+also change when they consume electricity. Here we took both ownership
+and the demand process as given.
 
-A natural extension is to let solar generation be stochastic for both
-households and the operator. We could then ask how the marginal-cost
-price responds when less solar energy arrives than expected, and whether
-household batteries still ease the evening ramp.
+A natural extension would be to let solar generation be stochastic on
+both the household and operator sides. We could then ask how well
+marginal-cost pricing coordinates the batteries when solar generation
+changes unexpectedly, and whether their response still helps the
+operator meet the evening ramp.
