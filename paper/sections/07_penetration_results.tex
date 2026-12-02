@@ -2,12 +2,13 @@
 \label{subsec:cost-recovery}
 \label{subsec:net-demand-prices}
 
-Figure~\ref{fig:penetration-demand} shows how aggregate net demand changes
-as more PV owners acquire batteries. Under ToU, batteries shift midday
-solar energy into the evening, but many begin discharging at the same
-tariff change. At full ownership the largest five-minute ramp is
-1.240~kW per household per hour under ToU, almost eight times the
-0.158 under MFG. The household trajectories in
+Figure~\ref{fig:penetration-demand} shows what the operator sees when
+many households operate their batteries at once. Each panel follows one
+mechanism as more PV owners acquire storage. Under ToU, households shift
+midday solar energy into the evening, but many start discharging at the
+same tariff change. When every PV owner has a battery, the largest
+five-minute ramp reaches 1.240~kW per household per hour under ToU,
+almost eight times the 0.158 under MFG. The household trajectories in
 Figure~\ref{fig:household-synchronization} show how those switches coincide.
 
 \begin{figure}[H]\centering
@@ -19,9 +20,9 @@ case. Positive values are net imports.}
 \end{figure}
 
 Figure~\ref{fig:penetration-prices} gives the dispatch price associated
-with each load profile. The flatter stretches in the BESS panel reflect how
-central storage moves energy from cheaper to more expensive hours.
-Throughput costs and storage limits allow some price differences to persist.
+with each of those load profiles. In the ToU panel we can see how the
+operator's marginal price changes even though households face the same
+posted tariff at every ownership level.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.90\linewidth]{results_study/05_current_prices.pdf}
@@ -33,25 +34,26 @@ the batteries operate. Dashed curves give the no-battery reference.}
 \end{figure}
 
 Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
-with shape recovery. Points farther left cost less. Points higher up
-recover more of the benchmark improvement.
+with the shape recovery in equation~\eqref{eq:results-shape-recovery}.
+Points farther left cost less to serve. Points higher up recover more
+of the benchmark improvement.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
-\caption{Common operating cost versus duck-curve recovery at current PV
-adoption. Colors identify methods and markers identify battery ownership
-among PV owners. Curves connect computed solutions at 5-percentage-point
-ownership increments from 5\% to 100\%; markers show only the labeled
-ownership shares. Lower cost and higher recovery are preferable. BESS
-minimizes common cost and VPP minimizes aggregate private cost. Energy and
-power are matched across methods at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
+\caption{Daily operating cost and duck-curve recovery as battery ownership
+rises from 5\% to 100\% of PV owners. Panel (b) enlarges the range above
+$-15\%$ recovery.}
 \label{fig:penetration-cost-recovery}
 \end{figure}
 
 At full ownership, MFG recovers 71.3\% of the benchmark shape improvement
-and costs 3.1970~R\$ per household per day, capturing 92.6\% of the
-operating-cost saving achieved by BESS. VPP delivers the greatest shape
-improvement of the three dispatch-based mechanisms (83.1\%), while BESS
-has the lowest cost (3.1944~R\$). ToU illustrates how the two outcomes
-can diverge. Its operating cost falls by 0.86\% relative to no storage,
-but its synchronized ramps drive shape recovery to $-126.6\%$.
+at a daily cost of 3.1970~R\$ per household. That captures 92.6\% of the
+operating-cost saving achieved by BESS. VPP gives the greatest shape
+improvement (83.1\%), and BESS has the lowest operating cost (3.1944~R\$).
+
+Under ToU the two measures initially improve together. Shape recovery
+peaks at 32.7\% when 45\% of PV owners have batteries. Beyond that point,
+operating cost continues to fall, but the synchronized changes in battery
+power produce larger ramps. By 75\% ownership, the load shape is worse
+than it was without batteries. At full ownership, ToU still saves 0.86\%
+in operating cost relative to no storage.

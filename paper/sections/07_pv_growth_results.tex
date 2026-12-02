@@ -1,19 +1,17 @@
 \subsection{Batteries Required with New PV Installations}
 \label{subsec:pv-growth-results}
 
-What share of new PV systems must include batteries so that additional
-solar adoption does not worsen the duck curve? We start from the current
-PV share $p_0=3.63\%$, without batteries, and increase adoption to
-$p=5\%$, $7.5\%$ and $10\%$. Each policy gives batteries to a fixed
-fraction $a$ of \emph{new} PV systems, without retrofitting existing ones.
-Batteries occupy $a(p-p_0)$ of all households. Battery sizing, population
-demand, operator background, tariff and household preferences stay fixed
-(Appendix~\ref{app:new-pv-threshold}).
-
-The policy motivation is Australia's Cheaper Home Batteries Program,
-which supports batteries connected to new or existing solar
-\citep{australia2025homebatteries}. Our rule applies only to new systems;
-it is an installation scenario for the Brazilian calibration.
+As more households install rooftop PV, the midday valley deepens.
+Can new hybrid systems keep the duck curve from getting worse?
+We start with the current PV share $p_0=3.63\%$ and no residential
+batteries, then raise PV adoption to $p=5\%$, $7.5\%$ and $10\%$.
+At each level we give batteries to a fraction $a$ of the new PV systems.
+Existing installations keep operating as before, so the share of all
+households with a battery is $a(p-p_0)$. Australia's Cheaper Home
+Batteries Program, which supports batteries paired with new or existing
+solar, motivates this experiment \citep{australia2025homebatteries}.
+Here we ask how far a requirement on new installations alone can take us.
+Appendix~\ref{app:new-pv-threshold} gives the population construction.
 
 For five-minute mean exchange $Q$, the shape score combines daily load
 variability and ramps:
@@ -51,23 +49,6 @@ score at or below its reference value is 79\%. That rises to 85\% at 7.5\% PV an
 already misses the target. Under ToU, the minimum attachment rate rises
 from about 73.5\% at 5\% PV to 99.8\% at 7.5\% PV. At 10\% PV even
 equipping every new installation falls short.
-
-Figure~\ref{fig:new-pv-cost} shows daily operating cost for the same
-installation policies. At each PV share, the gap from the no-battery
-curve measures the additional saving from storage. Expanding PV adoption
-to 10\% without batteries saves 12.7\% relative to the current fleet.
-With batteries on every new system, the savings reach 16.3\% under MFG
-and 16.4\% under ToU, even though the two policies have markedly
-different effects on evening ramps.
-
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{results_study/08_new_pv_cost.pdf}
-\caption{Change in daily system operating cost relative to the current
-3.63\% PV fleet without storage. Panels, line styles and markers follow
-Figure~\ref{fig:new-pv-attachment}. Costs include physical dispatch and
-battery wear. Negative values indicate savings.}
-\label{fig:new-pv-cost}
-\end{figure}
 
 Figure~\ref{fig:new-pv-profiles} compares the demand profiles at full
 attachment. At 10\% PV, ToU worsens the score by 29.4\%, and

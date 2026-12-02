@@ -5,10 +5,10 @@ tariff shift and matching reference net bills, 120 accepted method records,
 and the 100 dense ownership results. The check also verifies the attachment
 study's 58 feasible method records and 26 MFG certificates, the three failing
 and passing MFG brackets, the diagnostic input hashes and the 56 plotted
-cost coordinates. The archived tariff and operating-cost figures are compared
+supplementary cost coordinates. The archived tariff and cost–recovery figures are compared
 byte for byte with the corresponding manuscript figures.
 
-The standalone LaTeX archive builds a 40-page manuscript without undefined
+The standalone LaTeX archive builds the revised manuscript without undefined
 citations or references. The figure command regenerates six figures from the
 saved campaign data. The attachment-cost command recomputes 18 positive-storage
 ToU dispatches, adds household battery wear and compares all plotted cost

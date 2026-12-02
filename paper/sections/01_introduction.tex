@@ -2,81 +2,92 @@
 \label{sec:introduction}
 In 2025, solar photovoltaics (PV) accounted for 513~GW of the roughly
 693~GW of renewable power capacity added worldwide \citep{irena2026powersystem}.
-As residential PV generation grows, net load can fall sharply
-during sunny hours, only to recover quickly in the evening as solar output
-fades and demand increases. This is the duck curve problem
-\citep{caiso2016duckcurve,denholm2015duckchart}. Operators may need to
-curtail generation at midday and bring other resources online quickly at
-sunset. Storage can ease both constraints by absorbing solar energy during
-the day and discharging as demand rises in the evening.
+Part of this growth comes from residential rooftop systems. As more households
+generate their own electricity, the net load the operator sees can fall sharply
+during sunny hours and rise just as quickly in the evening, when solar output
+drops and demand increases. This is the duck curve. It poses a problem for
+operators, who may need to curtail generation at midday and then bring more
+expensive resources online quickly at sunset
+\citep{caiso2016duckcurve,denholm2015duckchart}. Storage offers a direct way
+to ease both pressures by absorbing solar energy during sunny hours and
+discharging as demand rises in the evening.
 
-Time-of-use (ToU) tariffs offer one way to mobilize flexibility at the
-household level. France offers residential customers peak and off-peak rates,
-and utilities in US states including California and Hawaii have
-adopted ToU rates \citep{mediation2026heures,schittekatte2024retail}.
-A price schedule known in advance gives households an incentive to move
-consumption out of expensive hours. For a household with rooftop PV, the
-prospect of using stored midday generation to avoid evening purchases can
-also strengthen the incentive to install a battery.
+Time-of-use (ToU) tariffs offer one way to encourage flexibility at the
+household level and change the load the operator sees. France offers
+residential customers peak and off-peak rates, and utilities in US states
+including Hawaii have adopted ToU rates
+\citep{mediation2026heures,schittekatte2024retail}. Brazil is also considering
+wider use of time-of-use pricing through the proposed \emph{Tarifa Hora Certa}
+\citep{aneel2026horacerta}. A price schedule known in advance gives households
+a reason to move consumption out of expensive hours. For a household with
+rooftop PV, the prospect of storing surplus midday generation to avoid
+evening purchases can also be a reason to install a battery.
 
-Falling battery costs are making hybrid residential systems, which pair
-rooftop PV with battery storage, more affordable. In Germany, about 80\% of
-new residential PV installations included a battery in 2025. In the United
+Falling battery costs are making residential hybrid systems, which pair
+rooftop PV and storage, more affordable. In Germany, around 80\% of new
+residential PV installations included a battery in 2025. In the United
 States, the share rose from 25\% in 2024 to 37\% in 2025
 \citep{iea2026renewables,barbose2026distributed}. The International Energy
-Agency expects residential storage deployment to grow faster than rooftop PV
-through 2031 \citep{iea2026renewables}. As pairing becomes common, a fixed
-ToU schedule gives a growing fleet of batteries a reason to switch at the same
-instant. Discharging when the peak price begins can lower each household's
-bill, yet the combined change in power can create a new ramp in net load.
+Agency expects residential storage deployment to grow faster than standalone
+rooftop PV through 2031 \citep{iea2026renewables}. As this pairing becomes
+more common, a fixed ToU tariff gives a growing fleet of batteries a reason
+to switch at the same instant. Discharging when the price rises can lower
+each household's bill. If enough households do it at once, their combined
+response can create a new ramp in the very net load the batteries could help smooth.
 
 Storage can also be coordinated directly. California uses grid-scale battery
-energy storage systems (BESS) to absorb excess production and discharge
-during the evening ramp \citep{cec2025storage}. Australia supports
-residential batteries through programs such as Cheaper Home Batteries
-\citep{australia2025homebatteries}, and its virtual power plants (VPPs)
-coordinate the operation of distributed storage
-\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. These
-arrangements provide two benchmarks for what households responding
+energy storage systems (BESS) to shift energy into the evening
+\citep{cec2025storage}. Australia supports residential batteries
+\citep{australia2025homebatteries}, and some of these batteries are coordinated
+through virtual power plants (VPPs) \citep{aemo2021vpp,arena2019savpp}.
+These arrangements give us benchmarks for what households responding
 independently to a price signal can achieve with the same storage capacity.
 
-Research on decentralized flexibility shows that broadcast prices can coordinate
-flexible loads \citep{depaola2018scheduling}, while common tariff windows can
-synchronize their response \citep{flath2016coordination}. In the mean field
-literature, the closest precedent is
-\citet{alasseur2020storage}, who formulate an extended mean field game (MFG) with common noise
-and obtain explicit solutions in a linear--quadratic setting. They prescribe
-prices through an inverse-demand function of instantaneous aggregate net
-demand and leave storage levels and charging/discharging rates unconstrained.
-We enforce battery energy and power bounds and derive prices from a regional
-hydrothermal dispatch operator that is nonlocal in time and responds to the
-full demand profile.
-\citet{gomes2023supply} obtain a tractable linear--quadratic price
-characterization through market clearing under random supply.
-\citet{babonneau2021dispatch} connect prosumer
-demand response to power dispatch, linking mean field decisions to system
-operation.
+Research on decentralized flexibility shows that broadcast prices can
+coordinate flexible loads \citep{depaola2018scheduling} and that common tariff
+windows can synchronize their response \citep{flath2016coordination}. In the
+mean field literature, a close precedent is \citet{alasseur2020storage}, who
+formulate an extended mean field game (MFG) with common noise and obtain
+explicit solutions in a linear--quadratic setting. Their price is a function
+of aggregate net demand at each instant, and both storage levels and charging
+and discharging rates are unconstrained. Here we enforce battery energy and
+power limits. We derive the price from regional hydrothermal dispatch, so the
+cost of meeting demand at one hour depends on the full day's demand profile.
+Drawing the price from dispatch costs has a practical motivation. The
+\emph{Meta II} study of short-term wholesale pricing in Brazil compares its
+cost-based approach with arrangements in countries including Mexico, South
+Korea and Vietnam \citep{psr2023costpricing}.
 
-We therefore ask how prices affect the operation of installed batteries.
+\citet{gomes2023supply} characterize the market-clearing price under random
+supply in a linear--quadratic setting. \citet{babonneau2021dispatch} connect
+prosumer demand response to dispatch at the nodes of a power network. In
+their stochastic formulation, the mean field equilibrium supplies demand
+distributions for a robust dispatch problem. Here the feedback runs through
+the price households face over the day. Their battery schedules determine
+aggregate net demand, and the marginal cost of serving that demand gives
+households the price at which they choose those schedules.
+
+Our goal is to understand how prices affect the operation of batteries that
+households have already installed, and what their decisions add up to for
+the operator. This leads to the following question.
 \begin{quote}
 \emph{How much of the duck-curve attenuation achievable by coordinated
 storage can be recovered through decentralized price signals?}
 \end{quote}
 
-We study the operation of residential solar-plus-storage over one day.
-We derive the household price from the marginal cost
-of constrained regional hydrothermal dispatch and use the dispatch value
-to construct a convex potential for the equilibrium. Holding battery
-capacity fixed across mechanisms, we
-compare households facing a time-of-use tariff, households responding to an
-endogenous marginal-cost price, and coordinated storage benchmarks.
+We study residential hybrid systems over one day. In our main model,
+households face a price derived from the marginal cost of constrained
+regional hydrothermal dispatch. We hold aggregate battery energy and power
+capacity fixed and compare this outcome with a fixed ToU tariff and with two
+forms of direct coordination, a VPP operating household batteries and a
+centralized BESS.
 
 \begin{samepage}
-Section~\ref{sec:models} introduces the MFG, including
-household decisions, population dynamics and hydrothermal price formation.
-Section~\ref{sec:scenarios} defines the comparison mechanisms.
+Section~\ref{sec:models} introduces the MFG, the household decision,
+the population dynamics and hydrothermal price formation.
+Section~\ref{sec:scenarios} defines the comparison mechanisms and scenarios.
 Sections~\ref{sec:theory}--\ref{sec:results} present the theoretical
-results, numerical methods, calibration and simulations, respectively.
+guarantees, numerical methods, calibration and simulations, respectively.
 Section~\ref{sec:conclusion} discusses what the findings imply for battery
 pricing, the limits of the comparison and directions for future work.
 \par

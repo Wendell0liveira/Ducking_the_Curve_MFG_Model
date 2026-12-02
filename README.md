@@ -20,8 +20,8 @@ attachment rates are 79%, 85% and 91% of new installations. At each threshold,
 the tested value half a percentage point lower misses the no-storage
 reference shape score. At 10% PV with batteries on every new installation,
 daily operating cost falls 16.3% under MFG and 16.4% under ToU relative to
-the current fleet without storage. The policy comparison is in
-[Figure 18](paper/figures/results_study/08_new_pv_cost.pdf).
+the current fleet without storage. The repository includes this
+[supplementary cost comparison](paper/figures/results_study/08_new_pv_cost.pdf).
 
 ## Reproducing the release
 

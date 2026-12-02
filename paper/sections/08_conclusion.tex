@@ -1,34 +1,39 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The MFG price links household incentives to constrained regional
-hydrothermal dispatch calibrated with ONS data. At current PV adoption and
-full battery ownership among PV households, MFG achieves
-71.3\% of the full-ownership reference improvement in load shape and 92.6\% of the
-BESS cost saving. It reduces the largest ramp by 87.3\% compared
-with the fixed tariff at matched aggregate energy and power.
+The MFG price links the incentive a household sees to the marginal cost of
+serving its demand through constrained regional dispatch. At current PV
+adoption, when every PV owner has a battery, households responding to that
+price capture 92.6\% of the operating-cost saving achieved by central
+storage and 71.3\% of the benchmark improvement in load shape. Under a
+fixed ToU tariff, all households see the peak rate begin at the same
+instant. Under MFG, the price responds to the load their schedules produce.
+On the modeled day, the largest five-minute ramp is 87.3\% smaller under
+MFG than under ToU.
 
-When only new PV systems receive batteries, the operating incentive
-determines whether a given attachment rate preserves the reference load
-shape (Figure~\ref{fig:new-pv-attachment}).
-At 10\% PV and full attachment, ToU worsens the score by 29.4\% and MFG
-improves the score by 9.2\%. Battery requirements interact with the operating
-incentives used by the new installations.
+When only new PV installations receive batteries, a high share of those
+installations must include storage to keep the duck curve from worsening.
+How the batteries operate also matters. At 10\% PV adoption, even when
+every new system has a battery, ToU worsens the shape score by 29.4\%
+relative to today's fleet without storage. With the same batteries, MFG
+improves it by 9.2\%.
 
-The convex potential combines households' exchange penalties and battery
-wear with the regularized cost of dispatch. Under the assumptions of
-Proposition~\ref{prop:mfg-potential}, this system-level objective has a
-unique minimizer. At the marginal cost of serving the resulting load, each
-household finds its own schedule optimal, establishing existence and
-uniqueness of the decentralized equilibrium.
+The convex potential gives a system-level interpretation of these
+household decisions. It combines household exchange penalties and
+battery wear with the regularized dispatch cost. Under the assumptions
+of Proposition~\ref{prop:mfg-potential}, it has a unique minimizer.
+At the price associated with that minimizer, each household finds its own
+battery schedule optimal. This is how households pursuing their own
+objectives can implement the schedule that minimizes the potential,
+even though none of them chooses a schedule for the fleet.
 
-These thresholds describe operational performance under the modeled
-calibration and battery specification. We prescribe ownership shares and
-exclude investment costs; the subsidy needed to induce adoption and
-household installation profitability remain for future incentive-design
-work, relevant to Brazil's Tarifa Hora Certa debate
-\citep{aneel2026horacerta}.
+We have focused on how households operate batteries they already own.
+Tariff design also affects whether a battery pays for itself and whether
+a household shifts its consumption. Here we take ownership and the demand
+process as given. Bringing those decisions into the model would let us
+study how the same tariff shapes both investment and day-to-day operation.
 
-A natural extension is stochastic solar generation on both the household
-and operator sides, allowing us to examine how marginal-cost pricing
-responds to unexpected irradiance changes and supports grid operation.
+A natural extension is to let solar generation be stochastic for both
+households and the operator. We could then ask how the marginal-cost
+price responds when less solar energy arrives than expected, and whether
+household batteries still ease the evening ramp.

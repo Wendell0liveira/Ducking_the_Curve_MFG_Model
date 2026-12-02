@@ -1,15 +1,11 @@
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
 Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
-responding to the MFG equilibrium price at reference PV adoption and
-25\% battery ownership. We select a demand path with 23.21 kWh of daily
-consumption and 20.82 kWh of PV generation, covering 89.7\% of daily demand.
-The plots show that, during solar hours, the
-battery absorbs part of the PV surplus, increasing stored energy and
-reducing grid exports. When the price rises in the evening, the household
-draws on that energy, reducing its reliance on the grid, as expected.
-The signed difference between the two grid-exchange curves is the
-realized battery power $\psi_k(B_t^k,u_t^k)$.
+responding to the MFG price. Here 3.63\% of households have rooftop PV,
+and one in four of those households has a battery. During sunny hours,
+the battery absorbs part of the household's surplus generation. Stored
+energy rises and exports fall. When the price rises in the evening, the
+household draws on that energy and buys less from the grid.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
@@ -21,12 +17,12 @@ realization without a battery. Positive grid exchange is import; negative
 exchange is export.}
 \label{fig:mfg-household-operation}
 \end{figure}
-Figure~\ref{fig:matched-household-operation} retains the same household,
-demand, PV, sizing and initial storage. We now compare household operation
-under the MFG price, the ToU tariff and a VPP-assigned policy.
-At 18{:}00 the ToU rate rises from 1.348229 to 1.930599 R\$/kWh.
-The common transition changes household battery operation at the posted
-time. The MFG and VPP schedules follow their respective dispatch-based signals.
+Figure~\ref{fig:matched-household-operation} keeps the household, its
+demand and its solar generation the same. What changes is who decides
+when to charge and discharge. The household responds to the MFG price
+or to the posted ToU tariff, while the VPP assigns it a schedule. Under
+ToU, the start of the peak rate at 18:00 gives the household a specific
+time to draw on its battery.
 
 \begin{figure}[H]\centering
     

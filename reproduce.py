@@ -85,7 +85,7 @@ def verify():
     verify_attachment()
     with ZipFile(OVERLEAF) as archive:
         assert archive.testzip() is None
-        for member in ("figures/calibration_tou_tariff.pdf", "figures/results_study/08_new_pv_cost.pdf"):
+        for member in ("figures/calibration_tou_tariff.pdf", "figures/results_study/06_cost_recovery.pdf"):
             assert archive.read(member) == (ROOT / "paper" / member).read_bytes()
     print("Release hashes and standalone manuscript package verified.")
 
