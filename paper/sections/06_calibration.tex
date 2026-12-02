@@ -2,7 +2,7 @@
 \label{sec:calibration}
 
 The calibration targets Brazilian residential electricity consumption and
-residential MMGD adoption at the aggregate level. Battery parameters define
+the adoption of residential distributed micro- and minigeneration (MMGD). Battery parameters define
 the counterfactual scenarios.
 
 \subsection{Calibration Targets and Data Sources}
@@ -268,143 +268,72 @@ conditions on PV adopters.}
 \label{fig:calibration-residential-grid-gw}
 \end{figure}
 
-\subsection{Battery Scenario Layer}
+\subsection{Household Battery Sizing}
 \label{subsec:battery-scenario-layer}
 
-The no-battery residential baseline is a modeling assumption, consistent
-with EPE's prospective household-storage analysis \citep{epe2025mmgdbatteries}.
-We therefore use counterfactual battery sizes informed by Australian
-subsidy and rooftop-storage evidence
-\citep{australia2025homebatteries,cleanenergycouncil2026rooftop,arena2019savpp}.
-The scenario range is
-\[
-  E_i^B \in [5,20]\ \mathrm{kWh},
-  \qquad
-  P_i^B \in [2.5,10]\ \mathrm{kW},
-\]
-with a PV-linked version
-\[
-  E_i^B=\min\{\alpha K_i^{PV},\bar E\},
-  \qquad
-  \alpha\in[1,2]\ \mathrm{kWh/kWp},
-  \qquad
-  \bar E\in[14,20]\ \mathrm{kWh},
-\]
-and
-\[
-  P_i^B=\min\{cE_i^B,\bar P\},
-  \qquad
-  c\in[0.5,0.75]\ \mathrm{h}^{-1},
-  \qquad
-  \bar P\in[5,10]\ \mathrm{kW}.
-\]
-The operating comparisons use the uncapped case \(E_i^B=2K_i^{PV}\) with \(P_i^B=E_i^B/(2\,\mathrm{h})\), a high-flexibility scenario especially for households with large PV systems. 
+Residential batteries were uncommon in Brazil during the calibration period
+\citep{epe2024redstorage,epe2025mmgdbatteries}, so the reference fleet has
+rooftop PV and no storage. Australian residential installations inform the
+sizes we assign to households that acquire a battery
+\citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 2~kWh of
+storage per kWp of rooftop PV and size the inverter to discharge a full
+battery in two hours. The medium PV system in Table~\ref{tab:pv-types},
+for example, receives a 10.4~kWh battery with a 5.2~kW power limit.
+We charge 0.003~R\$/kWh of battery throughput for wear and scale the
+household's quadratic exchange coefficient inversely with squared battery
+power, using the same coefficient across incentives at each ownership share.
 
-For battery owners, the private quadratic exchange coefficient is
-$\gamma_k=\chi_f/P_k^2$, where $\chi_f=0.112/(s_0 f)$,
-$s_0=0.0362836702330571$ is the reference PV share and $f$ is the
-fraction of PV owners with batteries. For the medium-PV owner at
-$f=0.25$, $\gamma_k=0.4551$. MFG, ToU and VPP use the same coefficient
-for a given type and ownership share as PV adoption varies. This
-preference enters the household objective. Battery wear costs
-0.003 R\$/kWh of throughput. The BESS and BMP benchmarks
-use the common operating cost and the shape objective, respectively.
-For the new-installation experiment in Section~\ref{subsec:pv-growth-results},
-we hold $\chi=\chi_{0.25}$ fixed as new PV systems and batteries enter,
-so changing attachment does not change household preferences.
+\subsection{Time-of-Use Tariff}
+\label{subsec:tou-calibration}
 
-The fixed ToU tariff uses off-peak, intermediate and peak rates of
-0.886498, 1.136498 and 1.436498 R\$/kWh. Its level matches the MFG
-net bill by applying both prices to the same no-battery exchange profile,
-including PV exports. We use the MFG price at 3.63\% PV adoption and
-25\% battery ownership. Adding a constant to all rates preserves
-the tariff windows and price differences. We apply this calibration
-across the adoption sweep.
+Brazil's \emph{Tarifa Branca} distinguishes off-peak, intermediate and
+peak hours \citep{aneel2025tarifabranca}. We take the price differences
+between those periods from Cemig's B1 residential schedule under the green
+tariff flag \citep{cemig2026tarifabranca}. Figure~\ref{fig:calibration-tou}
+shows the hours used in the experiment. The intermediate rate applies
+from 05:40 to 07:00 and on either side of the 18:00--21:00 peak,
+from 17:00 to 18:00 and from 21:00 to 22:00.
 
-\subsection{ONS Data for the Regional Operator}
+We shift all three rates by the same amount so that the mean household
+bill for the reference no-battery exchange profile, including exports, is
+the same under ToU as under the MFG price at 3.63\% PV adoption
+and 25\% battery ownership among PV owners. We hold this tariff fixed
+in every scenario. MFG and VPP use a common affine rescaling of the
+dispatch price, calibrated to the off-peak and peak Cemig rates using the
+reference MFG price range before repricing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{calibration_tou_tariff.pdf}
+\caption{Fixed household tariff on the modeled day. The three rates preserve
+Cemig's price differences and give the same reference net bill as MFG
+(5.84~R\$ per household per day).}
+\label{fig:calibration-tou}
+\end{figure}
+
+\subsection{Regional Dispatch Calibration}
 \label{subsec:regional-operator-data}
-The regional dispatch calibration uses public ONS records for September 2024.
-Hourly subsystem balances, plant generation and operational availability
-identify the four subsystems (North, Northeast, Southeast/Centre-West and
-South), renewable generation ceilings and the operating envelopes of the
-matched thermal fleet \citep{onsbalance,onsgeneration,onsavailability}.
-Forty-two thermal plants have unambiguous matches to weekly variable operating
-costs (CVUs) \citep{onscvu}. Remaining thermal generation is held at its observed
-level; its unobserved variable costs are excluded from cost levels.
-Rooftop solar is removed once when constructing the central-generation
-requirement and is already included in household net exchange.
-
-Daily equivalent stored energy by subsystem provides initial reservoir
-energy and storage capacity, using the previous day's observation and a
-720-hour conversion from MW-month to MWh \citep{onsearregional}.
-Hourly interchanges identify the North--Northeast, North--Southeast,
-Northeast--Southeast and Southeast--South corridors \citep{onsinterchange}.
-Their working bounds are 1.1 times the largest absolute training-period
-flow; these are empirical scenario envelopes, not official network ratings.
-Minimum-output and ramp envelopes are estimated from 1--20 September;
-ramps constrain hourly average output because that is the measurement
-resolution. They do not identify engineering minute-level ramp rates.
-
-The shared regional hydro utilization and stored-water scarcity coefficients
-are inherited from a national nonnegative regression on utilization and prior-day storage depletion
-against ONS marginal operating costs over 1--20 September.
-They define reduced-form convex hydro and water opportunity cost curves;
-they are not the official multidimensional future-cost cuts passed from
-DECOMP to DESSEM \citep{cepelcoupling}. The reference conditions are
-5 September 2024, which lies inside that estimation period.
-The model includes one equivalent reservoir per subsystem and omits
-individual hydraulic cascades, inflows, binary commitment and detailed
-network security constraints.
-
-Original physical inputs are hourly; CMO observations are half-hourly
-\citep{onscmohalfhour}. Subhourly power profiles are reconstructed by
-interpolating cumulative hourly energy and differencing over each numerical
-interval, preserving native energy totals. This reconstruction adds no
-observational resolution. Dispatch uses 288 five-minute intervals and
-households use 1,000 intervals, coupled by energy-preserving averaging and
-its weighted adjoint. Both are finer than the half-hour scheduling intervals
-included in DESSEM \citep{cepeldessem}. Initial household demand and PV calibration retain
-their original sources and typical-day interpretation.
-
-With $N_h=82.682$ million households and fixed regional load-share weights
-$w_r$, household exchange is embedded as
-\[
-Y_{r,n}=Y^{\mathrm{ref}}_{r,n}
- +\frac{N_h}{10^6}w_r(Q_n-Q_n^0),
-\]
-where regional $Y$ is in GW and household $Q$ is in kW per household;
-$Q^0$ is the no-battery exchange at the reference 3.63\% PV adoption share,
-held fixed also in the PV-growth scenarios. The weights are approximately
-$(0.10660,0.16204,0.57015,0.16121)$ and represent a scenario allocation,
-not observed regional battery shares. The common price multiplier
-$\zeta=2.9606004068$ is retained for comparability with the prescribed
-household tariff; model settlement signals are not regulated PLD forecasts.
-
-Conditional replay checks on additional September dates expose remaining
-limitations: large observed CMO spikes are not reproduced, and the
-21 September case is infeasible under the empirical hourly operating
-envelopes. These checks do not establish out-of-sample predictive accuracy.
-Source URLs, archived file hashes, fitted coefficients and numerical
-resolution checks accompany the simulation inputs.
-
-\subsection{Operator Cost and Regularization Parameters}
 \label{subsec:operator-calibration}
-The shared regional coefficients are
-$\beta_0=0$, $\kappa=479.590146$ and $\beta_E=260.440504$ R\$/MWh.
-The physical LP reference uses 800 hydro cost segments per subsystem and
-64 cumulative water-cost segments per reservoir. The smooth comparison
-uses the underlying convex curves with $\mu=0.0125$ R\$/kWh generation
-entropy and $\nu=5\times10^{-9}$ R\$/kWh explicit barriers, with the
-normalizations in Appendix~\ref{app:operator-regularization}.
-Entropy selection considers both LP price agreement and stability of the
-marginal aggregate-bill signal, rather than price levels alone.
-The price multiplier remains $\zeta=2.9606004068$.
-Upward reserve is a scenario requirement of 3\% of national demand, with
-15-minute deliverability inferred from the empirical ramp envelopes;
-these values are modeling assumptions rather than asserted ONS rules.
-Generation availability, weekly plant CVUs, fixed thermal residuals and
-initial storage are frozen from the archived ONS inputs for every case.
-The same operator parameters and national background are used across
-mechanisms and penetration levels. Same-demand comparisons quantify the
-remaining distortion relative to the richer LP; source and solver hashes
-are retained with the new campaign.
+
+The operator in Section~\ref{subsec:operator-dispatch} meets demand in
+Brazil's four interconnected subsystems using hydro, thermal, wind and
+utility-scale solar generation. We take 5 September 2024 as the reference
+day. Hourly balances, generation, plant availability and regional flows
+come from Brazil's system operator, ONS
+\citep{onsbalance,onsgeneration,onsavailability,onsinterchange}.
+We dispatch the thermal plants that can be matched to a reported variable
+cost and hold the remaining thermal generation at its observed output
+\citep{onscvu}.
+
+Each subsystem has one equivalent reservoir initialized from ONS stored
+energy. We estimate the costs of hydro use and water scarcity from
+September marginal operating costs, and use observed output changes and
+flows to set ramp and interchange limits \citep{onsearregional,onscmohalfhour}.
+Across scenarios we keep this background fixed and allocate the change in
+household net demand across subsystems in proportion to their load
+shares over the calibration period. The resulting price measures the
+response to that change on the modeled day. Tests on other September days
+missed large observed price spikes.
+Appendix~\ref{app:operator-regularization} gives the
+dispatch regularization, and the companion code provides the fitted
+coefficients and processed inputs.

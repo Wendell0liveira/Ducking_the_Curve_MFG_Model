@@ -49,19 +49,20 @@ def plot_cost(rows,out,colors,labels,figsize=(8.3,5.0),compact_legend=False,deta
     plt.close(fig)
 
 
-def plot_cost_detail(rows,out,colors,labels,figsize,curve_rows=None):
+def plot_cost_detail(rows,out,colors,labels,figsize,curve_rows=None,methods=('tou','mfg','vpp','bess','bmp')):
     """Show the complete range beside an explicitly labeled enlargement."""
     curve_rows=rows if curve_rows is None else curve_rows
     fig,axes=plt.subplots(1,2,figsize=figsize,sharex=True,
         width_ratios=[1,1.6],layout='constrained')
     markers={10:'o',25:'s',50:'^',75:'D',100:'p'}
     for ax in axes:
-        for method in ['tou','mfg','vpp','bess','bmp']:
+        for method in methods:
             subset=sorted((r for r in rows if r['method']==method),key=lambda r:r['penetration_percent'])
             curve=sorted((r for r in curve_rows if r['method']==method),key=lambda r:r['penetration_percent'])
             ax.plot([r['common_cost'] for r in curve],[r['recovery_percent'] for r in curve],
                 color=colors[method],label=labels[method],lw=1.5)
             for row in subset:
+                if row['common_cost'] is None:continue
                 ax.scatter(row['common_cost'],row['recovery_percent'],color=colors[method],
                     marker=markers[int(row['penetration_percent'])],s=42,
                     edgecolor='white',linewidth=.5,zorder=4)

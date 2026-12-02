@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "bess_trajectory_sha256": "898e09c957903a29e497795f005239cf196a2d3944ed61d29c31b437522836d2",
+  "bmp_trajectory_sha256": "2fcd3ff738f07a7f60a6b5bcaf377cce28690535d855a228357d9754bebe70c9",
+  "reused_from": "results\\simulations\\paper_cemig_price_20261129\\growth\\pv7.5pct\\pvowner25pct"
+}

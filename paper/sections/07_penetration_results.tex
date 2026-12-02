@@ -1,13 +1,41 @@
 \subsection{Comparisons at Current PV Penetration}
 \label{subsec:cost-recovery}
 \label{subsec:net-demand-prices}
-We now follow aggregate grid exchange and the operator price as battery
-ownership increases among PV owners at current PV adoption.
-Figure~\ref{fig:penetration-cost-recovery} places each solution by its daily
-system operating cost (horizontal axis) and the shape improvement it
-achieves (vertical axis). In this plot, a move to the left means lower
-system operating cost, while a move upward means a reduction in the
-combined flatness and ramp score.
+
+Figure~\ref{fig:penetration-demand} shows how aggregate net demand changes
+as more PV owners acquire batteries. Under ToU, batteries shift midday
+solar energy into the evening, but many begin discharging at the same
+tariff change. At full ownership the largest five-minute ramp is
+1.240~kW per household per hour under ToU, almost eight times the
+0.158 under MFG. The household trajectories in
+Figure~\ref{fig:household-synchronization} show how those switches coincide.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{results_study/04_current_net_demand.pdf}
+\caption{Five-minute mean net demand at current PV adoption. Colors give
+the share of PV owners with batteries. The dashed curve is the no-battery
+case. Positive values are net imports.}
+\label{fig:penetration-demand}
+\end{figure}
+
+Figure~\ref{fig:penetration-prices} gives the dispatch price associated
+with each load profile. The flatter stretches in the BESS panel reflect how
+central storage moves energy from cheaper to more expensive hours.
+Throughput costs and storage limits allow some price differences to persist.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{results_study/05_current_prices.pdf}
+\caption{Retail-equivalent dispatch prices for the loads in
+Figure~\ref{fig:penetration-demand}. MFG and VPP settle at these prices.
+For ToU and BESS, the curves show the prices implied by dispatch after
+the batteries operate. Dashed curves give the no-battery reference.}
+\label{fig:penetration-prices}
+\end{figure}
+
+Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
+with shape recovery. Points farther left cost less. Points higher up
+recover more of the benchmark improvement.
+
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
 \caption{Common operating cost versus duck-curve recovery at current PV
@@ -15,57 +43,15 @@ adoption. Colors identify methods and markers identify battery ownership
 among PV owners. Curves connect computed solutions at 5-percentage-point
 ownership increments from 5\% to 100\%; markers show only the labeled
 ownership shares. Lower cost and higher recovery are preferable. BESS
-minimizes common cost, VPP minimizes aggregate private cost and BMP
-targets demand shape; capacities are matched at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
+minimizes common cost and VPP minimizes aggregate private cost. Energy and
+power are matched across methods at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
 \label{fig:penetration-cost-recovery}
 \end{figure}
 
-At full ownership, decentralized MFG achieves 71.1\% recovery at
-3.1970 R\$/household/day, capturing 92.6\% of the cost reduction achieved
-by centralized BESS (3.1944, 65.9\% recovery). VPP achieves 83.2\% at
-3.1975 by coordinating household policies. Under ToU, cost falls from
-3.2259 at 10\% ownership to a minimum of 3.2047
-at 90\% on the simulated grid, reaching 3.2056 at full ownership.
-The full-ownership saving is 0.73\% against no storage,
-although shape recovery falls to $-265.5\%$.
-
-Figure~\ref{fig:penetration-demand} shows why those two measures diverge.
-Fixed tariff windows shift solar energy into the evening, but also direct
-many batteries to change power together. As ownership rises, these steps
-require faster changes in dispatch. At full ownership the largest
-five-minute ramp reaches 1.561 kW/household/hour under ToU and 0.158
-under MFG. Battery operation therefore produces a ramp under ToU that
-is approximately ten times as large as under MFG.
-Figure~\ref{fig:household-synchronization} shows how charging and
-discharging coincide across households at tariff changes. This pattern
-is consistent with the diminishing ToU cost gains.
-The cost comparison includes generation and wear together and does not
-assign a separate monetary cost to each ramp.
-
-\begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{results_study/04_current_net_demand.pdf}
-\caption{Five-minute mean net demand at current PV adoption. Panels
-identify methods and colors identify battery ownership among PV owners;
-dashed lines show the common no-battery demand. All panels share axes.
-Positive values are net imports.}
-\label{fig:penetration-demand}
-\end{figure}
-
-Figure~\ref{fig:penetration-prices} evaluates the marginal dispatch price
-along each resulting load. The flatter stretches in the BESS panel are
-consistent with the timing of central storage. Charging in a cheaper hour
-and displacing generation in a more expensive hour reduces physical system
-cost until the marginal gain is exhausted or a storage limit binds.
-In particular, the relevant marginal costs can differ across charging
-and discharging hours because throughput carries a cost.
-
-\begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{results_study/05_current_prices.pdf}
-\caption{Operator marginal prices at the demands in
-Figure~\ref{fig:penetration-demand}, with matching panels and colors.
-These are MFG and VPP settlement prices. ToU households face their
-prescribed tariff; BESS and BMP operator prices are evaluated ex post.
-The VPP optimization signal differs from its settlement price. Dashed
-lines show the no-battery operator price.}
-\label{fig:penetration-prices}
-\end{figure}
+At full ownership, MFG recovers 71.3\% of the benchmark shape improvement
+and costs 3.1970~R\$ per household per day, capturing 92.6\% of the
+operating-cost saving achieved by BESS. VPP delivers the greatest shape
+improvement of the three dispatch-based mechanisms (83.1\%), while BESS
+has the lowest cost (3.1944~R\$). ToU illustrates how the two outcomes
+can diverge. Its operating cost falls by 0.86\% relative to no storage,
+but its synchronized ramps drive shape recovery to $-126.6\%$.

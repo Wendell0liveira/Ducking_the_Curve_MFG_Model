@@ -1,18 +1,16 @@
 \section{Numerical Verification}
 \label{app:results-validation}
 
-All 120 method records satisfy the dispatch constraints in an independent
-reconstruction. The largest MFG price residual is $6.68\times10^{-7}$
-R\$/kWh (tolerance $10^{-6}$). Across the 27 MFG, 16 VPP and 16 BESS
-solutions, the largest optimality or stationarity gap is $9.65\times10^{-9}$
-R\$/household/day (tolerance $10^{-8}$). The VPP and BESS checks establish
-finite-grid stationarity. Primal-dual checks verify the 16 BMP solutions.
-
-At each of the 30 final demand profiles at reference PV adoption, we also
-solved the regional linear program with demand held fixed. The largest
-absolute difference in physical dispatch cost was 0.00668\%, and the largest
-mean price difference was 0.004479 R\$/kWh.
+Regional dispatch is feasible for all 104 baseline, ToU, MFG, VPP and BESS records on the original scenario grid.
+The largest MFG price residual is $8.41\times 10^{-7}$ R\$/kWh.
+The largest MFG, VPP and BESS gaps are $1.45\times 10^{-14}$,
+$9.95\times 10^{-9}$ and $9.65\times 10^{-9}$ R\$/household/day.
+We also solve the regional LP at each of the 25 method--ownership combinations on the reference-PV
+comparison grid. The largest absolute difference in physical dispatch cost
+is 0.00668\%, and the largest mean absolute price difference
+after the retail transformation is 0.011661 R\$/kWh.
 Table~\ref{tab:regularized-results} shows the full-ownership comparison.
+
 \input{tables/regularization_lp_comparison}
 
 \subsection{New-PV Battery Attachment Experiment}
@@ -30,9 +28,7 @@ previously non-PV households without changing the legacy fleet or total
 demand. No battery is assigned to an existing PV household.
 
 All households use the fixed exchange coefficient
-$\chi=0.112/(p_0\times0.25)=12.34715223$, and
-$\gamma_k=\chi/P_k^2$ for battery owners. This is the paper's 70\%
-preference at the 25\% reference ownership case, held constant instead of
+$\chi=0.291648/(p_0\times0.25)=32.15198442$, and $\gamma_k=\chi/P_k^2$ for battery owners. This is the household preference at the 25\% reference ownership case, held constant instead of
 rescaled as batteries enter. Each battery retains $E_k=2K_k$ kWh and
 $P_k=K_k$ kW for PV capacity $K_k$ kWp. ToU keeps the same bill-matched
 tariff as the main comparison. MFG uses 1,000 household time intervals,
@@ -41,18 +37,18 @@ $141\times141$ states and 288 regional dispatch intervals.
 MFG equilibria are solved at attachment rates 0\%, 25\%, 50\%, 75\%,
 85\%, 90\% and 100\%, with additional solves refining each failing/passing
 bracket to at most one percentage point.
-All 23 positive-storage
-equilibria pass fresh-response checks: the largest price residual is
-$8.67\times10^{-7}$ R\$/kWh and the largest HJB gap is
-$1.40\times10^{-14}$ R\$/household/day. Regional balances,
-generation bounds, hourly ramps, flows, reservoir accounting and reserves
-are independently reconstructed. Storage accounting and population mass
-are checked for both mechanisms.
+The 26 positive-storage equilibria satisfy
+the numerical price residual and fresh-response tolerances. Regional
+balances, generation bounds, hourly ramps, flows, reservoir accounting
+and reserves are independently reconstructed. Storage and population
+balances are checked for both mechanisms.
 
 At the fixed ToU tariff, cohort weights leave household schedules unchanged,
 so $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+
 a(Q^{\rm ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ exactly, and its score is quadratic
 in $a$. Independent solves at the seven policy shares verify this identity
 within $10^{-10}$ kW/household. We compute every passing interval of the
-quadratic and check ToU feasibility with independent LPs. All
-52 new method records are dispatch-feasible.
+quadratic and check ToU feasibility with independent LPs. Dispatch was feasible in 58 of 58 new method records.
+For Figure~\ref{fig:new-pv-cost}, we solve the regularized regional
+dispatch at each saved ToU demand path and add the wear cost from the
+corresponding household battery throughput, as in the MFG cost calculation.

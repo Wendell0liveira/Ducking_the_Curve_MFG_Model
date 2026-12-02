@@ -1,0 +1,10 @@
+{
+  "feasible": true,
+  "solver_status": 0,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "balance_and_dynamics_error": 2.3447910280083306e-13,
+  "inequality_error": 1.2434497875801753e-14,
+  "bound_error": 0.0,
+  "primal_dual_gap": 0.0,
+  "trajectory_hash": "3ff5db57508b06600478114271743c4f10054cfbe71046b145ae8a64c072dc33"
+}

@@ -1,0 +1,9 @@
+{
+  "relative_errors": [
+    2.208557377122473e-07,
+    1.981709182901374e-08
+  ],
+  "maximum_jacobian_eigenvalue": 5.375834780673636,
+  "relative_newton_correction": 8.060719193101509e-06,
+  "passed": true
+}

@@ -1,40 +1,27 @@
 # Data and numerical provenance
 
-The reproduction starts from processed model inputs. Re-estimating the
-empirical calibration from all underlying raw records is a separate step.
-Institutional source references and calibration choices are documented
-in Section 6 and Appendix C of the manuscript.
+Section 6 of the manuscript describes the calibration sources. The simulations
+use the processed inputs below.
 
 | Input | Included location | Role |
 |---|---|---|
-| PPH/PROCEL daily shape | data/raw/pph/pph_2019_powerbi_main_demand_curve.csv | Fixed residential demand profile |
-| PVGIS solar profile | data/processed/solar/pvgis_rio_model_ready_gbar_hourly_reference.csv | Fixed deterministic PV generation |
-| Operator calibration | model_extensions/grid_operator_calibration/data/parameters.json | Thermal fleet and common dispatch parameters |
-| Regional ONS calibration | model_extensions/ons_fine_dispatch/data/regional.json | Four subsystems, reservoirs, interchanges and operating envelopes |
-| Initial joint distributions | Study reference/initial_distributions.csv and growth/pv*pct/initial_distributions.csv | Demand/type populations at each PV share |
-| Calibration constants | src/calibration.jl | Demand level, volatility, household types and battery parameters |
+| PPH/PROCEL daily shape | `data/raw/pph/pph_2019_powerbi_main_demand_curve.csv` | Residential demand profile |
+| PVGIS solar profile | `data/processed/solar/pvgis_rio_model_ready_gbar_hourly_reference.csv` | Deterministic PV output per installed kWp |
+| ONS operator calibration | `model_extensions/grid_operator_calibration/data/parameters.json` and `model_extensions/ons_fine_dispatch/data/regional.json` | Thermal fleet, reservoirs, interchanges and regional operating envelopes |
+| Cemig B1 Tarifa Branca, green flag | Main study `design.json` and `matching_checks.json` | Observed rate differences, model hours, bill-matching shift and simulated rates |
+| Household distributions and calibration | Main study `reference/initial_distributions.csv`, `growth/pv*pct/initial_distributions.csv` and `src/calibration.jl` | Demand and PV populations, volatility and battery sizing |
 
-Low Carbon London observations support the demand-volatility calibration.
-The fitted parameter and comparison figure are included. The raw household
-meter records are represented by the calibrated model. The raw ANEEL
-registries and ONS download archives are likewise represented here by the
-processed inputs consumed by the simulations.
+The [Cemig tariff schedule](https://www.cemig.com.br/valores-e-tarifas/tarifas-vigentes/)
+provides the differences among rates. The fitted shift matches the ToU and MFG
+net bills on the same no-battery profile at 3.63% PV adoption and 25% battery
+ownership among PV owners. The underlying household exchange numerator is
+0.291648. Low Carbon London, ANEEL and ONS raw records are represented by
+processed inputs and fitted parameters.
 
-The accepted campaign uses quadratic numerator 0.112 and a fixed ToU uplift
-of 0.4364980492201643 R$/kWh. The latter matches the net bill on the same
-no-battery exchange profile under ToU and the reference MFG price at 25%
-battery ownership, including export credits. Tariff levels, grids,
-regularization, shape normalization and scenario coverage are recorded in
-the study's design.json, tou_tariff_calibration.json and validation.json.
-
-Python packages are pinned in requirements.txt. Julia packages are
-recorded in Project.toml and Manifest.toml. Solver outcomes can differ
-slightly across platforms or numerical-library versions. Compare physical
-constraints, residuals, stationarity gaps and reported outcomes using the
-documented tolerances.
-
-The 7.5% full-ownership table reports the available ToU and MFG cases.
-Their recovery uses the BMP shape benchmark stored under the active study
-normalization/pv7.5pct_ownership100 folder. Recompute this benchmark with
-python model_extensions/ons_operator_production/prepare_pv75_full_ownership_bmp.py.
-The saved QP diagnostics and regional feasibility check accompany it.
+The new-PV results contain the cohort compositions, demand paths, dispatch
+feasibility checks, attachment brackets and score diagnostics.
+`analysis/policy_operating_costs.csv` adds the physical dispatch cost and
+battery wear for the scenarios shared by the load-shape and cost figures.
+The comparison uses the current 3.63% PV fleet without storage as its reference.
+The ToU cost evaluator dispatches the regional system against the saved
+household trajectories and uses each case's battery throughput to compute wear.

@@ -124,18 +124,20 @@ On
 $\mathcal O=\{Q\in H:\bar L^{\rm oth}+MQ\in\mathcal D\}$, set
 \begin{equation}
 \begin{aligned}
-\mathcal C(Q)&=V_\varepsilon(\bar L^{\rm oth}+MQ),\\
-\mathcal R[Q]&=M^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)
+\mathcal C(Q)&=a V_\varepsilon(\bar L^{\rm oth}+MQ)+b\int_0^T Q(t)\,dt,\\
+\mathcal R[Q]&=aM^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)+b\mathbf 1
 =\nabla_H\mathcal C(Q).
 \end{aligned}
 \label{eq:operator-price}
 \end{equation}
+The retail slope $a>0$ and intercept $b$ are fixed by the calibration.
+The positive rescaling and linear load term preserve convexity.
 The operator $\mathcal R:\mathcal O\to H$ takes the whole aggregate
 net-demand trajectory as input and returns a price path
 $r=\mathcal R[Q]$, evaluated at time $t$ as $r(t)$. Its derivative is
 \[
 D\mathcal R[Q]:H\to H,\qquad
-D\mathcal R[Q]=M^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
+D\mathcal R[Q]=aM^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
 \]
 where $\nabla_\Delta^2V_\varepsilon$ is the derivative of the weighted
 gradient. Reservoir scarcity couples interval prices, making this operator

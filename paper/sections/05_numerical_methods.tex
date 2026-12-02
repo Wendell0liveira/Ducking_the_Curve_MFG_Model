@@ -169,7 +169,7 @@ that Anderson iteration converges or a certificate of global VPP optimality.
 The richer LP is evaluated at the same final demands to quantify remaining
 price and physical-cost distortion.
 
-\subsection{BESS and BMP Computation}
+\subsection{BESS Computation}
 \label{subsec:numerical-bess-planner}
 
 BESS minimizes common cost over continuous storage schedules on the
@@ -187,14 +187,6 @@ the full feasible storage set. Its gap must be below $10^{-8}$
 R\$/household/day. This certifies finite-grid first-order stationarity,
 not global optimality of the composed physical-cost objective.
 Physical-cost derivatives are also checked by centered demand perturbations.
-
-For BMP, introducing absolute-power variables gives a convex quadratic
-program. The sweep solves this program directly with linear storage
-dynamics, power and energy bounds, and zero initial and terminal storage.
-Its shape terms use the common five-minute averages of the finer control-grid
-net demand, with the same averaging operator used in reporting.
-Primal-dual residuals
-and physical feasibility are checked independently.
 
 \subsection{Numerical Validation}
 \label{subsec:numerical-validation}

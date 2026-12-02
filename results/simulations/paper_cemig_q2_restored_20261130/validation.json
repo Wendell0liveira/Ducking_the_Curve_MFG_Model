@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "publication_ready": true,
+  "data_integrity_passed": true,
+  "all_optimizer_targets_met": true,
+  "all_reported_comparisons_validated": true,
+  "unconverged_supporting_records": 0,
+  "optimizer_counts": {
+    "mfg": 27,
+    "vpp": 16,
+    "bess": 16
+  },
+  "total_records": 120,
+  "optimizer_certificates": 59,
+  "weight_factor": 1.8228,
+  "exchange_numerator": 0.291648,
+  "plot_ownership": [
+    0.05,
+    0.15,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "full_ownership_recovery_pv_shares": [
+    0.0362836702330571,
+    0.05,
+    0.1
+  ],
+  "diagnostic_ownership": [
+    0.05,
+    0.15,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "max_mfg_price_residual": 8.40651334876874e-07,
+  "max_mfg_gap": 1.4510369725242425e-14,
+  "max_vpp_gap": 9.95341473290426e-09,
+  "max_bess_gap": 9.648245969523517e-09,
+  "max_balance_error": 3.5633718198369024e-11,
+  "max_cost_error": 8.881784197001252e-16,
+  "refreshed_benchmark_count": 32,
+  "reference_lp_comparisons": 30,
+  "feasible_dispatch_records": 120,
+  "certified_infeasible_records": 0,
+  "bmp_qp_checks": 16,
+  "max_bmp_qp_gap": 1.7841355292039864e-11,
+  "tou_tariff_shift": 0.19680923524786553,
+  "tou_tariff_cases": 18,
+  "tou_tariff_fixed_across_cases": true
+}

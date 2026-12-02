@@ -23,8 +23,7 @@ variability and ramps:
  \qquad \Delta t=1/12\text{ hour}.
 \]
 Each trajectory is centered on its own daily mean, removing changes in
-total energy; only within-day ramps enter. Unlike BMP recovery in
-Section~\ref{sec:results}, every policy is compared with the
+total energy; only within-day ramps enter. We compare every policy with the
 \emph{same current-PV, no-battery baseline} $Q_0$.
 The no-deterioration threshold is
 \[
@@ -46,35 +45,39 @@ solved cases. Connecting lines do not represent additional equilibria.}
 \label{fig:new-pv-attachment}
 \end{figure}
 
-Under MFG, the conservative passing attachment shares are 78.5\%, 84.5\%, 90.0\%
-at 5\%, 7.5\% and 10\% PV, respectively
-(Table~\ref{tab:new-pv-threshold}). Each crossing lies between a failing
-and a passing equilibrium, separated by 0.5 percentage points. The score
-decreases across the tested attachment rates at each PV share.
+At 5\% PV, the first tested MFG attachment rate that keeps the shape
+score at or below its reference value is 79\%. That rises to 85\% at 7.5\% PV and 91\% at
+10\% PV. In each case an attachment rate half a percentage point lower
+already misses the target. Under ToU, the minimum attachment rate rises
+from about 73.5\% at 5\% PV to 99.8\% at 7.5\% PV. At 10\% PV even
+equipping every new installation falls short.
 
-The requirement rises with PV adoption: roughly nine in ten new systems
-need batteries at 10\% PV. A 90\% rule meets the criterion at all three
-tested PV levels.
+Figure~\ref{fig:new-pv-cost} shows daily operating cost for the same
+installation policies. At each PV share, the gap from the no-battery
+curve measures the additional saving from storage. Expanding PV adoption
+to 10\% without batteries saves 12.7\% relative to the current fleet.
+With batteries on every new system, the savings reach 16.3\% under MFG
+and 16.4\% under ToU, even though the two policies have markedly
+different effects on evening ramps.
 
-At the fixed tariff, ToU exchange is affine in $a$, so $D$ is quadratic.
-Its exact constrained optima are reported in Table~\ref{tab:new-pv-threshold}.
-At 5\% PV, 71.0--100\% attachment meets the criterion. At 7.5\% and 10\%
-PV, no attachment rate does: even the minimum scores are 12.4\% and
-56.9\% worse than today. At 10\% PV, adding batteries beyond the optimum
-of 70.4\% attachment increases the score.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{results_study/08_new_pv_cost.pdf}
+\caption{Change in daily system operating cost relative to the current
+3.63\% PV fleet without storage. Panels, line styles and markers follow
+Figure~\ref{fig:new-pv-attachment}. Costs include physical dispatch and
+battery wear. Negative values indicate savings.}
+\label{fig:new-pv-cost}
+\end{figure}
 
-\input{tables/new_pv_battery_threshold}
-
-Figure~\ref{fig:new-pv-profiles} explains why full attachment need not
-improve the score. Without batteries, added PV deepens the midday trough
-while leaving the evening peak largely unchanged. Both controls fill the
-trough and lower the peak, but ToU introduces abrupt switches. At 10\% PV,
-full attachment worsens $D$ by 71.3\% under ToU and improves it by
-10.6\% under MFG. ToU's flatness contribution falls from
-64.7\% to 49.8\% of the reference combined score, but weighted ramping
-rises from 35.3\% to 121.5\%, outweighing that gain; 76.0\% of its ramping contribution
-falls within ten minutes of tariff transitions. Battery uptake therefore
-needs operating incentives that avoid synchronized ramps.
+Figure~\ref{fig:new-pv-profiles} compares the demand profiles at full
+attachment. At 10\% PV, ToU worsens the score by 29.4\%, and
+MFG improves the score by 9.2\%, relative to the current-PV no-storage
+reference. Under ToU the flatness term falls from 64.7\% to
+52.2\% of the reference score,
+while weighted ramping rises from 35.3\% to
+77.2\%.
+63.1\% of that ramping term
+occurs within ten minutes of a tariff change.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/09_pv_net_demand_profiles.pdf}

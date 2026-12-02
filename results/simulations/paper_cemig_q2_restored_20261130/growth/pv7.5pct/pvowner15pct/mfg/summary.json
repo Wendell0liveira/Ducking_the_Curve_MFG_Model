@@ -1,0 +1,14 @@
+{
+  "converged": true,
+  "iterations": 3,
+  "signal_residual": 6.195763901928331e-09,
+  "fresh_hjb_gap": 2.5897394226384978e-17,
+  "kind": "convex potential equilibrium",
+  "global_optimality_claim": null,
+  "algorithm": "Newton-GMRES on coupled demand and price with Bellman-adjoint and full dispatch KKT derivatives",
+  "dispatch_relative_newton_correction": 1.1592161577880098e-08,
+  "local_cost": 0.1290945616857218,
+  "bill": 4.89851729397664,
+  "objective": 5.027611855662363,
+  "worker_response_id": 10
+}

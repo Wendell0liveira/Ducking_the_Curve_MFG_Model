@@ -28,12 +28,13 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\dd}{\mathrm{d}}
 
-\title{Ducking the Curve: A Mean Field Game Model for Household Battery Incentives in Brazil's Solar Transition}
+\title{Ducking the Curve: A Mean Field Game Model for Household Battery Incentives}
 \author{Wendell Oliveira\\Escola de Matematica Aplicada, Fundacao Getulio Vargas}
 \date{\today}
 \runningtitle{Ducking the Curve}
-% Set the final public repository URL here before publication.
-\newcommand{\repositoryurl}{}
+% Set the public GitHub repository URL here once the release is accessible.
+% Until then, the statement describes the prepared reproducibility package.
+\newcommand{\repositoryurl}{https://github.com/Wendell0liveira/Ducking_the_Curve_MFG_Model}
 \newcommand{\emptyrepositoryurl}{}
 
 
@@ -42,25 +43,23 @@
 \maketitle
 
 \begin{abstract}
-We study household battery incentives in Brazil through a mean field game
-whose electricity price derives from constrained regional hydrothermal
-dispatch calibrated with data from Brazil's system operator (ONS).
-Households schedule their batteries
-independently in response to the marginal cost of serving aggregate demand
-as rooftop solar and battery adoption increase. Using the regularized
-dispatch value as the interaction term in a convex potential, we establish
-existence and uniqueness of equilibrium under the stated assumptions.
-We compare duck-curve attenuation and operating costs with those under
-a time-of-use tariff and centralized storage control. On the modeled day,
-both pricing schemes shift solar energy to hours of higher demand. Under
-the time-of-use tariff, households change battery power at the same hours,
-and at high adoption this synchronization can raise operating costs above
-the no-storage baseline. Marginal-cost pricing spreads the response over
-time. At the calibrated solar adoption rate of 3.63\%, with batteries in
-every solar household, decentralized operation achieves 71.1\% of the
-duck-curve shape improvement delivered by the benchmark planner and
-92.6\% of the operating-cost saving achieved by centralized storage,
-with aggregate energy and power matched across mechanisms.
+As more households pair rooftop solar with batteries, a fixed time-of-use
+tariff can shift energy toward the evening while concentrating battery
+switching at the boundaries of its price windows. We ask how much of the
+duck-curve attenuation achievable by coordinated storage can be recovered
+through decentralized price signals. We model households that schedule their
+batteries independently in a mean field game whose price derives from the
+marginal cost of constrained regional hydrothermal dispatch. Using the
+regularized dispatch value as the interaction term in a convex potential, we
+establish existence and uniqueness of equilibrium under the stated assumptions.
+We compare the dispatch-based price, a fixed time-of-use tariff and coordinated
+storage at matched aggregate battery energy and power. On the modeled day,
+when every solar household in the reference population owns a battery, the
+dispatch-based price reduces the largest five-minute net-load ramp by 87.3\%
+relative to the fixed tariff and captures 92.6\% of the operating-cost saving
+achieved by centrally operated storage. As solar adoption grows, synchronized
+switching under the fixed tariff can worsen the combined measure of net-load
+variability and ramping even when every new PV installation includes a battery.
 \end{abstract}
 
 \begin{keywords}
@@ -69,94 +68,87 @@ mean field games; stochastic control; distributed solar; battery storage; tariff
 
 \section{Introduction}
 \label{sec:introduction}
-Solar power accounts for much of the recent growth in renewable capacity. In 2024,
-renewables added 585 GW of capacity worldwide, with solar alone accounting for
-452 GW \citep{irena2025capacity}. Distributed micro- and minigeneration (MMGD)
-has expanded rapidly in Brazil. In our calibration, ANEEL residential MMGD
-records imply that 3.63\% of households have photovoltaic (PV) systems, with
-18.66 GW of modeled residential PV capacity \citep{aneel2025mmgd}.
-With the growth of residential PV penetration, net load falls sharply during sunny hours, only to
-recover quickly in the evening, when solar output disappears and demand
-increases. This is the duck curve problem
-\citep{caiso2016duckcurve,denholm2015duckchart}, raising serious concerns for
-grid operators and possibly leading to grid instability or even curtailment.
-Therefore, one central question for the solar transition is not only how much
-energy is generated, but also how much flexibility is available to absorb it.
+In 2025, solar photovoltaics (PV) accounted for 513~GW of the roughly
+693~GW of renewable power capacity added worldwide \citep{irena2026powersystem}.
+As residential PV generation grows, net load can fall sharply
+during sunny hours, only to recover quickly in the evening as solar output
+fades and demand increases. This is the duck curve problem
+\citep{caiso2016duckcurve,denholm2015duckchart}. Operators may need to
+curtail generation at midday and bring other resources online quickly at
+sunset. Storage can ease both constraints by absorbing solar energy during
+the day and discharging as demand rises in the evening.
 
-The international response to this problem has relied on storage and
-coordination. California followed a grid-scale storage pathway, using BESS
-(Battery Energy Storage Systems), large batteries that absorb excess production
-and discharge during the evening ramp \citep{cec2025storage}. Australia, on the
-other hand, shifted weight toward residential batteries through programs such as
-Cheaper Home Batteries \citep{australia2025homebatteries} and VPPs (Virtual
-Power Plants), a centralized coordination infrastructure that benefits
-consumers while allowing the operator to use their distributed storage
-\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}.
+Time-of-use (ToU) tariffs offer one way to mobilize flexibility at the
+household level. France offers residential customers peak and off-peak rates,
+and utilities in US states including California and Hawaii have
+adopted ToU rates \citep{mediation2026heures,schittekatte2024retail}.
+A price schedule known in advance gives households an incentive to move
+consumption out of expensive hours. For a household with rooftop PV, the
+prospect of using stored midday generation to avoid evening purchases can
+also strengthen the incentive to install a battery.
 
-Both responses have worked as flexibility pathways, showing that added
-flexibility can in fact flatten the duck curve and facilitate the grid
-operator's work \citep{denholm2015duckchart,cec2025storage,aemo2021vpp}.
-However, they are only possible after large investments in direct projects, in
-the BESS case, or in aggregation infrastructure and smart metering, in the VPP
-case. In Brazil, there are some BESS-scale projects and pilots, but they are
-mostly at the utility level, involving large energy companies, industry, or
-isolated systems, and they are not a residential battery fleet with the specific
-goal of attenuating the duck curve at the residential level
-\citep{isa2025registro,neoenergia2026noronha,epe2026acrebess}.
+Falling battery costs are making hybrid residential systems, which pair
+rooftop PV with battery storage, more affordable. In Germany, about 80\% of
+new residential PV installations included a battery in 2025. In the United
+States, the share rose from 25\% in 2024 to 37\% in 2025
+\citep{iea2026renewables,barbose2026distributed}. The International Energy
+Agency expects residential storage deployment to grow faster than rooftop PV
+through 2031 \citep{iea2026renewables}. As pairing becomes common, a fixed
+ToU schedule gives a growing fleet of batteries a reason to switch at the same
+instant. Discharging when the peak price begins can lower each household's
+bill, yet the combined change in power can create a new ramp in net load.
 
-Brazilian residential battery adoption remains low in the period covered by the calibration \citep{epe2024redstorage,epe2025mmgdbatteries}.
-The most relevant existing mechanism is the Tarifa Branca program
-\citep{aneel2025tarifabranca}, which offers a time-of-use tariff for
-participating consumers. On November 9, 2026, ANEEL outlined a proposal to
-rename the tariff \emph{Tarifa Hora Certa} and phase in automatic enrollment,
-starting in April 2028 with eligible low-voltage consumers averaging at
-least 1,800~kWh per month \citep{aneel2026horacerta}.
-In principle, this could serve as an incentive for
-flexibility installation. However, the incentive design adopted when PV systems
-were being installed was the SCEE (Sistema de Compensacao de Energia Eletrica),
-which allowed consumers with PV systems to inject excess energy into the grid so
-that credits could compensate future consumption. In practice, the grid works as
-a virtual battery under this credit logic \citep{aneel2026mmgdexplicacao},
-meaning that there has been little real incentive to install physical batteries
-and create residential-level flexibility.
+Storage can also be coordinated directly. California uses grid-scale battery
+energy storage systems (BESS) to absorb excess production and discharge
+during the evening ramp \citep{cec2025storage}. Australia supports
+residential batteries through programs such as Cheaper Home Batteries
+\citep{australia2025homebatteries}, and its virtual power plants (VPPs)
+coordinate the operation of distributed storage
+\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. These
+arrangements provide two benchmarks for what households responding
+independently to a price signal can achieve with the same storage capacity.
 
 Research on decentralized flexibility shows that broadcast prices can coordinate
 flexible loads \citep{depaola2018scheduling}, while common tariff windows can
 synchronize their response \citep{flath2016coordination}. In the mean field
-literature, \citet{alasseur2020storage} model storage decisions coupled through
-an aggregate inverse-demand price and compare decentralized operation with a
-central planner.
-\citet{gomes2023supply} instead determine prices through market clearing under
-random supply. Both studies develop tractable price characterizations in
-linear--quadratic settings. \citet{babonneau2021dispatch} connect prosumer
+literature, the closest precedent is
+\citet{alasseur2020storage}, who formulate an extended mean field game (MFG) with common noise
+and obtain explicit solutions in a linear--quadratic setting. They prescribe
+prices through an inverse-demand function of instantaneous aggregate net
+demand and leave storage levels and charging/discharging rates unconstrained.
+We enforce battery energy and power bounds and derive prices from a regional
+hydrothermal dispatch operator that is nonlocal in time and responds to the
+full demand profile.
+\citet{gomes2023supply} obtain a tractable linear--quadratic price
+characterization through market clearing under random supply.
+\citet{babonneau2021dispatch} connect prosumer
 demand response to power dispatch, linking mean field decisions to system
-operation. This connection is particularly relevant in Brazil, where the
-marginal operating costs reported by the Operador Nacional do Sistema Eletrico
-(ONS) reflect constrained hydrothermal dispatch: reservoir availability,
-stored-water opportunity costs and regional interchanges influence the cost
-of serving additional demand \citep{onscmohalfhour,cepelcoupling}.
+operation.
 
 We therefore ask how prices affect the operation of installed batteries.
 \begin{quote}
 \emph{How much of the duck-curve attenuation achievable by coordinated
-storage can Brazil recover through decentralized price signals?}
+storage can be recovered through decentralized price signals?}
 \end{quote}
 
-We use a one-day model calibrated to Brazilian residential demand and
-solar generation. We derive the household price from the marginal cost
+We study the operation of residential solar-plus-storage over one day.
+We derive the household price from the marginal cost
 of constrained regional hydrothermal dispatch and use the dispatch value
 to construct a convex potential for the equilibrium. Holding battery
 capacity fixed across mechanisms, we
 compare households facing a time-of-use tariff, households responding to an
 endogenous marginal-cost price, and coordinated storage benchmarks.
 
-Section~\ref{sec:models} introduces the mean field game (MFG), including
+\begin{samepage}
+Section~\ref{sec:models} introduces the MFG, including
 household decisions, population dynamics and hydrothermal price formation.
 Section~\ref{sec:scenarios} defines the comparison mechanisms.
 Sections~\ref{sec:theory}--\ref{sec:results} present the theoretical
 results, numerical methods, calibration and simulations, respectively.
 Section~\ref{sec:conclusion} discusses what the findings imply for battery
 pricing, the limits of the comparison and directions for future work.
+\par
+\end{samepage}
 
 \section{Mean Field Game Model}
 \label{sec:models}
@@ -512,18 +504,20 @@ On
 $\mathcal O=\{Q\in H:\bar L^{\rm oth}+MQ\in\mathcal D\}$, set
 \begin{equation}
 \begin{aligned}
-\mathcal C(Q)&=V_\varepsilon(\bar L^{\rm oth}+MQ),\\
-\mathcal R[Q]&=M^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)
+\mathcal C(Q)&=a V_\varepsilon(\bar L^{\rm oth}+MQ)+b\int_0^T Q(t)\,dt,\\
+\mathcal R[Q]&=aM^*\nabla_\Delta V_\varepsilon(\bar L^{\rm oth}+MQ)+b\mathbf 1
 =\nabla_H\mathcal C(Q).
 \end{aligned}
 \label{eq:operator-price}
 \end{equation}
+The retail slope $a>0$ and intercept $b$ are fixed by the calibration.
+The positive rescaling and linear load term preserve convexity.
 The operator $\mathcal R:\mathcal O\to H$ takes the whole aggregate
 net-demand trajectory as input and returns a price path
 $r=\mathcal R[Q]$, evaluated at time $t$ as $r(t)$. Its derivative is
 \[
 D\mathcal R[Q]:H\to H,\qquad
-D\mathcal R[Q]=M^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
+D\mathcal R[Q]=aM^*\nabla_\Delta^2V_\varepsilon(\bar L^{\rm oth}+MQ)M,
 \]
 where $\nabla_\Delta^2V_\varepsilon$ is the derivative of the weighted
 gradient. Reservoir scarcity couples interval prices, making this operator
@@ -597,13 +591,13 @@ Proposition~\ref{prop:mfg-potential}.
 \section{Scenarios}
 \label{sec:scenarios}
 
-We compare the main MFG model of Section~\ref{sec:models} with five
+We compare the main MFG model of Section~\ref{sec:models} with four
 alternative scenarios. Each changes the available storage, its controller,
 or its incentive while retaining the same demand, PV generation, and
 operator model. The first scenario is the no-flexibility baseline.
 ToU and MFG are price-facing cases, motivated by the Brazilian tariff
 setting and Tarifa Branca \citep{aneel2025tarifabranca,aneel2026mmgdexplicacao}.
-The last three place flexibility under central control.
+VPP and BESS place flexibility under central control.
 
 Australia motivates the coordinated distributed storage/VPP case
 \citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. We simplify
@@ -642,10 +636,6 @@ battery fleet is replaced by one battery with matched energy and power.
 It minimizes the common physical operating cost plus battery wear,
 evaluated through the same regularized operator dispatch as the other cases.
 
-\item \textbf{BMP: benchmark planner focused on duck-curve attenuation.} An
-idealized controller uses the same central battery as BESS and replaces
-the MFG price incentive with a direct duck-curve objective. This case is used to normalize the performance of the other
-scenarios.
 \end{enumerate}
 
 All cases retain the demand and PV components of the MFG model introduced in
@@ -778,45 +768,7 @@ bills, household exchange penalties and a separate quadratic command
 penalty do not enter this objective. Dispatch entropy and barriers remain
 unchanged in the operator response but are excluded from physical cost.
 Prices are evaluated at the resulting demand rather than used as a
-price-taking storage objective. BESS and BMP use the same central asset
-with different objectives; BMP additionally requires zero terminal storage.
-
-\subsection{Benchmark Planner (BMP)}
-\label{subsec:planner-reference-model}
-
-The BMP replaces the MFG\textquotesingle s price-based objective with
-direct minimization of duck-curve stress, using the central storage
-representation of Section~\ref{subsec:common-central-storage}. Define \(Q_{\mathrm{ref}}=T^{-1}\int_0^T A(t)\,\mathrm dt\)
-and, for a candidate central control \(v\),
-\[
- \begin{aligned}
- J^{\mathrm{att}}(v)=\int_0^T\Bigl[
- &\lambda_{\mathrm{flat}}(Q_B^v(t)-Q_{\mathrm{ref}})^2
- +\lambda_{\mathrm{ramp}}\bigl(\dot Q_B^v(t)\bigr)^2\\
- &+c_{\mathrm{thr}}|\psi_B(S_t,v_t)|\Bigr]\,\mathrm dt.
- \end{aligned}
-\]
-The continuum ramp term requires \(Q_B^v\in H^1(0,T)\); in the computation
-it is replaced by the stated discrete squared differences. Let
-\[
- v^{\mathrm{BMP}}\in\operatorname*{arg\,min}_{v:\,S_T=S_0}J^{\mathrm{att}}(v),
- \qquad Q^{\mathrm{BMP}}:=Q_B^{v^{\mathrm{BMP}}},
-\]
-with the common power and energy constraints understood. The daily-cycle
-condition prevents terminal energy accumulation. The objective penalizes
-deviation from a flat profile, both upward and downward ramps, and battery
-throughput, with weights $\lambda_{\mathrm{flat}}=1$, $\lambda_{\mathrm{ramp}}=2$
-and $c_{\mathrm{thr}}=0.02$. The reported shape score uses the flatness and
-ramp terms.
-
-In discrete time,
-\[
- \dot Q_B^v(t_n)\approx\frac{(Q_B^v)_n-(Q_B^v)_{n-1}}{\Delta t}.
-\]
-A dynamic-programming formulation would therefore need the previous exchange
-as a state; the current implementation solves the resulting convex quadratic
-program directly. The price \(r^{\mathrm{BMP}}:=\mathcal R[Q^{\mathrm{BMP}}]\)
-is evaluated for comparison and does not drive this planner's control.
+price-taking storage objective.
 
 \clearpage
 \section{Theoretical Guarantees}
@@ -1133,7 +1085,7 @@ that Anderson iteration converges or a certificate of global VPP optimality.
 The richer LP is evaluated at the same final demands to quantify remaining
 price and physical-cost distortion.
 
-\subsection{BESS and BMP Computation}
+\subsection{BESS Computation}
 \label{subsec:numerical-bess-planner}
 
 BESS minimizes common cost over continuous storage schedules on the
@@ -1152,14 +1104,6 @@ R\$/household/day. This certifies finite-grid first-order stationarity,
 not global optimality of the composed physical-cost objective.
 Physical-cost derivatives are also checked by centered demand perturbations.
 
-For BMP, introducing absolute-power variables gives a convex quadratic
-program. The sweep solves this program directly with linear storage
-dynamics, power and energy bounds, and zero initial and terminal storage.
-Its shape terms use the common five-minute averages of the finer control-grid
-net demand, with the same averaging operator used in reporting.
-Primal-dual residuals
-and physical feasibility are checked independently.
-
 \subsection{Numerical Validation}
 \label{subsec:numerical-validation}
 
@@ -1175,7 +1119,7 @@ optimality gaps and independent dispatch checks.
 \label{sec:calibration}
 
 The calibration targets Brazilian residential electricity consumption and
-residential MMGD adoption at the aggregate level. Battery parameters define
+the adoption of residential distributed micro- and minigeneration (MMGD). Battery parameters define
 the counterfactual scenarios.
 
 \subsection{Calibration Targets and Data Sources}
@@ -1441,153 +1385,86 @@ conditions on PV adopters.}
 \label{fig:calibration-residential-grid-gw}
 \end{figure}
 
-\subsection{Battery Scenario Layer}
+\subsection{Household Battery Sizing}
 \label{subsec:battery-scenario-layer}
 
-The no-battery residential baseline is a modeling assumption, consistent
-with EPE's prospective household-storage analysis \citep{epe2025mmgdbatteries}.
-We therefore use counterfactual battery sizes informed by Australian
-subsidy and rooftop-storage evidence
-\citep{australia2025homebatteries,cleanenergycouncil2026rooftop,arena2019savpp}.
-The scenario range is
-\[
-  E_i^B \in [5,20]\ \mathrm{kWh},
-  \qquad
-  P_i^B \in [2.5,10]\ \mathrm{kW},
-\]
-with a PV-linked version
-\[
-  E_i^B=\min\{\alpha K_i^{PV},\bar E\},
-  \qquad
-  \alpha\in[1,2]\ \mathrm{kWh/kWp},
-  \qquad
-  \bar E\in[14,20]\ \mathrm{kWh},
-\]
-and
-\[
-  P_i^B=\min\{cE_i^B,\bar P\},
-  \qquad
-  c\in[0.5,0.75]\ \mathrm{h}^{-1},
-  \qquad
-  \bar P\in[5,10]\ \mathrm{kW}.
-\]
-The operating comparisons use the uncapped case \(E_i^B=2K_i^{PV}\) with \(P_i^B=E_i^B/(2\,\mathrm{h})\), a high-flexibility scenario especially for households with large PV systems. 
+Residential batteries were uncommon in Brazil during the calibration period
+\citep{epe2024redstorage,epe2025mmgdbatteries}, so the reference fleet has
+rooftop PV and no storage. Australian residential installations inform the
+sizes we assign to households that acquire a battery
+\citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 2~kWh of
+storage per kWp of rooftop PV and size the inverter to discharge a full
+battery in two hours. The medium PV system in Table~\ref{tab:pv-types},
+for example, receives a 10.4~kWh battery with a 5.2~kW power limit.
+We charge 0.003~R\$/kWh of battery throughput for wear and scale the
+household's quadratic exchange coefficient inversely with squared battery
+power, using the same coefficient across incentives at each ownership share.
 
-For battery owners, the private quadratic exchange coefficient is
-$\gamma_k=\chi_f/P_k^2$, where $\chi_f=0.112/(s_0 f)$,
-$s_0=0.0362836702330571$ is the reference PV share and $f$ is the
-fraction of PV owners with batteries. For the medium-PV owner at
-$f=0.25$, $\gamma_k=0.4551$. MFG, ToU and VPP use the same coefficient
-for a given type and ownership share as PV adoption varies. This
-preference enters the household objective. Battery wear costs
-0.003 R\$/kWh of throughput. The BESS and BMP benchmarks
-use the common operating cost and the shape objective, respectively.
+\subsection{Time-of-Use Tariff}
+\label{subsec:tou-calibration}
 
-The fixed ToU tariff uses off-peak, intermediate and peak rates of
-0.886498, 1.136498 and 1.436498 R\$/kWh. Its level matches the MFG
-net bill by applying both prices to the same no-battery exchange profile,
-including PV exports. We use the MFG price at 3.63\% PV adoption and
-25\% battery ownership. Adding a constant to all rates preserves
-the tariff windows and price differences. We apply this calibration
-across the adoption sweep.
+Brazil's \emph{Tarifa Branca} distinguishes off-peak, intermediate and
+peak hours \citep{aneel2025tarifabranca}. We take the price differences
+between those periods from Cemig's B1 residential schedule under the green
+tariff flag \citep{cemig2026tarifabranca}. Figure~\ref{fig:calibration-tou}
+shows the hours used in the experiment. The intermediate rate applies
+from 05:40 to 07:00 and on either side of the 18:00--21:00 peak,
+from 17:00 to 18:00 and from 21:00 to 22:00.
 
-\subsection{ONS Data for the Regional Operator}
+We shift all three rates by the same amount so that the mean household
+bill for the reference no-battery exchange profile, including exports, is
+the same under ToU as under the MFG price at 3.63\% PV adoption
+and 25\% battery ownership among PV owners. We hold this tariff fixed
+in every scenario. MFG and VPP use a common affine rescaling of the
+dispatch price, calibrated to the off-peak and peak Cemig rates using the
+reference MFG price range before repricing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{calibration_tou_tariff.pdf}
+\caption{Fixed household tariff on the modeled day. The three rates preserve
+Cemig's price differences and give the same reference net bill as MFG
+(5.84~R\$ per household per day).}
+\label{fig:calibration-tou}
+\end{figure}
+
+\subsection{Regional Dispatch Calibration}
 \label{subsec:regional-operator-data}
-The regional dispatch calibration uses public ONS records for September 2024.
-Hourly subsystem balances, plant generation and operational availability
-identify the four subsystems (North, Northeast, Southeast/Centre-West and
-South), renewable generation ceilings and the operating envelopes of the
-matched thermal fleet \citep{onsbalance,onsgeneration,onsavailability}.
-Forty-two thermal plants have unambiguous matches to weekly variable operating
-costs (CVUs) \citep{onscvu}. Remaining thermal generation is held at its observed
-level; its unobserved variable costs are excluded from cost levels.
-Rooftop solar is removed once when constructing the central-generation
-requirement and is already included in household net exchange.
-
-Daily equivalent stored energy by subsystem provides initial reservoir
-energy and storage capacity, using the previous day's observation and a
-720-hour conversion from MW-month to MWh \citep{onsearregional}.
-Hourly interchanges identify the North--Northeast, North--Southeast,
-Northeast--Southeast and Southeast--South corridors \citep{onsinterchange}.
-Their working bounds are 1.1 times the largest absolute training-period
-flow; these are empirical scenario envelopes, not official network ratings.
-Minimum-output and ramp envelopes are estimated from 1--20 September;
-ramps constrain hourly average output because that is the measurement
-resolution. They do not identify engineering minute-level ramp rates.
-
-The shared regional hydro utilization and stored-water scarcity coefficients
-are inherited from a national nonnegative regression on utilization and prior-day storage depletion
-against ONS marginal operating costs over 1--20 September.
-They define reduced-form convex hydro and water opportunity cost curves;
-they are not the official multidimensional future-cost cuts passed from
-DECOMP to DESSEM \citep{cepelcoupling}. The reference conditions are
-5 September 2024, which lies inside that estimation period.
-The model includes one equivalent reservoir per subsystem and omits
-individual hydraulic cascades, inflows, binary commitment and detailed
-network security constraints.
-
-Original physical inputs are hourly; CMO observations are half-hourly
-\citep{onscmohalfhour}. Subhourly power profiles are reconstructed by
-interpolating cumulative hourly energy and differencing over each numerical
-interval, preserving native energy totals. This reconstruction adds no
-observational resolution. Dispatch uses 288 five-minute intervals and
-households use 1,000 intervals, coupled by energy-preserving averaging and
-its weighted adjoint. Both are finer than the half-hour scheduling intervals
-included in DESSEM \citep{cepeldessem}. Initial household demand and PV calibration retain
-their original sources and typical-day interpretation.
-
-With $N_h=82.682$ million households and fixed regional load-share weights
-$w_r$, household exchange is embedded as
-\[
-Y_{r,n}=Y^{\mathrm{ref}}_{r,n}
- +\frac{N_h}{10^6}w_r(Q_n-Q_n^0),
-\]
-where regional $Y$ is in GW and household $Q$ is in kW per household;
-$Q^0$ is the no-battery exchange at the reference 3.63\% PV adoption share,
-held fixed also in the PV-growth scenarios. The weights are approximately
-$(0.10660,0.16204,0.57015,0.16121)$ and represent a scenario allocation,
-not observed regional battery shares. The common price multiplier
-$\zeta=2.9606004068$ is retained for comparability with the prescribed
-household tariff; model settlement signals are not regulated PLD forecasts.
-
-Conditional replay checks on additional September dates expose remaining
-limitations: large observed CMO spikes are not reproduced, and the
-21 September case is infeasible under the empirical hourly operating
-envelopes. These checks do not establish out-of-sample predictive accuracy.
-Source URLs, archived file hashes, fitted coefficients and numerical
-resolution checks accompany the simulation inputs.
-
-\subsection{Operator Cost and Regularization Parameters}
 \label{subsec:operator-calibration}
-The shared regional coefficients are
-$\beta_0=0$, $\kappa=479.590146$ and $\beta_E=260.440504$ R\$/MWh.
-The physical LP reference uses 800 hydro cost segments per subsystem and
-64 cumulative water-cost segments per reservoir. The smooth comparison
-uses the underlying convex curves with $\mu=0.0125$ R\$/kWh generation
-entropy and $\nu=5\times10^{-9}$ R\$/kWh explicit barriers, with the
-normalizations in Appendix~\ref{app:operator-regularization}.
-Entropy selection considers both LP price agreement and stability of the
-marginal aggregate-bill signal, rather than price levels alone.
-The price multiplier remains $\zeta=2.9606004068$.
-Upward reserve is a scenario requirement of 3\% of national demand, with
-15-minute deliverability inferred from the empirical ramp envelopes;
-these values are modeling assumptions rather than asserted ONS rules.
-Generation availability, weekly plant CVUs, fixed thermal residuals and
-initial storage are frozen from the archived ONS inputs for every case.
-The same operator parameters and national background are used across
-mechanisms and penetration levels. Same-demand comparisons quantify the
-remaining distortion relative to the richer LP; source and solver hashes
-are retained with the new campaign.
+
+The operator in Section~\ref{subsec:operator-dispatch} meets demand in
+Brazil's four interconnected subsystems using hydro, thermal, wind and
+utility-scale solar generation. We take 5 September 2024 as the reference
+day. Hourly balances, generation, plant availability and regional flows
+come from Brazil's system operator, ONS
+\citep{onsbalance,onsgeneration,onsavailability,onsinterchange}.
+We dispatch the thermal plants that can be matched to a reported variable
+cost and hold the remaining thermal generation at its observed output
+\citep{onscvu}.
+
+Each subsystem has one equivalent reservoir initialized from ONS stored
+energy. We estimate the costs of hydro use and water scarcity from
+September marginal operating costs, and use observed output changes and
+flows to set ramp and interchange limits \citep{onsearregional,onscmohalfhour}.
+Across scenarios we keep this background fixed and allocate the change in
+household net demand across subsystems in proportion to their load
+shares over the calibration period. The resulting price measures the
+response to that change on the modeled day. Tests on other September days
+missed large observed price spikes.
+Appendix~\ref{app:operator-regularization} gives the
+dispatch regularization, and the companion code provides the fitted
+coefficients and processed inputs.
 
 \clearpage
 \section{Results}
 \label{sec:results}
 We explore household operation and compare the incentives at the current
 PV adoption rate of 3.63\% across different levels of battery penetration.
-We then increase the proportion of households with PV.
+We then ask what fraction of new PV installations must include batteries
+to prevent additional PV from worsening the duck curve.
 Battery sizing and numerical settings are matched across the comparisons.
-When increasing the proportion of households with PV, we retain the
-calibrated association between household demand and PV-system size.
+The new-installation experiment keeps the legacy PV fleet fixed and
+preserves the population demand distribution.
 
 We report the daily operating cost in R\$ per household in the population.
 To determine this cost, we sum thermal generation, hydro utilization and
@@ -1598,16 +1475,22 @@ equipment investment are excluded from this cost.
 
 For five-minute mean household exchange $Q_n$ and no-battery exchange
 $A_n$ at the same PV share, let $\bar A$ be the daily mean of $A$ and
-$\Delta t=1/12$ hour. The shape score and recovery relative to BMP at
-ownership $b$ are
+$\Delta t=1/12$ hour. We score the daily load shape by its deviation from
+$\bar A$ and the squared changes between five-minute intervals. Define
+$Q_0=A_1$ for the first ramp. The score and percentage recovery are
 \[
- S(Q)=\Delta t\sum_n(Q_n-\bar A)^2+
-       \frac{2}{\Delta t}\sum_n(Q_n-Q_{n-1})^2,\qquad
- R_b(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^{\rm BMP}_b)} .
+ S(Q)=\Delta t\sum_{n=1}^{288}(Q_n-\bar A)^2+
+       \frac{2}{\Delta t}\sum_{n=1}^{288}(Q_n-Q_{n-1})^2,\qquad
+ R(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^\star)} .
 \]
-This recovery metric compares the improvement in combined flatness and
-ramping over the no-battery case with the improvement achieved by BMP.
-A negative value means the daily shape score worsens relative to no storage.
+The denominator uses a shape benchmark $Q^\star$ computed once at current PV adoption with
+the aggregate power and energy available when all PV owners have batteries.
+Using the central storage bounds of Section~\ref{subsec:common-central-storage},
+we minimize $S(Q)$ plus $0.02$ times total battery throughput, with storage
+empty at both ends of the day. Only the shape score enters the denominator.
+Thus zero denotes the no-battery shape, 100 the improvement of this reference
+schedule, and a negative value a worse shape than the no-battery baseline.
+The same denominator applies at every ownership share in the comparison.
 
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
@@ -1635,10 +1518,10 @@ exchange is export.}
 Figure~\ref{fig:matched-household-operation} retains the same household,
 demand, PV, sizing and initial storage. We now compare household operation
 under the MFG price, the ToU tariff and a VPP-assigned policy.
-At 18{:}00 the ToU rate jumps from 1.136498 to 1.436498 R\$/kWh.
-The household immediately increases discharge, producing the step in
-battery power and the drop in grid exchange. The equilibrium price
-spreads discharge across the evening, similarly to the VPP-assigned policy.
+At 18{:}00 the ToU rate rises from 1.348229 to 1.930599 R\$/kWh.
+The common transition changes household battery operation at the posted
+time. The MFG and VPP schedules follow their respective dispatch-based signals.
+
 \begin{figure}[H]\centering
     
 \includegraphics[width=\linewidth]{results_study/02_matched_household.pdf}
@@ -1652,13 +1535,41 @@ solutions.}
 \subsection{Comparisons at Current PV Penetration}
 \label{subsec:cost-recovery}
 \label{subsec:net-demand-prices}
-We now follow aggregate grid exchange and the operator price as battery
-ownership increases among PV owners at current PV adoption.
-Figure~\ref{fig:penetration-cost-recovery} places each solution by its daily
-system operating cost (horizontal axis) and the shape improvement it
-achieves (vertical axis). In this plot, a move to the left means lower
-system operating cost, while a move upward means a reduction in the
-combined flatness and ramp score.
+
+Figure~\ref{fig:penetration-demand} shows how aggregate net demand changes
+as more PV owners acquire batteries. Under ToU, batteries shift midday
+solar energy into the evening, but many begin discharging at the same
+tariff change. At full ownership the largest five-minute ramp is
+1.240~kW per household per hour under ToU, almost eight times the
+0.158 under MFG. The household trajectories in
+Figure~\ref{fig:household-synchronization} show how those switches coincide.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{results_study/04_current_net_demand.pdf}
+\caption{Five-minute mean net demand at current PV adoption. Colors give
+the share of PV owners with batteries. The dashed curve is the no-battery
+case. Positive values are net imports.}
+\label{fig:penetration-demand}
+\end{figure}
+
+Figure~\ref{fig:penetration-prices} gives the dispatch price associated
+with each load profile. The flatter stretches in the BESS panel reflect how
+central storage moves energy from cheaper to more expensive hours.
+Throughput costs and storage limits allow some price differences to persist.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{results_study/05_current_prices.pdf}
+\caption{Retail-equivalent dispatch prices for the loads in
+Figure~\ref{fig:penetration-demand}. MFG and VPP settle at these prices.
+For ToU and BESS, the curves show the prices implied by dispatch after
+the batteries operate. Dashed curves give the no-battery reference.}
+\label{fig:penetration-prices}
+\end{figure}
+
+Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
+with shape recovery. Points farther left cost less. Points higher up
+recover more of the benchmark improvement.
+
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
 \caption{Common operating cost versus duck-curve recovery at current PV
@@ -1666,187 +1577,127 @@ adoption. Colors identify methods and markers identify battery ownership
 among PV owners. Curves connect computed solutions at 5-percentage-point
 ownership increments from 5\% to 100\%; markers show only the labeled
 ownership shares. Lower cost and higher recovery are preferable. BESS
-minimizes common cost, VPP minimizes aggregate private cost and BMP
-targets demand shape; capacities are matched at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
+minimizes common cost and VPP minimizes aggregate private cost. Energy and
+power are matched across methods at each ownership share. Panel (a) includes the complete recovery range; panel (b) enlarges the range above $-15\%$.}
 \label{fig:penetration-cost-recovery}
 \end{figure}
 
-At full ownership, decentralized MFG achieves 71.1\% recovery at
-3.1970 R\$/household/day, capturing 92.6\% of the cost reduction achieved
-by centralized BESS (3.1944, 65.9\% recovery). VPP achieves 83.2\% at
-3.1975 by coordinating household policies. Under ToU, cost falls from
-3.2259 at 10\% ownership to a minimum of 3.2047
-at 90\% on the simulated grid, reaching 3.2056 at full ownership.
-The full-ownership saving is 0.73\% against no storage,
-although shape recovery falls to $-265.5\%$.
+At full ownership, MFG recovers 71.3\% of the benchmark shape improvement
+and costs 3.1970~R\$ per household per day, capturing 92.6\% of the
+operating-cost saving achieved by BESS. VPP delivers the greatest shape
+improvement of the three dispatch-based mechanisms (83.1\%), while BESS
+has the lowest cost (3.1944~R\$). ToU illustrates how the two outcomes
+can diverge. Its operating cost falls by 0.86\% relative to no storage,
+but its synchronized ramps drive shape recovery to $-126.6\%$.
 
-Figure~\ref{fig:penetration-demand} shows why those two measures diverge.
-Fixed tariff windows shift solar energy into the evening, but also direct
-many batteries to change power together. As ownership rises, these steps
-require faster changes in dispatch. At full ownership the largest
-five-minute ramp reaches 1.561 kW/household/hour under ToU and 0.158
-under MFG. Battery operation therefore produces a ramp under ToU that
-is approximately ten times as large as under MFG.
-Figure~\ref{fig:household-synchronization} shows how charging and
-discharging coincide across households at tariff changes. This pattern
-is consistent with the diminishing ToU cost gains.
-The cost comparison includes generation and wear together and does not
-assign a separate monetary cost to each ramp.
-
-\begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{results_study/04_current_net_demand.pdf}
-\caption{Five-minute mean net demand at current PV adoption. Panels
-identify methods and colors identify battery ownership among PV owners;
-dashed lines show the common no-battery demand. All panels share axes.
-Positive values are net imports.}
-\label{fig:penetration-demand}
-\end{figure}
-
-Figure~\ref{fig:penetration-prices} evaluates the marginal dispatch price
-along each resulting load. The flatter stretches in the BESS panel are
-consistent with the timing of central storage. Charging in a cheaper hour
-and displacing generation in a more expensive hour reduces physical system
-cost until the marginal gain is exhausted or a storage limit binds.
-In particular, the relevant marginal costs can differ across charging
-and discharging hours because throughput carries a cost.
-
-\begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{results_study/05_current_prices.pdf}
-\caption{Operator marginal prices at the demands in
-Figure~\ref{fig:penetration-demand}, with matching panels and colors.
-These are MFG and VPP settlement prices. ToU households face their
-prescribed tariff; BESS and BMP operator prices are evaluated ex post.
-The VPP optimization signal differs from its settlement price. Dashed
-lines show the no-battery operator price.}
-\label{fig:penetration-prices}
-\end{figure}
-
-\subsection{Scenarios with Increasing PV Penetration}
+\subsection{Batteries Required with New PV Installations}
 \label{subsec:pv-growth-results}
 
-PV adoption rises from 3.63\% to 5\%, 7.5\% and 10\% of all households.
-At fixed conditional battery ownership, this adds both PV generation and
-aggregate storage. Figure~\ref{fig:pv-growth-demand} shows the MFG response:
-additional storage absorbs a larger share of midday production and
-discharges over the evening. At full ownership, the minimum five-minute
-exchange is 0.0413 kW/household at 7.5\% PV and 0.0062 at 10\% PV.
+What share of new PV systems must include batteries so that additional
+solar adoption does not worsen the duck curve? We start from the current
+PV share $p_0=3.63\%$, without batteries, and increase adoption to
+$p=5\%$, $7.5\%$ and $10\%$. Each policy gives batteries to a fixed
+fraction $a$ of \emph{new} PV systems, without retrofitting existing ones.
+Batteries occupy $a(p-p_0)$ of all households. Battery sizing, population
+demand, operator background, tariff and household preferences stay fixed
+(Appendix~\ref{app:new-pv-threshold}).
+
+The policy motivation is Australia's Cheaper Home Batteries Program,
+which supports batteries connected to new or existing solar
+\citep{australia2025homebatteries}. Our rule applies only to new systems;
+it is an installation scenario for the Brazilian calibration.
+
+For five-minute mean exchange $Q$, the shape score combines daily load
+variability and ramps:
+\[
+ D(Q)=\Delta t\sum_n(Q_n-\bar Q)^2+
+       \frac{2}{\Delta t}\sum_{n=2}^{288}(Q_n-Q_{n-1})^2,
+ \qquad \Delta t=1/12\text{ hour}.
+\]
+Each trajectory is centered on its own daily mean, removing changes in
+total energy; only within-day ramps enter. We compare every policy with the
+\emph{same current-PV, no-battery baseline} $Q_0$.
+The no-deterioration threshold is
+\[
+ a^*(p)=\inf\{a\in[0,1]:D(Q_{p,a})\le D(Q_0)\}.
+\]
+
+Figure~\ref{fig:new-pv-attachment} follows fixed battery policies as total
+PV penetration grows. Each curve equips 0\%, 25\%, 50\%, 75\%, 85\%,
+90\% or 100\% of new PV systems. The vertical axis reports
+the percentage change in $D$ relative to today; negative values mean improvement.
 
 \begin{figure}[H]\centering
-\includegraphics[width=.94\linewidth]{results_study/07_pv_growth.pdf}
-\caption{Mean grid exchange under MFG as PV adoption increases. Each panel
-fixes the fraction of all households with PV. Colors show battery ownership
-among PV owners. Negative exchange denotes export.}
-\label{fig:pv-growth-demand}
+\includegraphics[width=\linewidth]{results_study/07_new_pv_attachment.pdf}
+\caption{Fixed battery requirements for new PV as total PV penetration
+grows. Each curve holds the share of new systems receiving batteries
+constant; existing PV remains without storage. The dashed line is today's
+score, and green marks improvement. Markers at 5\%, 7.5\% and 10\% PV are
+solved cases. Connecting lines do not represent additional equilibria.}
+\label{fig:new-pv-attachment}
 \end{figure}
 
-Figure~\ref{fig:tou-pv-growth} repeats the comparison under ToU on the same axes.
-At 7.5\% PV, the largest five-minute ramp under ToU rises from
-1.077 kW/household/hour at 50\% ownership to
-3.334 at full ownership, at the 21{:}00 and
-5{:}40 tariff transitions, respectively. Over the same change
-in ownership, ToU savings relative to no storage fall from
-1.91\% to 0.46\%.
-Under MFG, the maximum ramp falls from 0.167 to 0.148 kW/household/hour.
-At 10\% PV and 50\% ownership, the maximum ramp is
-1.455 under ToU and 0.164 under MFG. We see that MFG continues to
-moderate ramps as PV penetration increases, while the ramps under ToU
-become more pronounced.
+At 5\% PV, the first tested MFG attachment rate that keeps the shape
+score at or below its reference value is 79\%. That rises to 85\% at 7.5\% PV and 91\% at
+10\% PV. In each case an attachment rate half a percentage point lower
+already misses the target. Under ToU, the minimum attachment rate rises
+from about 73.5\% at 5\% PV to 99.8\% at 7.5\% PV. At 10\% PV even
+equipping every new installation falls short.
+
+Figure~\ref{fig:new-pv-cost} shows daily operating cost for the same
+installation policies. At each PV share, the gap from the no-battery
+curve measures the additional saving from storage. Expanding PV adoption
+to 10\% without batteries saves 12.7\% relative to the current fleet.
+With batteries on every new system, the savings reach 16.3\% under MFG
+and 16.4\% under ToU, even though the two policies have markedly
+different effects on evening ramps.
 
 \begin{figure}[H]\centering
-\includegraphics[width=.94\linewidth]{results_study/08_tou_growth.pdf}
-\caption{Mean grid exchange under ToU. Panel positions, colors and scales
-match Figure~\ref{fig:pv-growth-demand}. Each panel shows the no-battery
-baseline and battery ownership of 25\%, 50\% and 100\% among PV owners.}
-\label{fig:tou-pv-growth}
+\includegraphics[width=\linewidth]{results_study/08_new_pv_cost.pdf}
+\caption{Change in daily system operating cost relative to the current
+3.63\% PV fleet without storage. Panels, line styles and markers follow
+Figure~\ref{fig:new-pv-attachment}. Costs include physical dispatch and
+battery wear. Negative values indicate savings.}
+\label{fig:new-pv-cost}
 \end{figure}
 
-At 25\% battery ownership, both mechanisms lower operating cost across all four PV
-shares (Table~\ref{tab:pv-growth-capped-results}). At 10\% PV, the ToU maximum ramp reaches
-0.327 against 0.182 under MFG.
+Figure~\ref{fig:new-pv-profiles} compares the demand profiles at full
+attachment. At 10\% PV, ToU worsens the score by 29.4\%, and
+MFG improves the score by 9.2\%, relative to the current-PV no-storage
+reference. Under ToU the flatness term falls from 64.7\% to
+52.2\% of the reference score,
+while weighted ramping rises from 35.3\% to
+77.2\%.
+63.1\% of that ramping term
+occurs within ten minutes of a tariff change.
 
-\begin{table}[H]\centering\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{llrrrr}
-\toprule
-PV share & Method & Common cost & Saving (\%) & Recovery (\%) & Max. ramp\\
-\midrule
-3.63\% & ToU & 3.2188 & 0.32 & 54.5 & 0.181\\
- & MFG & 3.2193 & 0.31 & 48.6 & 0.180\\
-\addlinespace
-5\% & ToU & 3.1089 & 0.54 & 59.6 & 0.182\\
- & MFG & 3.1094 & 0.53 & 56.4 & 0.180\\
-\addlinespace
-7.5\% & ToU & 2.9208 & 1.12 & 65.6 & 0.231\\
- & MFG & 2.9211 & 1.11 & 67.4 & 0.181\\
-\addlinespace
-10\% & ToU & 2.7503 & 2.43 & 68.1 & 0.327\\
- & MFG & 2.7491 & 2.48 & 74.3 & 0.182\\
-\bottomrule
-\end{tabular}
-\caption{ToU and MFG across PV shares at 25\% battery ownership among PV owners.
-Common cost is R\$/population household/day; saving is relative to the same
-PV share without batteries. Recovery is normalized against BMP at 25\%
-ownership for that PV share. Maximum ramp is the largest absolute adjacent
-five-minute net-demand change divided by $1/12$ hour, in kW/household/hour.}
-\label{tab:pv-growth-capped-results}
-\end{table}
-
-
-At full battery ownership, the distinction is stronger
-(Table~\ref{tab:adoption-full-ownership}). At 7.5\% PV, ToU saves 0.46\%,
-compared with 3.06\% under MFG. At 10\% PV, ToU raises common
-cost by 1.17\% above no storage, while MFG saves 5.59\%, compared with
-5.53\% for VPP and 5.60\% for BESS. MFG recovers 87.7\% of the
-full-ownership shape benchmark, between BESS (86.8\%) and VPP (94.4\%).
-
-\begin{table}[H]\centering\small
-\begin{tabular}{llrrr}
-\toprule
-PV share & Method & Common cost & Saving (\%) & Recovery (\%)\\
-\midrule
-3.63\% & ToU & 3.2056 & 0.73 & -265.5\\
- & MFG & 3.1970 & 1.00 & 71.1\\
- & VPP & 3.1975 & 0.98 & 83.2\\
- & BESS & 3.1944 & 1.08 & 65.9\\
-\addlinespace
-5\% & ToU & 3.0948 & 0.99 & -420.7\\
- & MFG & 3.0762 & 1.59 & 77.1\\
- & VPP & 3.0769 & 1.57 & 91.6\\
- & BESS & 3.0745 & 1.64 & 74.1\\
-\addlinespace
-7.5\% & ToU & 2.9404 & 0.46 & -681.5\\
- & MFG & 2.8636 & 3.06 & 83.4\\
-\addlinespace
-10\% & ToU & 2.8519 & -1.17 & -900.7\\
- & MFG & 2.6613 & 5.59 & 87.7\\
- & VPP & 2.6630 & 5.53 & 94.4\\
- & BESS & 2.6610 & 5.60 & 86.8\\
-\bottomrule
-\end{tabular}
-\caption{Full battery ownership among PV owners. Cost is R\$/population household/day and saving is relative to no storage. Recovery uses the no-battery and full-ownership BMP cases at each PV share. At 7.5\% PV, the available full-ownership comparisons are ToU and MFG.}
-\label{tab:adoption-full-ownership}
-\end{table}
-
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{results_study/09_pv_net_demand_profiles.pdf}
+\caption{Five-minute aggregate net demand at 5\%, 7.5\% and 10\% PV,
+using identical axes. Dashed gray is the current 3.63\% PV baseline without
+batteries; solid gray is the higher-PV case without batteries. ToU and MFG
+give batteries to every new PV installation, with existing systems left
+without storage. Negative net demand denotes export.}
+\label{fig:new-pv-profiles}
+\end{figure}
 
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Comparing ToU and MFG, we see that both pricing schemes move excess solar
-generation to hours of higher demand. However, under the fixed-step ToU
-tariff used here, many batteries switch power at the same price step.
-This synchronization is particularly evident when every PV household
-owns a battery, increasing operating cost by 1.17\% relative to the
-no-battery case at 10\% PV adoption.
-
 The MFG price links household incentives to constrained regional
-hydrothermal dispatch calibrated with ONS data. At current PV adoption
-and full battery ownership among PV households, MFG achieves 71.1\%
-of BMP's duck-curve shape improvement and 92.6\% of the BESS
-operating-cost saving, with matched aggregate energy and power.
-In the modeled Brazilian scenarios, this pricing mechanism recovers
-much of coordinated storage's operating-cost benefit while avoiding
-the pronounced switching ramps observed under the prescribed ToU tariff.
+hydrothermal dispatch calibrated with ONS data. At current PV adoption and
+full battery ownership among PV households, MFG achieves
+71.3\% of the full-ownership reference improvement in load shape and 92.6\% of the
+BESS cost saving. It reduces the largest ramp by 87.3\% compared
+with the fixed tariff at matched aggregate energy and power.
+
+When only new PV systems receive batteries, the operating incentive
+determines whether a given attachment rate preserves the reference load
+shape (Figure~\ref{fig:new-pv-attachment}).
+At 10\% PV and full attachment, ToU worsens the score by 29.4\% and MFG
+improves the score by 9.2\%. Battery requirements interact with the operating
+incentives used by the new installations.
 
 The convex potential combines households' exchange penalties and battery
 wear with the regularized cost of dispatch. Under the assumptions of
@@ -1855,13 +1706,12 @@ unique minimizer. At the marginal cost of serving the resulting load, each
 household finds its own schedule optimal, establishing existence and
 uniqueness of the decentralized equilibrium.
 
-In the simulations, we prescribe ownership shares and exclude investment
-costs, leaving the profitability of installing batteries and the resulting
-adoption decisions outside the scope of this study. These questions could
-be addressed in subsequent work on incentive design. The gains from PV
-adoption could serve as a baseline for assessing the additional gains from
-hybrid PV--battery systems, a comparison relevant to the Brazilian debate
-on the Tarifa Hora Certa proposal \citep{aneel2026horacerta}.
+These thresholds describe operational performance under the modeled
+calibration and battery specification. We prescribe ownership shares and
+exclude investment costs; the subsidy needed to induce adoption and
+household installation profitability remain for future incentive-design
+work, relevant to Brazil's Tarifa Hora Certa debate
+\citep{aneel2026horacerta}.
 
 A natural extension is stochastic solar generation on both the household
 and operator sides, allowing us to examine how marginal-cost pricing
@@ -1871,11 +1721,13 @@ responds to unexpected irradiance changes and supports grid operation.
 \section*{Code and Data Availability}
 \ifx\repositoryurl\emptyrepositoryurl
 The simulation code, processed model inputs, numerical results and
-reproduction instructions are prepared for release in a companion GitHub
-repository. Its URL will be added to the final manuscript.
+reproduction instructions have been assembled in a companion
+reproducibility package, including the saved solver outputs and numerical
+checks for the reported experiments.
 \else
 The simulation code, processed model inputs, numerical results and
-reproduction instructions are available at \url{\repositoryurl}.
+reproduction instructions are prepared for public release in the companion
+repository at \url{\repositoryurl}.
 \fi
 
 
@@ -1996,35 +1848,72 @@ feedback uniqueness at unvisited states are not asserted.
 \section{Numerical Verification}
 \label{app:results-validation}
 
-All 120 method records satisfy the dispatch constraints in an independent
-reconstruction. The largest MFG price residual is $6.68\times10^{-7}$
-R\$/kWh (tolerance $10^{-6}$). Across the 27 MFG, 16 VPP and 16 BESS
-solutions, the largest optimality or stationarity gap is $9.65\times10^{-9}$
-R\$/household/day (tolerance $10^{-8}$). The VPP and BESS checks establish
-finite-grid stationarity. Primal-dual checks verify the 16 BMP solutions.
-
-At each of the 30 final demand profiles at reference PV adoption, we also
-solved the regional linear program with demand held fixed. The largest
-absolute difference in physical dispatch cost was 0.00668\%, and the largest
-mean price difference was 0.004479 R\$/kWh.
+Regional dispatch is feasible for all 104 baseline, ToU, MFG, VPP and BESS records on the original scenario grid.
+The largest MFG price residual is $8.41\times 10^{-7}$ R\$/kWh.
+The largest MFG, VPP and BESS gaps are $1.45\times 10^{-14}$,
+$9.95\times 10^{-9}$ and $9.65\times 10^{-9}$ R\$/household/day.
+We also solve the regional LP at each of the 25 method--ownership combinations on the reference-PV
+comparison grid. The largest absolute difference in physical dispatch cost
+is 0.00668\%, and the largest mean absolute price difference
+after the retail transformation is 0.011661 R\$/kWh.
 Table~\ref{tab:regularized-results} shows the full-ownership comparison.
+
 \begin{table}[H]\centering\small
 \begin{tabular}{llrr}
 \toprule
 Case & Regional LP & Smooth dispatch & Difference (\%)\\
 \midrule
 No battery & 3.22910 & 3.22927 & +0.00549\\
-ToU & 3.20179 & 3.20196 & +0.00540\\
-MFG & 3.19407 & 3.19425 & +0.00573\\
-VPP & 3.19431 & 3.19451 & +0.00630\\
+ToU & 3.19799 & 3.19816 & +0.00537\\
+MFG & 3.19408 & 3.19426 & +0.00573\\
+VPP & 3.19431 & 3.19451 & +0.00631\\
 BESS & 3.19152 & 3.19173 & +0.00668\\
-BMP & 3.19935 & 3.19956 & +0.00658\\
 \bottomrule
 \end{tabular}
 \caption{Physical dispatch cost at full ownership and current PV adoption, in R\$/household/day. Each LP holds the corresponding final net demand fixed.}
 \label{tab:regularized-results}
 \end{table}
 
+
+\subsection{New-PV Battery Attachment Experiment}
+\label{app:new-pv-threshold}
+The legacy PV share is $p_0=0.03628367$, with zero legacy batteries.
+For each PV size $k$, the legacy mass $p_0\pi_k$ and its conditional demand
+law remain unchanged. New PV mass $(p-p_0)\pi_k$ is drawn from the original
+non-PV cohort. Iterative proportional fitting partitions that cohort into
+remaining non-PV households and the three new-PV sizes, using the reference
+demand/type association as its prior. The full population demand marginal
+is preserved to $10^{-13}$. Within each new-PV size, fractions $a$ and
+$1-a$ receive and do not receive batteries independently of demand.
+Thus changing $a$ changes storage alone, while changing $p$ converts
+previously non-PV households without changing the legacy fleet or total
+demand. No battery is assigned to an existing PV household.
+
+All households use the fixed exchange coefficient
+$\chi=0.291648/(p_0\times0.25)=32.15198442$, and $\gamma_k=\chi/P_k^2$ for battery owners. This is the household preference at the 25\% reference ownership case, held constant instead of
+rescaled as batteries enter. Each battery retains $E_k=2K_k$ kWh and
+$P_k=K_k$ kW for PV capacity $K_k$ kWp. ToU keeps the same bill-matched
+tariff as the main comparison. MFG uses 1,000 household time intervals,
+$141\times141$ states and 288 regional dispatch intervals.
+
+MFG equilibria are solved at attachment rates 0\%, 25\%, 50\%, 75\%,
+85\%, 90\% and 100\%, with additional solves refining each failing/passing
+bracket to at most one percentage point.
+The 26 positive-storage equilibria satisfy
+the numerical price residual and fresh-response tolerances. Regional
+balances, generation bounds, hourly ramps, flows, reservoir accounting
+and reserves are independently reconstructed. Storage and population
+balances are checked for both mechanisms.
+
+At the fixed ToU tariff, cohort weights leave household schedules unchanged,
+so $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+
+a(Q^{\rm ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ exactly, and its score is quadratic
+in $a$. Independent solves at the seven policy shares verify this identity
+within $10^{-10}$ kW/household. We compute every passing interval of the
+quadratic and check ToU feasibility with independent LPs. Dispatch was feasible in 58 of 58 new method records.
+For Figure~\ref{fig:new-pv-cost}, we solve the regularized regional
+dispatch at each saved ToU demand path and add the wear cost from the
+corresponding household battery throughput, as in the MFG cost calculation.
 
 \section{Demand Calibration and Battery Synchronization}
 \label{sec:supporting-results}
@@ -2053,12 +1942,13 @@ GBM model bands.}
 Figure~\ref{fig:household-synchronization} compares synchronization
 under ToU and MFG at full battery ownership among PV owners.
 The largest five-minute net-demand ramp at full ownership is
-1.561 kW/household/hour under ToU and
+1.240 kW/household/hour under ToU and
 0.158 under MFG.
+
 Tariff transitions and endogenous price feedback therefore produce
 different synchronization patterns despite identical physical storage.
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{mechanism_comparisons/synchronization.pdf}
 \caption{Synchronization at 100\% battery ownership among PV owners.
 Each row in (a)--(b) is the same matched medium-PV household demand path;

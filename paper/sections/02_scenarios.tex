@@ -1,13 +1,13 @@
 \section{Scenarios}
 \label{sec:scenarios}
 
-We compare the main MFG model of Section~\ref{sec:models} with five
+We compare the main MFG model of Section~\ref{sec:models} with four
 alternative scenarios. Each changes the available storage, its controller,
 or its incentive while retaining the same demand, PV generation, and
 operator model. The first scenario is the no-flexibility baseline.
 ToU and MFG are price-facing cases, motivated by the Brazilian tariff
 setting and Tarifa Branca \citep{aneel2025tarifabranca,aneel2026mmgdexplicacao}.
-The last three place flexibility under central control.
+VPP and BESS place flexibility under central control.
 
 Australia motivates the coordinated distributed storage/VPP case
 \citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. We simplify
@@ -46,10 +46,6 @@ battery fleet is replaced by one battery with matched energy and power.
 It minimizes the common physical operating cost plus battery wear,
 evaluated through the same regularized operator dispatch as the other cases.
 
-\item \textbf{BMP: benchmark planner focused on duck-curve attenuation.} An
-idealized controller uses the same central battery as BESS and replaces
-the MFG price incentive with a direct duck-curve objective. This case is used to normalize the performance of the other
-scenarios.
 \end{enumerate}
 
 All cases retain the demand and PV components of the MFG model introduced in
@@ -182,42 +178,4 @@ bills, household exchange penalties and a separate quadratic command
 penalty do not enter this objective. Dispatch entropy and barriers remain
 unchanged in the operator response but are excluded from physical cost.
 Prices are evaluated at the resulting demand rather than used as a
-price-taking storage objective. BESS and BMP use the same central asset
-with different objectives; BMP additionally requires zero terminal storage.
-
-\subsection{Benchmark Planner (BMP)}
-\label{subsec:planner-reference-model}
-
-The BMP replaces the MFG\textquotesingle s price-based objective with
-direct minimization of duck-curve stress, using the central storage
-representation of Section~\ref{subsec:common-central-storage}. Define \(Q_{\mathrm{ref}}=T^{-1}\int_0^T A(t)\,\mathrm dt\)
-and, for a candidate central control \(v\),
-\[
- \begin{aligned}
- J^{\mathrm{att}}(v)=\int_0^T\Bigl[
- &\lambda_{\mathrm{flat}}(Q_B^v(t)-Q_{\mathrm{ref}})^2
- +\lambda_{\mathrm{ramp}}\bigl(\dot Q_B^v(t)\bigr)^2\\
- &+c_{\mathrm{thr}}|\psi_B(S_t,v_t)|\Bigr]\,\mathrm dt.
- \end{aligned}
-\]
-The continuum ramp term requires \(Q_B^v\in H^1(0,T)\); in the computation
-it is replaced by the stated discrete squared differences. Let
-\[
- v^{\mathrm{BMP}}\in\operatorname*{arg\,min}_{v:\,S_T=S_0}J^{\mathrm{att}}(v),
- \qquad Q^{\mathrm{BMP}}:=Q_B^{v^{\mathrm{BMP}}},
-\]
-with the common power and energy constraints understood. The daily-cycle
-condition prevents terminal energy accumulation. The objective penalizes
-deviation from a flat profile, both upward and downward ramps, and battery
-throughput, with weights $\lambda_{\mathrm{flat}}=1$, $\lambda_{\mathrm{ramp}}=2$
-and $c_{\mathrm{thr}}=0.02$. The reported shape score uses the flatness and
-ramp terms.
-
-In discrete time,
-\[
- \dot Q_B^v(t_n)\approx\frac{(Q_B^v)_n-(Q_B^v)_{n-1}}{\Delta t}.
-\]
-A dynamic-programming formulation would therefore need the previous exchange
-as a state; the current implementation solves the resulting convex quadratic
-program directly. The price \(r^{\mathrm{BMP}}:=\mathcal R[Q^{\mathrm{BMP}}]\)
-is evaluated for comparison and does not drive this planner's control.
+price-taking storage objective.

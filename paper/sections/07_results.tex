@@ -18,16 +18,22 @@ equipment investment are excluded from this cost.
 
 For five-minute mean household exchange $Q_n$ and no-battery exchange
 $A_n$ at the same PV share, let $\bar A$ be the daily mean of $A$ and
-$\Delta t=1/12$ hour. The shape score and recovery relative to BMP at
-ownership $b$ are
+$\Delta t=1/12$ hour. We score the daily load shape by its deviation from
+$\bar A$ and the squared changes between five-minute intervals. Define
+$Q_0=A_1$ for the first ramp. The score and percentage recovery are
 \[
- S(Q)=\Delta t\sum_n(Q_n-\bar A)^2+
-       \frac{2}{\Delta t}\sum_n(Q_n-Q_{n-1})^2,\qquad
- R_b(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^{\rm BMP}_b)} .
+ S(Q)=\Delta t\sum_{n=1}^{288}(Q_n-\bar A)^2+
+       \frac{2}{\Delta t}\sum_{n=1}^{288}(Q_n-Q_{n-1})^2,\qquad
+ R(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^\star)} .
 \]
-This recovery metric compares the improvement in combined flatness and
-ramping over the no-battery case with the improvement achieved by BMP.
-A negative value means the daily shape score worsens relative to no storage.
+The denominator uses a shape benchmark $Q^\star$ computed once at current PV adoption with
+the aggregate power and energy available when all PV owners have batteries.
+Using the central storage bounds of Section~\ref{subsec:common-central-storage},
+we minimize $S(Q)$ plus $0.02$ times total battery throughput, with storage
+empty at both ends of the day. Only the shape score enters the denominator.
+Thus zero denotes the no-battery shape, 100 the improvement of this reference
+schedule, and a negative value a worse shape than the no-battery baseline.
+The same denominator applies at every ownership share in the comparison.
 
 \input{sections/07_operation_results}
 \input{sections/07_penetration_results}

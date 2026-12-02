@@ -1,0 +1,13 @@
+{
+  "converged": true,
+  "iterations": 2,
+  "signal_residual": NaN,
+  "fresh_hjb_gap": 4.6331594703307474e-10,
+  "kind": "Complete-policy VPP stationarity",
+  "global_optimality_claim": false,
+  "local_cost": 0.08570273333340934,
+  "bill": 5.7426846524300945,
+  "objective": 5.828387385763504,
+  "active_policies": 1,
+  "reference_saved_objective": 5.828387398963143
+}

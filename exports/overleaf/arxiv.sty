@@ -1,0 +1,38 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arxiv}[2026/06/26 Minimal arXiv-style preprint layout]
+
+\RequirePackage[letterpaper,margin=1in]{geometry}
+\RequirePackage{fancyhdr}
+
+\makeatletter
+\newcommand{\arxiv@runningtitle}{}
+\newcommand{\runningtitle}[1]{\gdef\arxiv@runningtitle{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\arxiv@runningtitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 1em%
+  \begin{center}%
+    {\LARGE\bfseries \@title \par}%
+    \vskip 1.25em%
+    {\large \@author \par}%
+    \vskip 0.75em%
+    {\small \@date \par}%
+  \end{center}%
+  \vskip 1em%
+}
+\makeatother
+
+\newenvironment{keywords}
+  {\vspace{0.5em}\noindent\textbf{Keywords: }}
+  {\par\vspace{0.75em}}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.5em}

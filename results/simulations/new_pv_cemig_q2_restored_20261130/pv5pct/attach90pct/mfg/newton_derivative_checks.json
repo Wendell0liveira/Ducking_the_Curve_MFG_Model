@@ -1,0 +1,11 @@
+{
+  "household_jvp_relative_errors": [
+    5.222125276156164e-09,
+    1.8818719504374895e-08
+  ],
+  "household_symmetry_error": 9.159339953157541e-16,
+  "household_quadratic_form": -3.9385170722940592,
+  "dispatch_jacobian_symmetry_error": 3.789414902004143e-11,
+  "dispatch_minimum_eigenvalue": 1.9669821420426608,
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "curve_points": 100,
+  "original_marker_coordinates_unchanged": true,
+  "ownership_grid": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "calibrated_marker_anchor": "Same revised study as the curve"
+}

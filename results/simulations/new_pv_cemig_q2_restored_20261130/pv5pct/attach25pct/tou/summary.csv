@@ -1,0 +1,2 @@
+method,capacity_kwh,power_kw,bellman_error,mass_error,soc_error,local_penalty,household_feasible,note
+tou,0.04266208111818555,0.021331040559092775,2.864375403532904e-14,1.1382006448457105e-12,2.466082893448629e-13,0.03035537279287148,True,Dispatch feasibility checked independently during validation; no operating-cost claim
