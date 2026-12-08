@@ -12,10 +12,10 @@ def replay_fingerprint(p):
     return digest.hexdigest()
 
 
-def main():
+def main(*, paper_dir=None, supplementary_dir="default", ownership=(25,100), publish_figures=True):
     (REFERENCE/'inputs').mkdir(parents=True,exist_ok=True)
     shutil.copyfile(REFERENCE/'initial_distributions.csv',REFERENCE/'inputs/initial_distributions.csv')
-    for p in PCTS:
+    for p in PCTS if publish_figures else ownership:
         folder=case_dir(REFERENCE_SHARE,p);assert (folder/'weight70_complete.json').exists()
         if not (folder/'household_coefficients.csv').exists():
             old=OUT/f'pvowner{p}pct/household_coefficients.csv'
@@ -36,11 +36,11 @@ def main():
                 np.savetxt(dest/'policy_signals.csv',signals,delimiter=',')
     replay_marker=MECH/'replay_inputs.json'
     previous=json.loads(replay_marker.read_text()) if replay_marker.exists() else {}
-    current={str(p):replay_fingerprint(p) for p in [25,100]}
-    changed=[p for p in [25,100] if previous.get(str(p))!=current[str(p)]]
+    current={str(p):replay_fingerprint(p) for p in ownership}
+    changed=[p for p in ownership if previous.get(str(p))!=current[str(p)]]
     tariff_marker=MECH/'tou_tariff_calibration.json'
     matched=(tariff_marker.exists() and json.loads(tariff_marker.read_text()).get('additive_shift_brl_kwh')==TOU_SHIFT)
-    if not matched:changed=[25,100]
+    if not matched:changed=list(ownership)
     demands={}
     for p in changed:
         for typ in ['small_pv_battery','medium_pv_battery','large_pv_battery']:
@@ -54,19 +54,21 @@ def main():
     if changed or not (MECH/'validation.json').exists():
         subprocess.run([JULIA,'--startup-file=no','--project='+str(ROOT),'--threads=2',
             str(ROOT/'model_extensions/mechanism_comparisons/run.jl'),str(REFERENCE),str(MECH),
-            ','.join(map(str,changed or [25,100])),str(FACTOR)],cwd=ROOT,check=True)
+            ','.join(map(str,changed or ownership)),str(FACTOR)],cwd=ROOT,check=True)
         for (p,typ),old in demands.items():
             new=MECH/f'pvowner{p}pct'/typ/'demand_paths.csv'
             assert np.array_equal(old,np.loadtxt(new,delimiter=',')),(p,typ,'Demand paths changed')
     tariff_marker.write_text(json.dumps(dict(additive_shift_brl_kwh=TOU_SHIFT,weight_factor=FACTOR),indent=2))
+    replay_marker.write_text(json.dumps({**previous,**current},indent=2))
+    if not publish_figures:return
     # Refresh price-dependent reporting after the final baseline dispatch refresh.
     subprocess.run([sys.executable,str(ROOT/'model_extensions/mechanism_comparisons/analyze.py'),str(REFERENCE),str(MECH)],cwd=ROOT,check=True)
-    destination=ROOT/'paper/figures/mechanism_comparisons'
+    destination=(paper_dir or ROOT/'paper')/'figures/mechanism_comparisons'
     destination.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(MECH/'figures/synchronization.pdf',destination/'synchronization.pdf')
-    if (ROOT/'supplementary').exists():
-        shutil.copyfile(MECH/'figures/private_incentives.pdf',ROOT/'supplementary/private_incentives.pdf')
-    replay_marker.write_text(json.dumps(current,indent=2))
+    if supplementary_dir=="default":supplementary_dir=ROOT/'supplementary'
+    if supplementary_dir is not None and supplementary_dir.exists():
+        shutil.copyfile(MECH/'figures/private_incentives.pdf',supplementary_dir/'private_incentives.pdf')
 
 
 if __name__=='__main__':main()

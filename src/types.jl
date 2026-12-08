@@ -90,8 +90,8 @@ end
 
 function total_battery_capacity_per_household(type_specs)
     total_share = sum(spec.share for spec in type_specs)
-    E = sum((spec.share / total_share) * spec.Bmax for spec in type_specs if spec.has_battery)
-    P = sum((spec.share / total_share) * spec.Pmax for spec in type_specs if spec.has_battery)
+    E = sum(((spec.share / total_share) * spec.Bmax for spec in type_specs if spec.has_battery); init = 0.0)
+    P = sum(((spec.share / total_share) * spec.Pmax for spec in type_specs if spec.has_battery); init = 0.0)
     return E, P
 end
 

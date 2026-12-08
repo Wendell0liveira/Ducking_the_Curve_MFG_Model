@@ -1,0 +1,13 @@
+# Data sources
+
+The calibration tables and dispatch parameters included here are the inputs used for the paper. The manuscript's [calibration section](../paper/sections/06_calibration.tex) describes the transformations, and its [bibliography](../paper/references.bib) identifies the source publications.
+
+| Source | Included inputs |
+|---|---|
+| [PROCEL PPH 2019](https://www.procel.gov.br/sites/dev/SitePages/PPH-2019.aspx) and [EPE statistical yearbook](https://dashboard.epe.gov.br/apps/anuario-livro/livro/pt/destaques.html) | The hourly PPH demand shape and monthly consumption values in [raw/pph](raw/pph/), with demand scaling in [processed/demand](processed/demand/). |
+| [Low Carbon London smart meters](https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d) | The normalized hourly demand bands and fitted volatility in [processed/demand](processed/demand/). |
+| [ANEEL distributed-generation register](https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida) and [European Commission PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/) | PV capacity-bin summaries, demand-type coupling and the Rio model-ready solar profiles in [processed/solar](processed/solar/). The paper filters the register to residential systems with individual ownership and one credited consumer unit. |
+| [ONS energy balance](https://dados.ons.org.br/dataset/balanco-energia-subsistema), [plant generation](https://dados.ons.org.br/dataset/geracao-usina-2), [availability](https://dados.ons.org.br/dataset/disponibilidade_usina), [thermal CVU](https://dados.ons.org.br/dataset/cvu-usitermica), [stored energy](https://dados.ons.org.br/dataset/ear-diario-por-subsistema) and [interchanges](https://dados.ons.org.br/dataset/intercambio-nacional) | [Operator parameters](../model_extensions/grid_operator_calibration/data/parameters.json) and [regional dispatch inputs](../model_extensions/ons_fine_dispatch/data/regional.json). The JSON stores source metadata and the representative-day calibration. |
+| [Cemig B1 tariff schedule](https://www.cemig.com.br/valores-e-tarifas/tarifas-vigentes/) | The green-flag rates used by the paper are 0.74827, 1.15142 and 1.73379 R$/kWh. The [core study](../results/simulations/paper_cemig_ten_types_common_entropy0025/) records the rate windows and fitted shift in its design and bill-matching reports. |
+
+The full source surveys and meter-by-meter records are available from their providers. The PPH monthly figure uses two numerical columns for the consumption fit, with respondent identifiers and demographics excluded.

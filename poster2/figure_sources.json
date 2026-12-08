@@ -1,0 +1,19 @@
+{
+  "rebuilt_at_utc": "2026-11-12T00:16:09.679701+00:00",
+  "scenario": "Original q-squared exchange weight for poster only; paper unchanged",
+  "pv_adoption_figure_number": 8,
+  "pv_adoption_source": {
+    "path": "paper\\figures\\simulations\\pv_adoption_growth_monte_carlo_net_load.pdf",
+    "sha256": "9efcfae1fccdc9438844c2a44505efb5dca4fced4c27961d5def4aab94a76b38"
+  },
+  "pv_adoption_variant_manifest": "pv_adoption_readable.json",
+  "dispatch_source_manifest": "layout_figure_sources.json",
+  "results_provenance": "figure_variants.json",
+  "results_values": "results_original_weight.json",
+  "displayed_figures": [
+    "figures/pv_adoption_readable.pdf",
+    "figures/calibration_dispatch_composition.pdf",
+    "figures/cost_recovery_detail.pdf",
+    "figures/current_net_demand_2col.pdf"
+  ]
+}

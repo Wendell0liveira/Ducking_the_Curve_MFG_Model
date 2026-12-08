@@ -1,0 +1,31 @@
+{
+  "pv_share": 0.05,
+  "mfg_crossings": [
+    {
+      "failing_percent": 78.5,
+      "passing_percent": 79.0
+    }
+  ],
+  "tou_passing_intervals_percent": [
+    [
+      75.3665445194539,
+      100.0
+    ]
+  ],
+  "tou_roots_percent": [
+    75.3665445194539
+  ],
+  "tou_maximum_affine_error": 2.220446049250313e-16,
+  "optimal_attachment_percent": 100.0,
+  "minimum_pct_reference": 94.53839615823071,
+  "verified_policy_rates": [
+    0,
+    25,
+    50,
+    75,
+    85,
+    90,
+    100
+  ],
+  "reference_score": 0.46313757800911814
+}

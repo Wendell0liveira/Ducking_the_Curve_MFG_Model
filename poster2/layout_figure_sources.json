@@ -1,0 +1,16 @@
+{
+  "builder_sha256": "bf847bb0fcfe5af2545ec55bf6b15aa8184f7dca1d475af76094744357c00570",
+  "simulations_run": false,
+  "dispatch_source": {
+    "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\baseline\\dispatch.csv",
+    "sha256": "05b03b229e1d8e533227d023e07c2a268270cb256d5ef8592e7164c42ae92c0a",
+    "scenario": "No-battery regional reference dispatch, 5 September 2024",
+    "intervals": 288,
+    "balance_error_gw": 4.263256414560601e-14,
+    "thermal_includes_fixed_residual": true
+  },
+  "outputs": {
+    "calibration_dispatch_composition.pdf": "da1b9caa4e970873ecba404ad24978778139f4370045cd97115c85a49700206d",
+    "current_net_demand_2col.pdf": "a64423385c804ada2bdf693a48c1adf80f1b8c9280f04bd959bbde75d755d6ec"
+  }
+}

@@ -55,20 +55,23 @@ def correct_weights(op,Q,F,weights,baseline):
     return weights
 
 
-def main():
+def main(*, folder=None, study=None, operator_factory=None, ownership=10, share=.1,
+         certified_finalize=None, iterations=None, exchange_scale=None):
     parser=argparse.ArgumentParser();parser.add_argument('--iterations',type=int,default=40)
-    args=parser.parse_args();folder=case_dir(.1,10);target=folder/'vpp'
-    archive=STUDY/'vpp_case_fix_20261115';archive.mkdir(exist_ok=True)
+    count=parser.parse_args().iterations if iterations is None else iterations
+    folder=folder or case_dir(share,ownership)
+    target=folder/'vpp'
+    archive=(target/'proximal_audit' if study is not None else STUDY/'vpp_case_fix_20261115')
+    archive.mkdir(parents=True,exist_ok=True)
     if not (archive/'before_case.zip').exists():
         with zipfile.ZipFile(archive/'before_case.zip','w',zipfile.ZIP_DEFLATED) as z:
             for path in target.rglob('*'):
-                if path.is_file():z.write(path,path.relative_to(folder))
+                if path.is_file() and not path.is_relative_to(archive):z.write(path,path.relative_to(folder))
             if (folder/'weight70_complete.json').exists():z.write(folder/'weight70_complete.json','weight70_complete.json')
         with zipfile.ZipFile(archive/'before_paper.zip','w',zipfile.ZIP_DEFLATED) as z:
             for path in (ROOT/'paper').rglob('*'):
                 if path.is_file():z.write(path,path.relative_to(ROOT))
-            manuscript=ROOT/'paper/main.pdf'
-            if manuscript.exists():z.write(manuscript,'paper/main.pdf')
+            z.write(ROOT/'output/pdf/ducking_the_curve_regional_operator.pdf','output/pdf/ducking_the_curve_regional_operator.pdf')
     target.mkdir(exist_ok=True)
     if (target/'hull_checkpoint.npz').exists():
         with np.load(target/'hull_checkpoint.npz') as cp:
@@ -81,21 +84,22 @@ def main():
         with np.load(folder/'mfg/dispatch_warm.npz') as point:previous=dict(v=point['v'].copy(),b=point['b'].copy())
     history=(list(csv.DictReader((target/'hull_history.csv').open())) if (target/'hull_history.csv').exists() else [])
     history=[{k:(v=='True' if k=='converged' else float(v)) for k,v in row.items()} for row in history]
-    op=BillOperator(n=288);op.retain_sensitivity=False
+    op=(operator_factory or BillOperator)(n=288);op.retain_sensitivity=False
     op.centrality_tolerance=1e-6;op.balance_tolerance=1e-13
     baseline=np.loadtxt(folder/'households_production/baseline.csv',delimiter=',')
     reference=np.loadtxt(OUT/'pvowner10pct/households_production/baseline.csv',delimiter=',')
     op.op.reference+=op.op.weights[:,None]*op.S*(baseline-reference)
     op.previous=previous
-    worker=Worker(folder/'vpp_polish_households',.1,op.edges,pv_share=.1,
-        initial_distribution=folder.parent/'initial_distributions.csv',exchange_scale=gamma_config(.1,10))
+    scale=gamma_config(share,ownership) if exchange_scale is None else exchange_scale
+    worker=Worker(folder/'vpp_polish_households',ownership/100,op.edges,pv_share=share,
+        initial_distribution=folder.parent/'initial_distributions.csv',exchange_scale=scale)
     assert max(abs(worker.baseline-baseline))<1e-11
-    assert abs(worker.config[3]-gamma_config(.1,10))<1e-12
+    assert abs(worker.config[3]-scale)<1e-12
     worker.counter=max([int(p.name.split('_')[-1].split('.')[0]) for p in worker.folder.glob('request_*.csv*')]+[0])
     owner,exchange=worker.config[2:]
     L=float(owner*(np.array([.3481,.3866,.2653])@np.array([2.9946,5.2089,11.9278])**2)/exchange)
     try:
-        for outer in range(1,args.iterations+1):
+        for outer in range(1,count+1):
             q=Q@weights;local=float(F@weights);d=op.solve(q,baseline)
             value=local+d['bill'];phi=d['signal'].copy()
             oracle=worker.response(phi)
@@ -170,8 +174,11 @@ def main():
             if gap<=1e-8:break
         else:raise RuntimeError('Additional proximal refinements required; checkpoint retained')
     finally:worker.close()
-    subprocess.run([sys.executable,'-u',str(HERE/'vpp_hull.py'),'--solar','10','--pct','10',
-                    '--case-dir',str(folder)],cwd=ROOT,check=True)
+    if certified_finalize is None:
+        subprocess.run([sys.executable,'-u',str(HERE/'vpp_hull.py'),'--solar',str(100*share),'--pct',str(ownership),
+                        '--case-dir',str(folder)],cwd=ROOT,check=True)
+    else:
+        certified_finalize()
     certificate=json.loads((target/'adoption_certificate.json').read_text())
     assert certificate['passed'] and certificate['first_order_gap']<1e-8
     assert all(probe['passed'] for probe in certificate['probe_checks'])

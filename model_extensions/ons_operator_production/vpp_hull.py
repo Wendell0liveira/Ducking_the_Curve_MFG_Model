@@ -4,7 +4,8 @@ from scipy.optimize import minimize,LinearConstraint,brentq
 from run_all import export
 from types import SimpleNamespace
 
-def main():
+def main(*, operator_factory=None, use_neighbor_seeding=True, max_iterations=None,
+         initial_policy_dir=None, initial_dispatch=None):
     parser=argparse.ArgumentParser();parser.add_argument('--pct',type=int,required=True)
     parser.add_argument('--solar',type=float)
     parser.add_argument('--case-dir',type=Path);args=parser.parse_args()
@@ -18,7 +19,8 @@ def main():
     if growth and (target/'adoption_certificate.json').exists():
         assert json.loads((target/'adoption_certificate.json').read_text())['passed']
         print('REUSED CERTIFIED ADOPTION VPP',args.solar,args.pct,flush=True);return
-    op=(BillOperator if growth else SmoothOperator)(n=288);op.retain_sensitivity=False
+    operator = operator_factory or (BillOperator if growth else SmoothOperator)
+    op=operator(n=288);op.retain_sensitivity=False
     if growth:op.centrality_tolerance=1e-6;op.balance_tolerance=1e-13
     baseline=np.loadtxt(folder/'households_production/baseline.csv',delimiter=',')
     if growth:
@@ -32,6 +34,8 @@ def main():
     def existing(path):return path if path.exists() else path.with_suffix(path.suffix+'.gz')
     paths=[]
     for name in ['households_production','vpp_hull_households','vpp_polish_households','vpp_probe_households']:
+        if initial_policy_dir is not None and not (target/'hull_checkpoint.npz').exists():
+            if folder/name != initial_policy_dir:continue
         for path in (folder/name).glob('response_*.csv*'):
             if path.suffix=='.gz' and path.with_suffix('').exists():continue
             paths.append(path)
@@ -51,7 +55,8 @@ def main():
     history_path=target/'history.csv'
     checkpoint=target/'hull_checkpoint.npz'
     if not checkpoint.exists():
-        for name in ['dispatch_warm.npz','coupled_checkpoint.npz','potential_checkpoint.npz','newton_checkpoint.npz']:
+        for name in ([] if initial_dispatch is not None else
+                     ['dispatch_warm.npz','coupled_checkpoint.npz','potential_checkpoint.npz','newton_checkpoint.npz']):
             warm=folder/'mfg'/name
             if not warm.exists():continue
             with np.load(warm) as point:
@@ -59,6 +64,8 @@ def main():
                 bkey='b' if 'b' in point else 'dispatch_b'
                 op.previous=dict(v=point[vkey].copy(),b=point[bkey].copy())
             break
+        if initial_dispatch is not None:
+            op.previous=initial_dispatch
     if not checkpoint.exists() and (folder/'mfg/summary.json').exists():
         hist=list(csv.DictReader(history_path.open())) if history_path.exists() else []
         anchor=json.loads((folder/'mfg/summary.json').read_text()).get('worker_response_id')
@@ -113,7 +120,7 @@ def main():
                               design.get('ownership_grid')==list(range(5,101,5)))
         except (OSError,ValueError):pass
         if folder.is_relative_to(active70) or density_campaign:active_root=active70
-        if growth and (folder.is_relative_to(active_root) or density_campaign) and not checkpoint.exists():
+        if use_neighbor_seeding and growth and (folder.is_relative_to(active_root) or density_campaign) and not checkpoint.exists():
             if active_root==active70:
                 from paper_weight70 import cases as active_cases,case_dir as active_case_dir
             else:
@@ -123,7 +130,7 @@ def main():
             if available:
                 s,p=min(available,key=lambda c:abs(np.log((100*c[0])/args.solar))+abs(np.log(c[1]/args.pct)))
                 previous=active_case_dir(s,p)
-        elif growth and args.solar in [7.5,10] and not checkpoint.exists():
+        elif use_neighbor_seeding and growth and args.solar in [7.5,10] and not checkpoint.exists():
             previous=(folder.parent/f'pvowner{min(neighbors,key=lambda p:abs(p-args.pct))}pct'
                 if neighbors else GROWTH/'pv5pct'/f'pvowner{args.pct}pct')
         if previous is not None:
@@ -142,7 +149,8 @@ def main():
                     print('RETAINED NEIGHBORING-ADOPTION POLICY COLUMN',str(previous),trial_value,flush=True)
             except (ValueError,RuntimeError) as error:
                 print('KEPT MFG VPP WARM START',str(error),flush=True)
-        for iteration in range(len(history)+1,201):
+        limit=201 if max_iterations is None else len(history)+max_iterations+1
+        for iteration in range(len(history)+1,limit):
             # Remove numerically inactive columns from the small master only.
             # All complete policies remain saved, and the fresh global oracle
             # still checks the unrestricted household first-order condition.

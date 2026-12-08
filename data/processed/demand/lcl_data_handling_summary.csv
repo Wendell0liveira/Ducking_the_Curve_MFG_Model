@@ -1,0 +1,11 @@
+quantity,value
+households_requested_from_file,100
+households_loaded,100
+raw_rows_loaded,3662516
+households_after_filters,99
+complete_household_days_after_filters,70391
+first_date_after_filters,2011-12-07
+last_date_after_filters,2014-02-27
+month_or_weekday_filter,none
+min_hour0_kw_filter,0.03
+daily_peak_quantile_kept_below,0.995

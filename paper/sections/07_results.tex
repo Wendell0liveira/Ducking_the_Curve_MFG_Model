@@ -20,23 +20,18 @@ $A$ and $\Delta t=1/12$ hour. We score the daily load shape by its deviation
 from $\bar A$ and by the squared changes between five-minute intervals.
 The first term captures the valley and the peak. The second captures how
 quickly load rises or falls between them. Taking $Q_0=A_1$ for the first
-ramp, the score and percentage recovery are
+ramp, the score is
 
 \begin{equation}
-\label{eq:results-shape-recovery}
+\label{eq:results-shape-score}
  S(Q)=\Delta t\sum_{n=1}^{288}(Q_n-\bar A)^2+
-       \frac{2}{\Delta t}\sum_{n=1}^{288}(Q_n-Q_{n-1})^2,\qquad
- R(Q)=100\,\frac{S(A)-S(Q)}{S(A)-S(Q^\star)} .
+       \frac{2}{\Delta t}\sum_{n=1}^{288}(Q_n-Q_{n-1})^2 .
 \end{equation}
 
-The denominator uses a shape benchmark $Q^\star$ computed once at current PV adoption with
-the aggregate power and energy available when all PV owners have batteries.
-Using the central storage bounds of Section~\ref{subsec:common-central-storage},
-we minimize $S(Q)$ plus $0.02$ times total battery throughput, with storage
-empty at both ends of the day. Only the shape score enters the denominator.
-Thus zero denotes the no-battery shape, 100 the improvement of this reference
-schedule, and a negative value a worse shape than the no-battery baseline.
-The same denominator applies at every ownership share in the comparison.
+With time in hours, the ramp weight is $2\,\mathrm{h}^2$. We report
+$S$ in $\mathrm{kW}^2\,\mathrm{h}$ per household squared. A lower score
+means a smoother net-load shape. The improvement over no batteries is
+$S(A)-S(Q)$.
 
 \input{sections/07_operation_results}
 \input{sections/07_penetration_results}

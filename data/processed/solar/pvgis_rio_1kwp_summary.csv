@@ -1,0 +1,19 @@
+quantity,value
+source_tool_url,https://re.jrc.ec.europa.eu/pvg_tools/en/
+source_file,Timeseries_-22.937_-43.192_SA3_1kWp_crystSi_14_25deg_-171deg_2023_2023.csv
+time_zone_used_for_model_curve,America/Sao_Paulo
+latitude,-22.937
+longitude,-43.192
+radiation_database,PVGIS-SARAH3
+nominal_power_kwp,1.0
+system_losses_percent,14.0
+rows,8760
+start_timestamp,2023-01-01 00:03:00+00:00
+end_timestamp,2023-12-31 23:03:00+00:00
+start_timestamp_local,2022-12-31 21:03:00-03:00
+end_timestamp_local,2023-12-31 20:03:00-03:00
+mean_daily_generation_kwh_per_kwp,3.9853497540983627
+median_daily_generation_kwh_per_kwp,4.5702750000000005
+annual_generation_kwh_per_kwp,1458.6380100000001
+capacity_factor,0.1665111883561644
+share_reconstructed_radiation,0.0

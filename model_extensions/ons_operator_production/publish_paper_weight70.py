@@ -87,7 +87,7 @@ def growth_tables(rows):
         path.write_text(head+r'\midrule'+'\n'+'\n'.join(lines[:-1])+'\n'+r'\bottomrule'+foot)
 
 
-def overleaf_package(validation):
+def overleaf_package(validation, *, readme=None):
     def expand(path):
         return re.sub(r'\\input\{([^}]+)\}',lambda m:expand(PAPER/(m[1]+'.tex')),path.read_text())
     tex=expand(PAPER/'main.tex')
@@ -105,18 +105,19 @@ def overleaf_package(validation):
         for name in ['arxiv.sty','references.bib']:z.write(PAPER/name,name)
         for name in set(re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',tex)):
             z.write(PAPER/'figures'/name,'figures/'+name)
-        note='Compile main.tex using pdfLaTeX and BibTeX. Results use the November 15 calibration.\n'
-        if validation.get('new_pv_attachment'):
-            note+='Section 7.3 uses the November 26 new-PV battery attachment experiment.\n'
-        z.writestr('README.md',note)
+        if readme is None:
+            readme='Compile main.tex using pdfLaTeX and BibTeX. Results use the November 15 calibration.\n'
+            if validation.get('new_pv_attachment'):
+                readme+='Section 7.3 uses the November 26 new-PV battery attachment experiment.\n'
+        z.writestr('README.md',readme)
         z.writestr('publication_manifest.json',json.dumps(validation,indent=2))
     with zipfile.ZipFile(temp) as z:assert z.testzip() is None
     temp.replace(archive)
 
 
-def main():
+def main(*, publish_attachment=True, package=True, exchange_factor=.7):
     validation=json.loads((STUDY/'validation.json').read_text())
-    assert validation['all_optimizer_targets_met'] and validation['weight_factor']==.7
+    assert validation['all_optimizer_targets_met'] and validation['weight_factor']==exchange_factor
     rows=json.loads((STUDY/'summary.json').read_text())
     plots.OUT,plots.MECHANISMS,plots.STUDY=REFERENCE,MECH,STUDY
     plots.FIGS,plots.DEST=STUDY/'figures',FIGURES
@@ -157,12 +158,15 @@ def main():
     _,foot=body.split(r'\bottomrule',1)
     lines=[]
     for method in ['baseline','tou','mfg','vpp','bess','bmp']:
-        row=next(r for r in lp if int(r['penetration'])==100 and r['method']==method)
+        row=next((r for r in lp if int(r['penetration'])==100 and r['method']==method),None)
+        if row is None:
+            lines.append(' & '.join([LAB[method], '--', '--', '--'])+r'\\')
+            continue
         lines.append(' & '.join([LAB[method],f"{float(row['lp_cost']):.5f}",
             f"{float(row['smooth_physical_cost']):.5f}",
             f"{float(row['signed_cost_difference_pct']):+.5f}"])+r'\\')
     table.write_text(head+r'\midrule'+'\n'+'\n'.join(lines)+'\n'+r'\bottomrule'+foot)
-    if (attachment/'validation.json').exists():
+    if publish_attachment and (attachment/'validation.json').exists():
         import publish_new_pv_battery_threshold as new_pv
         checked=json.loads((attachment/'validation.json').read_text())
         assert checked['passed'] and checked['complete_campaign'] and checked['constant_household_preferences']
@@ -172,7 +176,7 @@ def main():
         new_pv.publish_text(attachment_rows,checked,diagnostics)
         numerical=json.loads((attachment/'analysis/validation.json').read_text())
         validation=dict(validation,new_pv_attachment=checked,new_pv_diagnostics=numerical)
-    overleaf_package(validation)
+    if package:overleaf_package(validation)
 
 
 if __name__=='__main__':

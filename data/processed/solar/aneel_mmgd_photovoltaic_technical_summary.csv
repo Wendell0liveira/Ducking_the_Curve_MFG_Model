@@ -1,0 +1,12 @@
+quantity,value
+n_pv_technical_records,4407405
+min_connection_date,1900-01-01 00:00:00
+max_connection_date,2026-04-30 00:00:00
+median_installed_kw,5.75
+mean_installed_kw,10.961274611716503
+p90_installed_kw,16.4
+p95_installed_kw,30.0
+median_module_power_kw,6.63
+median_inverter_power_kw,6.0
+median_module_count,13.0
+median_array_area_m2,29.0

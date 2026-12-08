@@ -1,0 +1,15 @@
+quantity,value
+method,ANEEL capacity-bin marginal plus self-consumption log-demand kernels
+capacity_reference_group,residential_pf_one_credit_unit
+capacity_reference_systems,2792921.0
+capacity_reference_total_installed_kw,17373588.840000004
+capacity_reference_mean_kw,6.220580116659226
+capacity_reference_median_kw,5.0
+self_consumption_bandwidth_log,0.25
+kernel_weight_iterations,77
+monthly_generation_kwh_per_kwp,121.55316750000001
+pv_adopter_mean_monthly_demand_kwh,472.41380082535574
+pv_adopter_mean_monthly_generation_kwh,756.1312168664625
+pv_adopter_generation_over_demand,1.600569702971046
+max_type_share_error,5.5087878703119486e-14
+max_density_reconstruction_error,8.881784197001252e-16

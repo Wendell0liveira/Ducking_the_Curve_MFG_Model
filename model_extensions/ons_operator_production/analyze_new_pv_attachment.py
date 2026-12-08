@@ -55,7 +55,7 @@ def curve_axes(ax):
     ax.grid(alpha=.15)
 
 
-def generate():
+def generate(*, legacy_narrative=True):
     INPUTS.clear()
     plt.rcParams.update({'font.size':9,'axes.titlesize':10,'axes.spines.top':False,
         'axes.spines.right':False,'pdf.fonttype':42,'legend.fontsize':8})
@@ -199,7 +199,7 @@ def generate():
     plot_decomposition(decomposition,ref)
     plot_prices_and_flows(prices,flows)
     plot_tou_optimum(quadratics,target)
-    report(ref,decomposition,quadratics,operations,events)
+    if legacy_narrative:report(ref,decomposition,quadratics,operations,events)
     assert all(hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest for path,digest in INPUTS.items())
     check=dict(passed=True,no_simulations_run=True,model_parameters_changed=False,
         input_files_unchanged=True,method_records=len(rows),saved_mfg_certificates=len(certs),

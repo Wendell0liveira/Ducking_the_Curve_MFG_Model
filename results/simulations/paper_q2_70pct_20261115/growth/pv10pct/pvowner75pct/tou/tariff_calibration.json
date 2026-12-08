@@ -1,7 +1,0 @@
-{
-  "additive_shift_brl_kwh": 0.4364980492201643,
-  "weight_factor": 0.7,
-  "reference_pv_share": 0.0362836702330571,
-  "reference_battery_ownership": 25,
-  "fixed_across_all_cases": true
-}

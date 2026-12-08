@@ -1,0 +1,105 @@
+% FGV EMAp totem artwork extracted from Totem FGV EMAp.pptx.
+% Canvas: 10287000 x 18288000 EMU = 28.575 x 50.8 cm (9:16).
+% The PowerPoint applies 30% opacity to its background image.
+\definecolor{fgvsection}{HTML}{BAD3E5}
+\definecolor{fgvblue}{HTML}{013E7D}
+\setbeamercolor{background canvas}{bg=}
+\setbeamertemplate{background canvas}{}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,inner sep=0pt,opacity=0.30]
+      at (current page.south west)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{assets/fgv_emap_totem/background.png}};
+    % Original poster logo sizes, scaled by 28.575 / 84.1 to this canvas.
+    \node[anchor=north west,inner sep=0pt]
+      at ([xshift=0.136cm,yshift=-1.019cm]current page.north west)
+      {\includegraphics[width=6.116cm]{assets/fgv_emap_totem/fgv_emap_logo.png}};
+    \node[anchor=north east,inner sep=0pt]
+      at ([xshift=-0.510cm,yshift=-1.393cm]current page.north east)
+      {\includegraphics[height=2.039cm]{assets/fgv_emap_totem/emap_15_logo.png}};
+  \end{tikzpicture}%
+}
+
+% Original poster typography at the same relative size on a narrower canvas.
+% Reference: poster/main.tex (scale 1.4) and beamerthemegemini.sty.
+% All point sizes use the width ratio 28.575 / 84.1 = 0.339774.
+\renewcommand{\normalsize}{\fontsize{11.835pt}{14.202pt}\selectfont}
+\renewcommand{\small}{\fontsize{9.867pt}{11.840pt}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{8.219pt}{9.863pt}\selectfont}
+\renewcommand{\large}{\fontsize{14.205pt}{17.046pt}\selectfont}
+\setbeamerfont{normal text}{family=\LatoLight,size*={11.835pt}{14.202pt}}
+\setbeamerfont{block body}{family=\LatoLight,size*={11.835pt}{14.202pt}}
+\setbeamerfont{block title}{family=\RalewayBold,size*={14.205pt}{17.046pt}}
+\setbeamerfont{headline title}{family=\RalewayBold,size*={21.746pt}{23.784pt}}
+\setbeamerfont{headline author}{family=\RalewayRegular,size*={14.205pt}{17.046pt}}
+\setbeamerfont{headline institute}{family=\RalewayRegular,size*={9.867pt}{11.840pt}}
+\setbeamercolor{headline}{fg=black,bg=}
+\setbeamercolor{headline title}{fg=black,bg=}
+\setbeamercolor{headline author}{fg=black,bg=}
+\setbeamercolor{headline institute}{fg=black,bg=}
+\setbeamercolor{block title}{fg=fgvblue,bg=}
+\setbeamercolor{block body}{fg=black,bg=}
+\setbeamercolor{block example title}{fg=fgvblue,bg=lightgray}
+\setbeamercolor{block example body}{fg=black,bg=lightgray}
+\setbeamercolor{block separator}{bg=black}
+\setbeamercolor{block example separator}{bg=}
+\setbeamercolor{item}{fg=fgvblue}
+\setbeamertemplate{footline}{}
+
+\setbeamertemplate{headline}{%
+  \vbox to 4.0cm{%
+    \vspace*{0.4cm}%
+    \begin{minipage}{\paperwidth}
+      \centering
+      {\usebeamerfont{headline title}\inserttitle\par}
+      \vspace{0.22cm}
+      {\usebeamerfont{headline author}\insertauthor\par}
+      \vspace{0.18cm}
+      {\usebeamerfont{headline institute}\insertinstitute\par}
+    \end{minipage}%
+    \vfil
+  }%
+}
+
+\setbeamertemplate{block begin}{%
+  \par\vspace{0.20cm}%
+  \begin{beamercolorbox}[wd=\linewidth,center]{block title}
+    \usebeamerfont{block title}\insertblocktitle
+    \par\vspace{0.10cm}%
+    {\color{black}\hrule height 0.17pt}%
+  \end{beamercolorbox}%
+  \vspace{0.18cm}%
+  \begin{beamercolorbox}[wd=\linewidth]{block body}
+    \usebeamerfont{block body}\justifying
+    \setlength{\parskip}{0.18cm}%
+}
+\setbeamertemplate{block end}{%
+  \end{beamercolorbox}%
+  \vspace{0.22cm}%
+}
+\setbeamertemplate{block example begin}{%
+  \par\vspace{0.24cm}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.16cm,center]{block example title}
+    \usebeamerfont{block title}\insertblocktitle
+  \end{beamercolorbox}%
+  \vspace{0.22cm}%
+  \begin{beamercolorbox}[wd=\linewidth]{block example body}
+    \usebeamerfont{block body}\justifying
+    \setlength{\parskip}{0.20cm}%
+}
+\setbeamertemplate{block example end}{%
+  \end{beamercolorbox}%
+  \vspace{0.26cm}%
+}
+% The original poster uses pale gray result callouts with blue headings.
+\renewenvironment{graycallout}[1]{%
+  \par\vspace{0.15cm}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.14cm,center]{block example title}
+    \usebeamerfont{block title}#1
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.14cm]{block example body}
+  \justifying
+}{%
+  \par\end{beamercolorbox}%
+  \vspace{0.18cm}%
+}

@@ -1,0 +1,33 @@
+{
+  "price_factor": 2.603566077435611,
+  "price_offset_brl_per_kwh": -1.5341312471143562,
+  "exchange_multiplier": 2.604,
+  "exchange_numerator": 0.291648,
+  "exchange_weight_factor": 1.8228,
+  "wear_brl_kwh": 0.003,
+  "cemig_b1_green_rates": [
+    0.74827,
+    1.15142,
+    1.73379
+  ],
+  "tou_window_starts_hours": [
+    0.0,
+    5.666666666666667,
+    7.0,
+    17.0,
+    18.0,
+    21.0,
+    22.0
+  ],
+  "tou_matching_rule": "Same no-battery net bill under the newly solved reference MFG at 25%",
+  "comparison": "Same regional dispatch, energy and power, initial laws, household penalties and physical BESS objective",
+  "pv_types": 10,
+  "fleet": "results\\simulations\\paper_cemig_ten_types\\fleet.csv",
+  "initial_law": "Ten-type pilot laws and proportional fitting",
+  "mean_kwp_per_owner": 6.220626339999999,
+  "battery_energy_kwh_per_kwp": 2.0,
+  "battery_power_kw_per_kwp": 1.0,
+  "mfg_price_residual_tolerance": 1e-06,
+  "mfg_response_gap_tolerance": 1e-08,
+  "vpp_response_gap_tolerance": 1e-06
+}

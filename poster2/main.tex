@@ -1,0 +1,315 @@
+% !TeX program = pdflatex
+\documentclass[final]{beamer}
+
+% ====================
+% Packages and theme
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[defaultsans,type1]{lato}
+\usepackage[nosfdefault,type1]{raleway}
+\renewcommand{\mddefault}{l}
+\renewcommand{\bfdefault}{m}
+\usepackage{amsmath,amssymb}
+\usepackage[size=custom,width=28.575,height=50.8,orientation=portrait,scale=0.5]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{msu}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{anyfontsize}
+\input{commands}
+\input{results_macros}
+
+% ====================
+% Layout
+% ====================
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\figcaption}[1]{\vspace{0.1em}{\centering\footnotesize #1\par}}
+\newcommand{\modeleqfont}{\fontsize{13.5pt}{15.8pt}\selectfont}
+\newenvironment{graycallout}[1]{%
+  \par\vspace{0.1em}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.3em,center]{block example title}%
+    \usebeamerfont{block title}#1%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\linewidth]{block example body}%
+  \begin{adjustwidth}{0.65em}{0.65em}%
+  \vspace{0.3em}%
+  \justifying
+}{%
+  \par\vspace{0.3em}%
+  \end{adjustwidth}%
+  \end{beamercolorbox}%
+  \par\vspace{0.1em}
+}
+
+% ====================
+% Title
+% ====================
+
+\title{\mbox{Ducking the Curve: A Mean Field Game Model for}\\
+\mbox{Battery Incentives in Brazil's Solar Transition}}
+
+\author[Wendell Oliveira, Yuri F. Saporito, Bernardo F. P. da Costa]{
+  \textbf{Wendell Oliveira}\textsuperscript{1},
+  Yuri F. Saporito\textsuperscript{1},
+  Bernardo F. P. da Costa\textsuperscript{1}
+}
+
+\institute[shortinst]{
+  \textsuperscript{1}FGV EMAp - Escola de Matematica Aplicada, Fundacao Getulio Vargas, Rio de Janeiro\\
+  \href{mailto:wendell.oliveira1108@gmail.com}{wendell.oliveira1108@gmail.com}
+}
+
+
+% Extracted PowerPoint artwork and portrait template settings.
+\input{fgv_emap_style}
+
+\begin{document}
+\begin{frame}[t]
+% Band 1 is the headline: logos, title, authors and affiliation.
+% Band 2: introduction/question on the left, calibration on the right.
+\begin{columns}[t]
+\separatorcolumn
+
+% ====================
+% Introduction and research question
+% ====================
+
+\begin{column}{\colwidth}
+
+\begin{block}{Introduction and Research Question}
+\setlength{\parskip}{0.10cm}
+\textbf{The issue.} Brazil's growing distributed-solar fleet lowers midday net
+demand but deepens the duck curve, leaving a steep ramp to the evening peak.
+
+\textbf{The opportunity.} Batteries can shift energy across the day, but their
+grid-level value depends on placement and dispatch.
+
+We compare five battery mechanisms with a common no-battery baseline,
+matching total storage energy and power at each ownership share:
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \setlength{\topsep}{0pt}
+  \item \textbf{ToU}: fixed time-of-use tariff.
+  \item \textbf{MFG}: individual control with dispatch-based prices.
+  \item \textbf{VPP}: coordinated control of household batteries.
+  \item \textbf{BESS}: grid storage minimizing common operating cost.
+  \item \textbf{BMP}: benchmark planner focused on duck-curve attenuation.
+\end{enumerate}
+\par\vspace{0.1em}
+\textbf{Research question.} How do household price incentives and coordinated
+storage compare in reducing duck-curve stress and operating costs when
+battery capacity is held fixed?
+\end{block}
+
+\begin{block}{PV Adoption Stress Tests}
+{\centering
+  \includegraphics[width=\linewidth]{figures/pv_adoption_readable.pdf}
+  \par}
+\end{block}
+
+\end{column}
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+\begin{block}{Calibration}
+{\small\raggedright
+\textbf{Residential calibration.} PPH/EPE demand, PVGIS generation, and
+ANEEL MMGD records calibrate a residential population with
+\mbox{\textbf{3.63\% PV adoption}} and \mbox{\textbf{18.66 GW}} of modeled PV capacity.
+Four household types capture heterogeneity in PV ownership and system
+size, with demand--PV coupling imposed through calibrated type probabilities.
+
+\textbf{Operator calibration.} ONS data calibrate a four-region hydrothermal
+dispatch model with 42 flexible thermal plants, four equivalent reservoirs,
+interregional exchanges, and operating constraints, using 5 September 2024
+as the reference day.\par}
+
+{\centering
+  \includegraphics[width=\linewidth]{figures/calibration_dispatch_composition.pdf}
+  \par}
+\figcaption{{\small\textbf{Reference-day model dispatch composition}}\\
+Saved no-battery solution for 5 September 2024.
+Thermal output includes the fixed thermal residual.}
+
+\vspace{0.18cm}
+\textbf{Hydrothermal economic dispatch}
+{\fontsize{12.8pt}{15.2pt}\selectfont
+\setlength{\abovedisplayskip}{0.16em}
+\setlength{\belowdisplayskip}{0.18em}
+\[
+\begin{aligned}
+V_\varepsilon(Y)
+&=\min_{x\in\operatorname{ri}\mathcal F(Y)}
+\bigl\{C_{\mathrm{hydrothermal}}(x)
++\mathrm{Reg}_\varepsilon(x;Y)\bigr\},\\
+Y&=\bar L^{\mathrm{oth}}+MQ.
+\end{aligned}
+\]
+}
+\textbf{Marginal-cost price signal}
+{\modeleqfont
+\setlength{\abovedisplayskip}{0.16em}
+\setlength{\belowdisplayskip}{0.18em}
+\[
+\boxed{\mathcal R[Q]=M^*\nabla_\Delta V_\varepsilon(Y)}
+\]
+}
+{\small\raggedright Generation costs, reservoir constraints, interregional
+transfers and operating limits determine the dispatch and its marginal-cost
+price signal.\par}
+\end{block}
+
+\end{column}
+\separatorcolumn
+\end{columns}
+
+% Band 3: the model spans the complete poster width.
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{0.925\paperwidth}
+\begin{block}{Model and Coordination Mechanisms}
+\setlength{\abovedisplayskip}{0.18em}
+\setlength{\belowdisplayskip}{0.18em}
+\setlength{\jot}{0.05em}
+
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.485\linewidth}
+\textbf{Household dynamics and grid exchange}
+{\modeleqfont
+\[
+\begin{aligned}
+  \mathrm dD_t^k
+  &=a_L(t)D_t^k\,\mathrm dt+\sigma_DD_t^k\,\mathrm dW_t^k,\\
+  \mathrm dB_t^k&=\psi_k(B_t^k,u_t^k)\,\mathrm dt,\\
+  0&\le B_t^k\le E_k,\qquad u_t^k\in[-1,1].
+\end{aligned}
+\]
+\[
+\begin{aligned}
+  q_k(t)&=D_t^k-G_k(t)+\psi_k(B_t^k,u_t^k),\\
+  Q(t)&=\sum_k\pi_k\,\mathbb E[q_k(t)],\\
+  c_k(q,u)&=\frac{\gamma_k}{2}q^2+c_{\mathrm{bat}}P_k|u|.
+\end{aligned}
+\]
+}
+{\small \(\psi_k=P_ku\), with outward flow blocked at battery bounds.\par}
+\end{column}
+
+\begin{column}{0.03\linewidth}
+\end{column}
+
+\begin{column}{0.485\linewidth}
+\textbf{MFG: private response and price consistency}
+{\modeleqfont
+\[
+\begin{aligned}
+  J_k^{\mathrm{priv}}(u_k;r)
+  &=\mathbb E\!\int_0^T\!\left[rq_k+c_k(q_k,u_k)\right]\mathrm dt,\\
+  u_k^{\mathrm{MFG}}
+  &\in\arg\min_{u_k}J_k^{\mathrm{priv}}(u_k;r^{\mathrm{MFG}}),\\
+  r^{\mathrm{MFG}}&=\mathcal R[Q^{\mathrm{MFG}}].
+\end{aligned}
+\]
+}
+
+\textbf{VPP: coordinated fleet optimization}
+{\modeleqfont
+\[
+  \min_{\mathbf u}\left\{
+    \langle\mathcal R[Q^{\mathbf u}],Q^{\mathbf u}\rangle_H+F(\mathbf u)
+  \right\},
+\]
+\[
+  \lambda^{\mathrm{VPP}}=\mathcal R[Q]
+       +D\mathcal R[Q]^*Q.
+\]
+}
+{\small \(F\) aggregates household penalties.
+\(\mathcal R\) is the regional-dispatch price operator, with \(H=L^2(0,T)\).\par}
+\end{column}
+\end{columns}
+
+\end{block}
+\end{column}
+
+\separatorcolumn
+\end{columns}
+
+% Band 4: original exchange-weight results for this poster presentation.
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{0.925\paperwidth}
+\begin{block}{Main Results}
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.40\linewidth}
+\textbf{Common operating cost and recovery}\par
+\noindent\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth]{figures/cost_recovery_detail.pdf}}\par
+\noindent\makebox[\linewidth][c]{%
+\begin{minipage}{1.10\linewidth}
+\begin{graycallout}{Full-ownership recovery}
+\begin{minipage}{\dimexpr\linewidth-0.28cm\relax}
+{\centering
+\fontsize{14.205pt}{17.046pt}\selectfont
+\renewcommand{\arraystretch}{1.20}
+\vspace{0.10cm}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+  \textbf{ToU} & \textbf{MFG} & \textbf{VPP} & \textbf{BESS} \\
+  \textbf{\PosterToURecovery\%} & \textbf{\PosterMFGRecovery\%} & \textbf{\PosterVPPRecovery\%} & \textbf{\PosterBESSRecovery\%}
+\end{tabular*}\par}
+\vspace{0.10cm}
+\end{minipage}
+\end{graycallout}
+\end{minipage}}
+
+\noindent\makebox[\linewidth][c]{%
+\begin{minipage}{1.10\linewidth}
+\begin{graycallout}{MFG recovers centralized benefits}
+\setlength{\parskip}{0pt}
+\vspace{0.10cm}
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\centering
+{\fontsize{19pt}{21pt}\selectfont\color{fgvblue}\textbf{\PosterMFGRecovery\%}\par}
+\vspace{0.10cm}
+{\fontsize{11.2pt}{13.4pt}\selectfont BMP duck-curve\\recovery\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+{\fontsize{19pt}{21pt}\selectfont\color{fgvblue}\textbf{\PosterMFGSavingCapture\%}\par}
+\vspace{0.10cm}
+{\fontsize{11.2pt}{13.4pt}\selectfont BESS operating-cost\\savings\par}
+\end{minipage}
+\par\vspace{0.18cm}
+{\small\centering At full battery ownership among PV owners.\par}
+\vspace{0.08cm}
+\end{graycallout}
+\end{minipage}}
+
+\end{column}
+
+\begin{column}{0.03\linewidth}
+\end{column}
+
+\begin{column}{0.57\linewidth}
+\textbf{Net demand across mechanisms}
+\begin{center}
+  \includegraphics[width=\linewidth]{figures/current_net_demand_2col.pdf}
+\end{center}
+\end{column}
+\end{columns}
+\end{block}
+\end{column}
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}

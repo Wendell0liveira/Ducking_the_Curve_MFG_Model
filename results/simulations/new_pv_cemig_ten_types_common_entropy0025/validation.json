@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "exchange_model": "common",
+  "entropy": 0.025,
+  "barrier": 5e-09,
+  "core_cases": 40,
+  "core_records": 206,
+  "attachment_records": 52,
+  "core_dispatch_feasible": 206,
+  "attachment_dispatch_feasible": 52,
+  "max_mfg_residual": 9.88705022519909e-07,
+  "max_mfg_gap": 1.0920928579231278e-13,
+  "max_vpp_gap": 9.601350071135456e-07,
+  "max_bess_gap": 8.214645193238557e-09,
+  "max_lp_cost_difference_pct": 0.020951126850143886,
+  "max_lp_price_mae": 0.02178611479380456,
+  "same_demand_lp_cases": 25
+}

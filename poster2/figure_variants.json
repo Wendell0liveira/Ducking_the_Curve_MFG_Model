@@ -1,0 +1,320 @@
+{
+  "data_namespace": "results\\simulations\\ons_regional_operator_entropy0125_20261103",
+  "bess_data_namespace": "results\\simulations\\bess_common_cost_20261104",
+  "exchange_numerator": 0.16,
+  "exchange_weight_policy": "gamma_k P_k^2 = 0.16 / (PV_share * battery_ownership_fraction)",
+  "source_summaries_and_coefficients": [
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\households_production\\household_config.csv",
+      "sha256": "41c1799b3415e752c337345577ae9a7369931ab642ae4a4707d3b76f130fddb4"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\household_coefficients.csv",
+      "sha256": "80b784ae2e2c6a6a791e490a2c14fadf02174d184d734c66757fb8a94026e69a"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\baseline\\summary.csv",
+      "sha256": "f73ea17b1f1be8d59a45a58200434c101930bca30baefc5dcf6c16123956cb8d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\tou\\summary.csv",
+      "sha256": "3d15673643fd210ef46760d22feac32bf26cb932964377eae1ab53573e44fd94"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\mfg\\summary.csv",
+      "sha256": "ab7f322ef7c7d3f52f380891a528b8363c7bc3364c4b9427cb1cdab90f11611f"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\vpp\\summary.csv",
+      "sha256": "a90287ba3bd1f1eafcc2f41d641ebfc7a45e2b88a171d9763f1d162601e89f42"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner10pct\\summary.csv",
+      "sha256": "914a8f0dfe64545e033894ca683018db4309ce93528f863e87b60f8adafc7300"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner10pct\\certificate.json",
+      "sha256": "414c10358a4febbfb8b01ec5ec2deaed218bf67d6781e38d8346c8b5bac905ab"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\bmp\\summary.csv",
+      "sha256": "12bb5233f6d3135c846bf3a5abe055df0d1eed4467a29375f2997b78fa7751ad"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\households_production\\household_config.csv",
+      "sha256": "5a2a50d93bc2bd8d34d719914a35661126798acf540ff128d1efdac018c0b3ed"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\household_coefficients.csv",
+      "sha256": "5097ba0de958f4d68fbedfb56de1febbf2867e844ccf4856be36c36546338429"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\baseline\\summary.csv",
+      "sha256": "f73ea17b1f1be8d59a45a58200434c101930bca30baefc5dcf6c16123956cb8d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\tou\\summary.csv",
+      "sha256": "c12cdc2429c6266e8c14cabd2d25d0eb2bd36a8ceebc0dfcccbcec43834861e4"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\mfg\\summary.csv",
+      "sha256": "7e5775c1e2c6551e3a863324aac7f2157190095b6d2ef4c3d84c296f7ca53441"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\vpp\\summary.csv",
+      "sha256": "f13f2855f4ef660bb41b9bb14da91df24e4812ef88c441a3a4ef888826a78b98"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner25pct\\summary.csv",
+      "sha256": "305d9621cdafeb941f3dbca2b7dbd43b303d0b67a46ef63b1933f24a17494f40"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner25pct\\certificate.json",
+      "sha256": "b2e6c40a38830f3fd4e89a8012d7a079ec3aefeb8da4d6051e9fba9819ceacfe"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\bmp\\summary.csv",
+      "sha256": "a6f2a917fc98065606e6b3342f948dae76b72ae3a53b81237a84b0f322df7078"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\households_production\\household_config.csv",
+      "sha256": "43cdc742e2f5cb6db25f1e5daf8ffa5f1ac67e469fc5b691f041124a9782530e"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\household_coefficients.csv",
+      "sha256": "00fa8ace76b6df3287fbc137561473f449bccfb546b977dfea093231d3a36b8c"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\baseline\\summary.csv",
+      "sha256": "f73ea17b1f1be8d59a45a58200434c101930bca30baefc5dcf6c16123956cb8d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\tou\\summary.csv",
+      "sha256": "30dff129c60f57d6b079d6cc602f00f15ec1794ed9d8b3e41e439883690e26a7"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\mfg\\summary.csv",
+      "sha256": "9828c9a1d9c0997a9b95c929c487a2aa3b7c8c5f79d5d1529a464445b6560b6b"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\vpp\\summary.csv",
+      "sha256": "a1769ede356d955c742b4b63f053ef73a6bad42135b1d3c0b43e371c28f50897"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner50pct\\summary.csv",
+      "sha256": "f4c2d20b7cce3cf440744bb32b6f4785ec4b04073c8394d3d86c1dbc9513da82"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner50pct\\certificate.json",
+      "sha256": "6715d60e8db22a3dae62035c5e9c422349cae3aafe6cd677eb6f799e5a300419"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\bmp\\summary.csv",
+      "sha256": "9d7ea22f1763aa290d667e5d4ed759bbd9d80230e1c8fb074cc70c327e027905"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\households_production\\household_config.csv",
+      "sha256": "1de4ca917b384cc58fbf21ec0339774f33cba3c9aec881d5a5de00d3109e0e0e"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\household_coefficients.csv",
+      "sha256": "2f227fdf37b44d49a32991c61f969a52ee88997418be93f2e336802f4926c219"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\baseline\\summary.csv",
+      "sha256": "f73ea17b1f1be8d59a45a58200434c101930bca30baefc5dcf6c16123956cb8d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\tou\\summary.csv",
+      "sha256": "9ff6a5c4021fe10b5a56729bdcb2a5ca5c51fc0857a9f9010bb45e8739ff738d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\mfg\\summary.csv",
+      "sha256": "a2d4b3dc12d22455f21729431b439d6525fb3e28b83a531afcc14ec887ef7c02"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\vpp\\summary.csv",
+      "sha256": "988750d90b68234f1dab06a69db95a80b01ec738482342f22385de44849111bc"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner75pct\\summary.csv",
+      "sha256": "343438561f7cabee8b78deb4cffcb91a48b8825f262b29ffe39010f4e64e252c"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner75pct\\certificate.json",
+      "sha256": "5f2c465e0ad4c760c375c57fba5725ad76849c6f02a4526be8271f56b7020456"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\bmp\\summary.csv",
+      "sha256": "16ac1476a865cac7fa58925f360887a89f533d6ada157dd3c51af5b6c3401d88"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\households_production\\household_config.csv",
+      "sha256": "40f570964b23a0e6cee9a87a8f8ca7caf2b912241ba7dc6e98168b57b911e0c0"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\household_coefficients.csv",
+      "sha256": "9015c1fe32a50d7dd8b10da9c2ed459d2c66b31f79c49fa679da1b47e7fb9f7c"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\baseline\\summary.csv",
+      "sha256": "f73ea17b1f1be8d59a45a58200434c101930bca30baefc5dcf6c16123956cb8d"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\tou\\summary.csv",
+      "sha256": "b7a2555bd5b95b2213ce58031a8f2c81295d6844bd49b50fb7797b225e240cd3"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\mfg\\summary.csv",
+      "sha256": "c0cafeb2983d01d5fdca6f2b1d6029309c51b85f4d0003a74959a19548fd82ca"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\vpp\\summary.csv",
+      "sha256": "da9c3b0cf594da765494f94f2a130c67f0fef69809fe9cbb9771397f2b356623"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner100pct\\summary.csv",
+      "sha256": "71b5028d193f7912836a8f14353d56a46075a56a05af042d29ceb49061a221a5"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner100pct\\certificate.json",
+      "sha256": "97e123012f95b6a615c650806d77d3cba206c7f8050e37434f101b8783c0479e"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\bmp\\summary.csv",
+      "sha256": "9a3dacfa9d8601db9653992d487d2e7f277084736712079b5d3e3e0b0f72422d"
+    }
+  ],
+  "builder_sha256": "20f056047608bb0864762ec44f94070fd4317b640cf5ba3990d672fb781f7f42",
+  "reference_pv_share": 0.0362836702330571,
+  "net_demand_grid": {
+    "rows": 3,
+    "columns": 2,
+    "reporting_intervals": 288,
+    "figure_size_inches": [
+      6.5,
+      7.7
+    ]
+  },
+  "maximum_energy_averaging_error_kwh": 2.6645352591003757e-15,
+  "cost_recovery_y_limits_percent": [
+    -15,
+    118
+  ],
+  "off_scale_tou": [
+    {
+      "battery_ownership_percent": 100,
+      "recovery_percent": -138.96644477869395
+    }
+  ],
+  "trajectory_sources": [
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\baseline\\trajectory.csv",
+      "sha256": "a25517c0e452fa00889da97fd29fde6cbf79b9ad5178c11380a8b5ca0aefec52"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\tou\\trajectory.csv",
+      "sha256": "5f0954459d8be9526e65b951b3ba79f3aaa8f4ea0947a3226954aec4e13b0078"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\tou\\trajectory.csv",
+      "sha256": "7cf97a4b62efa852f6224dedb0a88816fccd99fc586f2778031ce024c4a6b919"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\tou\\trajectory.csv",
+      "sha256": "77e126d2a4cac81f4b4fe0713f9a6bc87d654482777149266c9060440aeae071"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\tou\\trajectory.csv",
+      "sha256": "ee268b802119768277c30213f630aca23d83c7ed5cb099c0e5839316cb9c8647"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\tou\\trajectory.csv",
+      "sha256": "7504eb786bcd9f42539564a17c314a9f86078cb2ef5cb327545c2c04e0707951"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\mfg\\trajectory.csv",
+      "sha256": "ad6961f4fa017ae7bd212ee219bf2a5745c422c7e40b286cdbf49f5239a63bac"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\mfg\\trajectory.csv",
+      "sha256": "cd55659fded8be863374e896d7a5c3ba7e4dbcd179e0888f7a314317b8d31b8c"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\mfg\\trajectory.csv",
+      "sha256": "3d25583768726204b8fd7eccccd101ff0aa4b7917341e0bfcecb2da483d41758"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\mfg\\trajectory.csv",
+      "sha256": "be67eec371abe50ec395f253d82c9748a1a5580038152a6b1185df5accc013cb"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\mfg\\trajectory.csv",
+      "sha256": "8e892e630b476234f2fcd0720d7f5c68484ba18426c6c28b741aec3c841b13aa"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\vpp\\trajectory.csv",
+      "sha256": "9ebf76358941822ea28a9fd5e0436e514c0407313aacee546d36a5c5ec2ea30c"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\vpp\\trajectory.csv",
+      "sha256": "14f64f758eafa7997e5a73d425ff057cfd77b9d8764b00dde0a9f6481b205fea"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\vpp\\trajectory.csv",
+      "sha256": "b36dc8fcf7ea88039a32d04864e33008cfc466640592b13ef428c20d42a8b3f0"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\vpp\\trajectory.csv",
+      "sha256": "c90cac66c31801f8a0385d63015a9f06b66222e20bf58e9ceb30a21dbd2e0516"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\vpp\\trajectory.csv",
+      "sha256": "cc0e3b6b5344c5dfa91d6c91975a840485647a58d7d5d93da5af95bce5c33f76"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner10pct\\trajectory.csv",
+      "sha256": "ee5bcd0489a71901642606f2c202876a34310e77e1747d4e2d24189c07e23fe1"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner25pct\\trajectory.csv",
+      "sha256": "e0ab8dd38dbf76a578d4a2ae46b97c09d6fe797e85b9105fd145092bb663040e"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner50pct\\trajectory.csv",
+      "sha256": "72529b0fd16d71797a00b4f0b34616e5e619c56ca51353bc9c9cfe1dd0e6e7c4"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner75pct\\trajectory.csv",
+      "sha256": "1500056085a714885ef85d9ca399abb7929c5c98147d3bdd258d1d51c7c24237"
+    },
+    {
+      "path": "results\\simulations\\bess_common_cost_20261104\\pvowner100pct\\trajectory.csv",
+      "sha256": "c1aa123836fb79e977d56c7b138fce9f51f2040fda654c54327ca67e278ed6a5"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner10pct\\bmp\\trajectory.csv",
+      "sha256": "6ec12b1b3632d694f24db09c0d29445b486e60595f85a1d8a7ffab6404d2a14a"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner25pct\\bmp\\trajectory.csv",
+      "sha256": "32b6e05146b2e16ab72a989874f83b8820595b92236fcbef78beda82241320a1"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner50pct\\bmp\\trajectory.csv",
+      "sha256": "a97133d2089105ec52bdd18d9a40f6ad79fcf8acf4f3c36de621e84461aba105"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner75pct\\bmp\\trajectory.csv",
+      "sha256": "93cc80d7e6be347f8c694fe6be2c5d0dc6a044b3445f1c6e012464e8fcfb3202"
+    },
+    {
+      "path": "results\\simulations\\ons_regional_operator_entropy0125_20261103\\pvowner100pct\\bmp\\trajectory.csv",
+      "sha256": "27274ea6381fa94e829e41d4ebf3b0066f8c061adc8cfef211472469d3c7d28a"
+    }
+  ],
+  "outputs": {
+    "cost_recovery_detail.pdf": "a6a5459603ab4c4d02855063dc8527a8cfae76ae5feb5425301d9d4287bde95a",
+    "current_net_demand_2col.pdf": "a64423385c804ada2bdf693a48c1adf80f1b8c9280f04bd959bbde75d755d6ec"
+  }
+}

@@ -1,0 +1,254 @@
+% !TeX program = pdflatex
+\documentclass[final]{beamer}
+
+% ====================
+% Packages and theme
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[defaultsans,type1]{lato}
+\usepackage[nosfdefault,type1]{raleway}
+\renewcommand{\mddefault}{l}
+\renewcommand{\bfdefault}{m}
+\usepackage{amsmath,amssymb}
+\usepackage[size=custom,width=84.1,height=118.9,orientation=portrait,scale=1.4]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{msu}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{anyfontsize}
+\input{commands}
+
+% ====================
+% Layout
+% ====================
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\figcaption}[1]{\vspace{0.1em}{\centering\footnotesize #1\par}}
+\newenvironment{graycallout}[1]{%
+  \par\vspace{0.1em}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.3em,center]{block example title}%
+    \usebeamerfont{block title}#1%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\linewidth]{block example body}%
+  \begin{adjustwidth}{0.65em}{0.65em}%
+  \vspace{0.3em}%
+  \justifying
+}{%
+  \par\vspace{0.3em}%
+  \end{adjustwidth}%
+  \end{beamercolorbox}%
+  \par\vspace{0.1em}
+}
+
+% ====================
+% Title
+% ====================
+
+\title{\mbox{Ducking the Curve: A Mean Field Game Model for}\\
+\mbox{Battery Incentives in Brazil's Solar Transition}}
+
+\author[Wendell Oliveira, Yuri F. Saporito, Bernardo F. P. da Costa]{
+  \textbf{Wendell Oliveira}\textsuperscript{1},
+  Yuri F. Saporito\textsuperscript{1},
+  Bernardo F. P. da Costa\textsuperscript{1}
+}
+
+\institute[shortinst]{
+  \textsuperscript{1}FGV EMAp - Escola de Matematica Aplicada, Fundacao Getulio Vargas, Rio de Janeiro\\
+  \href{mailto:wendell.oliveira1108@gmail.com}{wendell.oliveira1108@gmail.com}
+}
+
+\footercontent{
+  FGV EMAp \hfill LAWOC 2026 \hfill
+  \href{mailto:wendell.oliveira1108@gmail.com}{wendell.oliveira1108@gmail.com}
+}
+
+\logoleft{\includegraphics[width=18cm]{logos/emap_logo_lawoc_2026_ap1white.png}}
+\logoright{\includegraphics[height=6cm]{logos/FGV.png}}
+
+% ====================
+% Poster
+% ====================
+
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% ====================
+% Left column
+% ====================
+
+\begin{column}{\colwidth}
+
+\begin{block}{Introduction}
+\textbf{The issue.} Brazil's growing distributed-solar fleet lowers midday net
+demand but deepens the duck curve, leaving a steep ramp to the evening peak.
+
+\textbf{The opportunity.} Batteries can shift energy across the day, but their
+grid-level value depends on placement and dispatch.
+
+We calibrate a model to the Brazilian duck curve and compare five scenarios
+that differ in battery placement, operation, and incentives:
+\begin{enumerate}
+  \item \textbf{ToU}: fixed time-of-use tariff.
+  \item \textbf{DDP}: dynamic decentralized pricing.
+  \item \textbf{VPP}: coordinated control of household batteries.
+  \item \textbf{BESS}: centrally operated grid-scale storage.
+  \item \textbf{BMP}: benchmark planner focused on duck-curve attenuation.
+\end{enumerate}
+\end{block}
+
+\begin{exampleblock}{Research Question}
+We study the effects of battery flexibility across these scenarios and at
+different levels of available flexibility.
+
+\textbf{Research question.} How much of the duck-curve attenuation achievable
+by coordinated flexibility can be recovered through decentralized
+household-battery incentives based on retail-tariff signals?
+\end{exampleblock}
+
+\begin{block}{Calibration}
+\begin{itemize}
+  \item We calibrate the daily demand profile, household demand distribution, solar generation profile, and aggregate PV generation using Brazilian data.
+  \item We represent households using four demand-coupled types: no PV, small PV, medium PV, and large PV.
+  \item Without joint demand--PV microdata, we impose a positive coupling between household demand and PV-system size.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.90\linewidth]{figures/calibration_solar_coupling.png}
+\end{center}
+\end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% ====================
+% Right column
+% ====================
+
+\begin{column}{\colwidth}
+
+\begin{block}{Main Results}
+We compare the aggregate grid effects of all five mechanisms at equal storage.
+In the main case, 25\% of PV owners have batteries.
+
+\begin{center}
+  \includegraphics[width=0.968\linewidth]{figures/all_mechanisms_grid_exchange_alpha2_pvowner25pct.png}
+\end{center}
+\begin{graycallout}{BMP attenuation recovered}
+{\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{0.86\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+  \textbf{ToU} & \textbf{DDP} & \textbf{VPP} & \textbf{BESS} \\
+  \textbf{18.4\%} & \textbf{36.7\%} & \textbf{58.2\%} & \textbf{51.9\%}
+\end{tabular*}\par}
+\smallskip
+{\small DDP doubles fixed-ToU recovery; VPP gives the strongest household
+response.}
+\end{graycallout}
+
+\textbf{Battery-penetration sweep: 10\% to 100\% of PV owners.}
+
+\begin{center}
+  \includegraphics[width=0.968\linewidth]{figures/fair_cost_vs_full_flex_duck_recovery_penetration_trajectories.png}
+\end{center}
+\figcaption{Coordination gains rise with penetration; 100\% ToU is
+counterproductive (off-scale below \(-10\%\)).}
+
+\vspace{1.8ex}
+
+\begin{graycallout}{Conclusion}
+{\small Battery adoption alone does not guarantee duck-curve mitigation. Under
+equal storage, DDP approximately doubles fixed-ToU recovery, while VPP yields
+the strongest grid response. Coordination becomes more valuable as penetration
+rises.}
+\end{graycallout}
+
+\end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{0.925\paperwidth}
+\begin{block}{Model and Coordination Mechanisms}
+\setlength{\abovedisplayskip}{0.18em}
+\setlength{\belowdisplayskip}{0.18em}
+\setlength{\jot}{0.18em}
+\vspace{0.3em}
+
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.485\linewidth}
+For household type \(k\), stochastic demand and battery state evolve as
+\[
+\begin{aligned}
+  \mathrm dD_t^k
+  &=a_L(t)D_t^k\,\mathrm dt+\sigma_DD_t^k\,\mathrm dW_t^k,
+  &\qquad \dot B_t^k&=P_ku_t^k,\\
+  0&\le B_t^k\le E_k,
+  &u_t^k&\in[-1,1].
+\end{aligned}
+\]
+Grid exchange and its population aggregate are
+\[
+  q_k(t)=D_t^k-G_k(t)+P_ku_t^k,
+  \qquad
+  Q(t)=\sum_k\pi_k\,\mathbb E[q_k(t)].
+\]
+Writing \(c_k(q,u)=\frac{\gamma_k}{2}q^2+\frac{\beta_k}{2}u^2+c_{\mathrm{bat}}P_k|u|\), the private
+objective (with $\gamma_k=\beta_k/P_k^2$ for battery owners) is
+\[
+  J_k^{\mathrm{priv}}(u_k;r)
+  =\mathbb E\!\int_0^T
+  \left[r(t)q_k(t)+c_k(q_k(t),u_k(t))\right]\mathrm dt .
+\]
+\end{column}
+
+\begin{column}{0.03\linewidth}
+\end{column}
+
+\begin{column}{0.485\linewidth}
+\textbf{DDP: private response and price consistency}
+\[
+\begin{aligned}
+  u_k^{\mathrm{DDP}}
+  &\in\arg\min_{u_k}J_k^{\mathrm{priv}}(u_k;r^{\mathrm{DDP}}),\\
+  r^{\mathrm{DDP}}(t)
+  &=r_0(t)+\xi Q(\mathbf u^{\mathrm{DDP}})(t).
+\end{aligned}
+\]
+
+\textbf{VPP: coordinated fleet optimization}
+\[
+  \mathbf u^{\mathrm{VPP}}
+  \in\arg\min_{\mathbf u}\int_0^T\!\left[
+    \bigl(r_0(t)+\xi Q(t)\bigr)Q(t)
+    +\sum_k\pi_k\,\mathbb E[c_k(q_k(t),u_k(t))]
+  \right]\mathrm dt .
+\]
+DDP takes the price as given; VPP internalizes aggregate exchange, with marginal
+signal \(\lambda^{\mathrm{VPP}}(t)=r_0(t)+2\xi Q(t)\).
+\end{column}
+\end{columns}
+\vspace{0.35em}
+
+\end{block}
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}

@@ -4,7 +4,7 @@ from campaign import *
 def full_price(values,edges):
     return core.average_saved(values,edges[:-1],np.linspace(0,24,1001))
 
-def export(folder,method,r,d,op,signal,E,P,certificate=None):
+def export(folder,method,r,d,op,signal,E,P,certificate=None,*,baseline=None):
     dest=folder/method;dest.mkdir(exist_ok=True)
     a=r['full'];n=len(a);dt=24/n;market=full_price(d['price'],op.edges);sig=full_price(signal,op.edges)
     # Generation is also supplied explicitly in national GW in dispatch.csv.
@@ -15,7 +15,9 @@ def export(folder,method,r,d,op,signal,E,P,certificate=None):
     savecsv(dest/'trajectory.csv',[dict(hour=t*dt,Q=a[t,0],B_start=a[t,1],B_end=a[t,2],power=a[t,3],
         absolute_power=a[t,4],market_price=market[t],signal=sig[t],local_penalty=a[t,5],hydro=h[t],thermal=thermal[t],
         wind=wind[t],solar=solar[t],curtailment=curtail[t]) for t in range(n)])
-    savecsv(dest/'dispatch.csv',[dict(hour=op.edges[t],national_grid_requirement_gw=op.op.household_load(r['q'],worker_baseline(folder)).sum(axis=0)[t],
+    base=worker_baseline(folder) if baseline is None else baseline
+    load=op.op.household_load(r['q'],base).sum(axis=0)
+    savecsv(dest/'dispatch.csv',[dict(hour=op.edges[t],national_grid_requirement_gw=load[t],
         price=d['price'][t],hydro_gw=d['hydro'][:,t].sum(),thermal_gw=d['thermal'][:,t].sum()+op.op.fixed[:,t].sum(),
         wind_gw=d['wind'][:,t].sum(),solar_gw=d['solar'][:,t].sum()) for t in range(op.n)])
     bill=float(dt*market@a[:,0]);assert abs(bill-d['bill'])<1e-9

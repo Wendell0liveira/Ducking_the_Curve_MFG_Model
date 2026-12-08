@@ -1,0 +1,6 @@
+# Numerical dependencies for Python 3.12
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+casadi==3.8.2
+clarabel==0.11.1

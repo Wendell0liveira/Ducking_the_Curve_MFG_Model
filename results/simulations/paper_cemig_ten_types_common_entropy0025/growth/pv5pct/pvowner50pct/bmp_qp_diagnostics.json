@@ -1,0 +1,14 @@
+{
+  "status": "Solved",
+  "iterations": 18,
+  "primal_residual": 2.3688264955272342e-14,
+  "dual_residual": 6.737496515127266e-15,
+  "physical_error": 1.1659336690561517e-13,
+  "unscaled_primal_dual_gap": 2.676796161172796e-12,
+  "objective": 0.26130352541631047,
+  "solver": "Clarabel",
+  "household_steps": 1000,
+  "reporting_steps": 288,
+  "metric_minutes": 5.0,
+  "note": "Same fixed-five-minute shape functional as reporting; 1000-step storage dynamics and individual throughput accounting."
+}

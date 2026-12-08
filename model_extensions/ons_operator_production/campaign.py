@@ -1,4 +1,6 @@
 """New regional-operator simulation campaign with fresh household certificates."""
+import os
+
 from smooth_dispatch import *
 import subprocess,csv,shutil,argparse
 import gzip
@@ -6,8 +8,7 @@ from settings import *
 HERE=Path(__file__).resolve().parent
 OUT=ROOT/'results/simulations'/EXPERIMENT
 OLD=ROOT/'results/simulations/operator_penetration_smoothing200_20261101'
-import os
-JULIA=os.environ.get("JULIA", shutil.which("julia") or "julia")
+JULIA = os.environ.get('JULIA', 'julia')
 
 def savecsv(path,rows):
     with path.open('w',newline='',encoding='utf-8') as f:
@@ -15,7 +16,13 @@ def savecsv(path,rows):
 
 class Worker:
     def __init__(self,folder,fraction,edges,nb=141,nd=141,nt=1001,
-                 pv_share=None,initial_distribution=None,exchange_scale=None):
+                 pv_share=None,initial_distribution=None,exchange_scale=None,save_type_results=True,
+                 exchange_power_cap_kw=None,exchange_reference_power_kw=None):
+        if exchange_power_cap_kw is not None and exchange_reference_power_kw is not None:
+            raise ValueError('Use either capped or common exchange normalization')
+        for value in (exchange_power_cap_kw,exchange_reference_power_kw):
+            if value is not None and (not np.isfinite(value) or value<=0):
+                raise ValueError('Exchange normalization power must be finite and positive')
         self.folder=folder;folder.mkdir(parents=True,exist_ok=True)
         self.counter=max([int(p.name.split('_')[-1].split('.')[0]) for p in folder.glob('request_*.csv*')]+[0])
         shutil.copyfile(initial_distribution or OLD/'inputs/initial_distributions.csv',folder/'initial_distributions.csv')
@@ -28,8 +35,26 @@ class Worker:
         if pv_share is not None:
             assert exchange_scale is not None
             args += [str(pv_share),str(exchange_scale)]
-        self.proc=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,bufsize=1)
-        self.wait('READY');self.baseline=np.loadtxt(folder/'baseline.csv',delimiter=',');self.config=np.loadtxt(folder/'household_config.csv',delimiter=',')
+        if not save_type_results:
+            assert pv_share is not None
+            args.append("skip_type_results")
+        env=os.environ.copy()
+        env["JULIA_LOAD_PATH"]=os.pathsep.join(("@", "@stdlib"))
+        for name,value in (("MFG_EXCHANGE_POWER_CAP_KW",exchange_power_cap_kw),
+                           ("MFG_EXCHANGE_REFERENCE_POWER_KW",exchange_reference_power_kw)):
+            if value is None:
+                env.pop(name,None)
+            else:
+                env[name]=str(value)
+        self.proc=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,
+                                   text=True,bufsize=1,env=env)
+        try:
+            self.wait('READY')
+            self.baseline=np.loadtxt(folder/'baseline.csv',delimiter=',')
+            self.config=np.loadtxt(folder/'household_config.csv',delimiter=',')
+        except BaseException:
+            self.close()
+            raise
     def wait(self,expected):
         while True:
             line=self.proc.stdout.readline()
@@ -45,12 +70,18 @@ class Worker:
         # Per-type exports are reproducible scratch; complete response columns,
         # prices and checks are retained losslessly for restart and replay.
         for path in self.folder.glob(f'type_{i}_*.csv'):
-            assert path.resolve().is_relative_to(self.folder.resolve());path.unlink()
+            if path.resolve().is_relative_to(self.folder.resolve()):
+                path.unlink()
         for name in ['request','response','full_response','checks']:
             path=self.folder/f'{name}_{i}.csv';packed=path.with_suffix('.csv.gz');raw=path.read_bytes()
             with gzip.open(packed,'wb',compresslevel=5) as f:f.write(raw)
             with gzip.open(packed,'rb') as f:assert f.read()==raw
-            path.unlink()
+            try:
+                path.unlink()
+            except PermissionError:
+                # A temporary Windows file lock may hold the redundant copy.
+                # The checked archive and unique response ID are already saved.
+                pass
         return result
     def close(self):
         if self.proc.poll() is None:
@@ -61,6 +92,10 @@ class Worker:
                 try:self.proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:self.proc.kill()
         self.log.close()
+    def release_policy(self):
+        self.proc.stdin.write("RELEASE\n")
+        self.proc.stdin.flush()
+        self.wait("RELEASED")
 
 def equilibrium(worker,op,method,folder,maxiter=100,initial_signal=None,relaxation=1.):
     folder.mkdir(parents=True,exist_ok=True)

@@ -311,33 +311,32 @@ function solve_HJB_type_given_price(
                     for i in 1:Nb_loc
                         expected_value[i,j]=.5*((1-wp)*V_read[i,jp]+wp*V_read[i,jp+1]+(1-wm)*V_read[i,jm]+wm*V_read[i,jm+1])
                     end
+                    for i in 1:Nb_loc
+                        u_best,val_best=segment_control_minimum(expected_value,j,bgrid[i],D,r,g_now,
+                            dt_loc,Pmax_loc,beta_loc,throughput_cost_loc,gamma_loc,Bmin_loc,Bmax_loc,
+                            db_loc,Nb_loc,control_sign_loc)
+                        V_write[i,j]=val_best
+                        uB_star[i,j,n]=u_best
+                    end
                 end
-            end
-
-            Threads.@threads for idx in 1:Nstates
-                i = ((idx - 1) % Nb_loc) + 1
-                j = div(idx - 1, Nb_loc) + 1
-
-                B = bgrid[i]
-                D = dgrid[j]
-                D_plus = D * exp(drift + shock)
-                D_minus = D * exp(drift - shock)
-
-                u_best, val_best = if control_solver==:segments
-                    segment_control_minimum(expected_value,j,B,D,r,g_now,dt_loc,Pmax_loc,beta_loc,
-                        throughput_cost_loc,gamma_loc,Bmin_loc,Bmax_loc,db_loc,Nb_loc,control_sign_loc)
-                else
-                    golden_search_sl_local_fast(
-                    V_read, B, D, D_plus, D_minus, r, g_now,
-                    max(u_min_loc_global, (Bmin_loc-B)/(dt_loc*Pmax_loc)),
-                    min(u_max_loc_global, (Bmax_loc-B)/(dt_loc*Pmax_loc)), golden_tol, golden_maxiter,
-                    dt_loc, control_sign_loc, Pmax_loc, beta_loc, throughput_cost_loc, gamma_loc,
-                    Bmin_loc, Bmax_loc, dmin_loc, dmax_loc, db_loc, dd_loc, Nb_loc, Nd_loc,
+            else
+                Threads.@threads for idx in 1:Nstates
+                    i = ((idx - 1) % Nb_loc) + 1
+                    j = div(idx - 1, Nb_loc) + 1
+                    B = bgrid[i]
+                    D = dgrid[j]
+                    D_plus = D * exp(drift + shock)
+                    D_minus = D * exp(drift - shock)
+                    u_best,val_best=golden_search_sl_local_fast(
+                        V_read, B, D, D_plus, D_minus, r, g_now,
+                        max(u_min_loc_global, (Bmin_loc-B)/(dt_loc*Pmax_loc)),
+                        min(u_max_loc_global, (Bmax_loc-B)/(dt_loc*Pmax_loc)), golden_tol, golden_maxiter,
+                        dt_loc, control_sign_loc, Pmax_loc, beta_loc, throughput_cost_loc, gamma_loc,
+                        Bmin_loc, Bmax_loc, dmin_loc, dmax_loc, db_loc, dd_loc, Nb_loc, Nd_loc,
                     )
+                    V_write[i,j]=val_best
+                    uB_star[i,j,n]=u_best
                 end
-
-                V_write[i, j] = val_best
-                uB_star[i, j, n] = u_best
             end
 
             V = V_write

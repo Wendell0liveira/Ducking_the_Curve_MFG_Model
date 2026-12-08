@@ -140,22 +140,36 @@ function physical_replay(cal,spec,sol,indices)
 end
 
 
-function production_response(cal,specs,price,op,folder,id;exchange_scale,Nb,Nd,Nt,report=false,cache=nothing)
+function exchange_ratio(spec,cap,reference)
+    !spec.has_battery && return M.HOUSEHOLD_EXCHANGE_PENALTY_RATIO
+    normalization = isnothing(reference) ? min(spec.Pmax,cap) : reference
+    return M.HOUSEHOLD_EXCHANGE_PENALTY_RATIO * (spec.Pmax/normalization)^2
+end
+
+function production_response(cal,specs,price,op,folder,id;exchange_scale,Nb,Nd,Nt,report=false,cache=nothing,
+                             save_types=true,fixed_baseline=nothing,baseline_mass_error=0.,
+                             exchange_power_cap=Inf,exchange_reference_power=nothing)
     Q=zeros(Nt);B=zeros(Nt);P=zeros(Nt);rate=zeros(Nt);throughput=zeros(Nt)
-    bellman_error=0.;mass_error=0.;soc_error=0.
+    bellman_error=0.;mass_error=baseline_mass_error;soc_error=0.
+    total_share=sum(x.share for x in specs)
     for spec in specs
+        fixed_baseline!==nothing && !spec.has_battery && continue
+        ratio=exchange_ratio(spec,exchange_power_cap,exchange_reference_power)
         sol=redirect_stdout(devnull) do
             M.solve_HJB_type_given_price(price,spec,cal;Nb=spec.has_battery ? Nb : 2,Nd,Nt,
-                price_grid=op.edges,price_mode=:intervals,battery_control_weight=0.,household_exchange_scale=exchange_scale)
+                price_grid=op.edges,price_mode=:intervals,battery_control_weight=0.,household_exchange_scale=exchange_scale,
+                exchange_penalty_ratio=ratio)
         end
         f=forward_bellman(cal,spec,sol;beta=0.,Nd,Nt)
-        weight=spec.share/sum(x.share for x in specs)
+        weight=spec.share/total_share
         Q.+=weight.*f.Qbar;B.+=weight.*f.Bbar;P.+=weight.*f.Pbar
         rate.+=weight.*f.local_rate;throughput.+=weight.*f.throughput
         bellman_error=max(bellman_error,f.bellman_error);mass_error=max(mass_error,f.mass_error);soc_error=max(soc_error,f.soc_error)
         base=joinpath(folder,"type_$(id)_$(spec.name)")
-        writedlm(base*".csv",hcat(f.Qbar[1:end-1],f.Bbar[1:end-1],f.Bbar[2:end],f.Pbar[1:end-1],f.local_rate[1:end-1],f.throughput[1:end-1]),',')
-        writedlm(base*"_config.csv",[spec.share spec.Pmax spec.Bmax f.local_cost],',')
+        if save_types || report
+            writedlm(base*".csv",hcat(f.Qbar[1:end-1],f.Bbar[1:end-1],f.Bbar[2:end],f.Pbar[1:end-1],f.local_rate[1:end-1],f.throughput[1:end-1]),',')
+            writedlm(base*"_config.csv",[spec.share spec.Pmax spec.Bmax f.local_cost],',')
+        end
         if report && spec.has_battery
             measured=measured_forward(cal,spec,sol)
             indices=matched_demand(cal,spec,sol.grid)
@@ -168,6 +182,9 @@ function production_response(cal,specs,price,op,folder,id;exchange_scale,Nb,Nd,N
                 household_control_weight=sol.household_control_weight)
         end
         sol=nothing;f=nothing;GC.gc()
+    end
+    if fixed_baseline!==nothing
+        Q.=fixed_baseline.+P
     end
     edges=collect(range(0.,24.;length=Nt));map=M.interval_coupling(edges,op.edges)
     return (operator_Q=map.average*Q[1:end-1],Qbar=Q,Bbar=B,Pbar=P,local_rate=rate,throughput,
@@ -200,14 +217,27 @@ function main()
     end
     edges=collect(range(0.,24.;length=nt));op=(edges=vec(readdlm(joinpath(folder,"operator_edges.csv"),',',Float64)),)
     mapping=M.interval_coupling(edges,op.edges)
-    baseline=zeros(nt)
+    baseline=zeros(nt);baseline_mass_error=0.
     for spec in specs_for(0.)
         sol=M.make_no_battery_solution(zeros(nt),spec;tgrid=edges)
-        baseline.+=spec.share.*forward_bellman(cal,spec,sol;beta=0.,Nd=nd,Nt=nt).Qbar
+        response=forward_bellman(cal,spec,sol;beta=0.,Nd=nd,Nt=nt)
+        baseline.+=spec.share.*response.Qbar
+        baseline_mass_error=max(baseline_mass_error,response.mass_error)
     end
     specs=specs_for(fraction);owner=sum((x.share for x in specs if x.has_battery);init=0.)
     E,P=M.total_battery_capacity_per_household(specs)
     exchange_scale=length(ARGS)>=7 ? parse(Float64,ARGS[7]) : .16/owner
+    exchange_power_cap=parse(Float64,get(ENV,"MFG_EXCHANGE_POWER_CAP_KW","Inf"))
+    @assert exchange_power_cap>0
+    reference=get(ENV,"MFG_EXCHANGE_REFERENCE_POWER_KW",nothing)
+    exchange_reference_power=isnothing(reference) ? nothing : parse(Float64,reference)
+    if !isnothing(exchange_reference_power)
+        @assert exchange_reference_power>0 && isfinite(exchange_reference_power)
+        writedlm(joinpath(folder,"exchange_weights.csv"),
+            [M.household_exchange_weight(x,exchange_scale;
+                exchange_penalty_ratio=exchange_ratio(x,exchange_power_cap,exchange_reference_power)) for x in specs],',')
+    end
+    save_types=length(ARGS)<8 || ARGS[8]!="skip_type_results"
     writedlm(joinpath(folder,"baseline.csv"),mapping.average*baseline[1:end-1],',')
     writedlm(joinpath(folder,"household_config.csv"),[E P owner exchange_scale],',')
     writedlm(joinpath(folder,"baseline_full.csv"),baseline,',')
@@ -216,6 +246,10 @@ function main()
     for line in eachline(stdin)
         strip(line)=="STOP" && break
         words=split(strip(line))
+        if words[1]=="RELEASE"
+            empty!(held);last_held=-1;GC.gc()
+            println("RELEASED");flush(stdout);continue
+        end
         if words[1]=="REWEIGHT"
             @assert isfile(joinpath(folder,"population.csv"))
             specs=specs_for(fraction)
@@ -247,7 +281,12 @@ function main()
             raw=central_forward(case,sol)
             r=merge(raw,(operator_Q=mapping.average*raw.Qbar[1:end-1],))
         else
-            r=production_response(cal,specs,price,op,folder,id;exchange_scale,Nb=nb,Nd=nd,Nt=nt,report,cache=hold ? held : nothing)
+            # Demand and PV are exogenous. The baseline run already includes
+            # every cohort's no-battery net demand regardless of price.
+            fixed_baseline=save_types || report ? nothing : baseline
+            r=production_response(cal,specs,price,op,folder,id;exchange_scale,Nb=nb,Nd=nd,Nt=nt,
+                report,cache=hold ? held : nothing,save_types,fixed_baseline,baseline_mass_error,
+                exchange_power_cap,exchange_reference_power)
             hold && (last_held=id)
         end
         @assert r.bellman_error<1e-8 && r.mass_error<1e-10 && r.soc_error<1e-10
@@ -267,4 +306,6 @@ function main()
         GC.gc()
     end
 end
-main()
+if abspath(PROGRAM_FILE) == @__FILE__
+    main()
+end

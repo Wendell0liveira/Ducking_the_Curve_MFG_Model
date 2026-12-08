@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+
+\secao{5}{É possível coordenar sem centralizar?}
+Uma usina virtual (\emph{virtual power plant}, VPP) coordena baterias de clientes por meio de um agregador, modelo já usado na Austrália. Outra possibilidade é focar em baterias de grande porte, na escala da rede (BESS), concentrando o armazenamento e a operação, como na Califórnia. O estudo pergunta até onde se pode chegar, considerando a mesma capacidade instalada, deixando cada morador operar sua bateria individualmente e mudando apenas o sinal de preço que ele vê. [1]
+
+Se muitas casas descarregam às 19h, parte da geração cara prevista para esse horário se torna dispensável. O custo de atender mais uma unidade de demanda cai, o que reduz o incentivo a descarregar justamente naquele instante. No modelo de jogos de campo médio (MFG), levamos essa reação em conta. No equilíbrio, as escolhas das famílias produzem a demanda que justifica o preço ao qual elas respondem. [1]
+
+{\centering\includegraphics[width=.94\linewidth]{figuras/precos-coordenacao.pdf}\par}
+\capfig{5}{Os postos fixos e o preço de equilíbrio ligado ao custo marginal do despacho, ambos simulados. [1]}
+
+\input{figuras/04-coordenacao-da-frota}
+\capfig{6}{Demanda líquida sob ToU e MFG, com bateria em todas as casas solares. [1]}
+
+Vemos que agora a descarga se espalha ao longo da noite. O preço de equilíbrio ainda transfere energia da tarde para o início da noite, mas a demanda agregada já não tem aqueles degraus tão marcados. Podemos também comparar o modelo MFG com a operação centralizada das baterias.
+
+{\centering\includegraphics[width=.94\linewidth]{figuras/demanda-mfg-vpp-bess.pdf}\par}
+\capfig{7}{Demanda líquida sob MFG, VPP e BESS, com a mesma capacidade e potência. A economia operacional no dia é de \economiaMFG{}, \economiaVPP{} e \economiaBESS{} centavos por domicílio da população simulada, respectivamente. [1]}
+
+O preço que antecipa a resposta das casas reduz a maior rampa em \textbf{\reducaoRampaMFG\%} frente aos postos fixos e recupera \textbf{\fracaoEconomiaBESS\% da economia do BESS}.

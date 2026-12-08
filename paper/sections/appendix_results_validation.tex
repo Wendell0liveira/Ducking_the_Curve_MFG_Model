@@ -1,15 +1,20 @@
 \section{Numerical Verification}
 \label{app:results-validation}
 
-Regional dispatch is feasible for all 104 baseline, ToU, MFG, VPP and BESS records on the original scenario grid.
-The largest MFG price residual is $8.41\times 10^{-7}$ R\$/kWh.
-The largest MFG, VPP and BESS gaps are $1.45\times 10^{-14}$,
-$9.95\times 10^{-9}$ and $9.65\times 10^{-9}$ R\$/household/day.
-We also solve the regional LP at each of the 25 method--ownership combinations on the reference-PV
-comparison grid. The largest absolute difference in physical dispatch cost
-is 0.00668\%, and the largest mean absolute price difference
-after the retail transformation is 0.011661 R\$/kWh.
-Table~\ref{tab:regularized-results} shows the full-ownership comparison.
+Regional dispatch is feasible for 206 of
+206 records on the scenario and dense ownership grids.
+The largest MFG price residual is $9.89\times10^{-7}$
+R\$/kWh. The largest MFG, VPP and BESS gaps are
+$1.09\times10^{-13}$, $9.60\times10^{-7}$
+and $8.21\times10^{-9}$ R\$/household/day, respectively.
+At each PV share, dispatch is evaluated at the fixed no-battery demand profile.
+The VPP response-gap tolerance
+is $10^{-6}$ R\$/household/day, as in the ten-type pilot.
+
+The regional LP checks 25 final net-demand
+profiles. The largest absolute physical cost difference is
+0.02095\%, and the largest mean absolute
+price difference is 0.021786 R\$/kWh.
 
 \input{tables/regularization_lp_comparison}
 
@@ -19,7 +24,7 @@ The legacy PV share is $p_0=0.03628367$, with zero legacy batteries.
 For each PV size $k$, the legacy mass $p_0\pi_k$ and its conditional demand
 law remain unchanged. New PV mass $(p-p_0)\pi_k$ is drawn from the original
 non-PV cohort. Iterative proportional fitting partitions that cohort into
-remaining non-PV households and the three new-PV sizes, using the reference
+remaining non-PV households and the ten new-PV sizes, using the reference
 demand/type association as its prior. The full population demand marginal
 is preserved to $10^{-13}$. Within each new-PV size, fractions $a$ and
 $1-a$ receive and do not receive batteries independently of demand.
@@ -27,25 +32,20 @@ Thus changing $a$ changes storage alone, while changing $p$ converts
 previously non-PV households without changing the legacy fleet or total
 demand. No battery is assigned to an existing PV household.
 
-All households use the fixed exchange coefficient
-$\chi=0.291648/(p_0\times0.25)=32.15198442$, and $\gamma_k=\chi/P_k^2$ for battery owners. This is the household preference at the 25\% reference ownership case, held constant instead of
-rescaled as batteries enter. Each battery retains $E_k=2K_k$ kWh and
-$P_k=K_k$ kW for PV capacity $K_k$ kWp. ToU keeps the same bill-matched
-tariff as the main comparison. MFG uses 1,000 household time intervals,
-$141\times141$ states and 288 regional dispatch intervals.
+Battery owners use the common reference coefficient
+$\gamma_{0.25}=0.470052$ for every new-PV size and attachment rate.
+It is calibrated at 25\% battery ownership among current PV owners. Each
+battery has $E_k=2K_k$ kWh and $P_k=K_k$ kW for PV capacity $K_k$ kWp.
+ToU uses the bill-matched tariff from the main comparison. MFG uses
+1,000 household time intervals, $141\times141$ states and 288 regional
+dispatch intervals.
 
 MFG equilibria are solved at attachment rates 0\%, 25\%, 50\%, 75\%,
 85\%, 90\% and 100\%, with additional solves refining each failing/passing
-bracket to at most one percentage point.
-The 26 positive-storage equilibria satisfy
-the numerical price residual and fresh-response tolerances. Regional
-balances, generation bounds, hourly ramps, flows, reservoir accounting
-and reserves are independently reconstructed. Storage and population
-balances are checked for both mechanisms.
+bracket to at most half a percentage point.
+All positive-storage MFG cases meet the price residual and fresh-response tolerances. Regional dispatch is feasible for 52 of 52 attachment records.
 
 At the fixed ToU tariff, cohort weights leave household schedules unchanged,
 so $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+
 a(Q^{\rm ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ exactly, and its score is quadratic
-in $a$. Independent solves at the seven policy shares verify this identity
-within $10^{-10}$ kW/household. We compute every passing interval of the
-quadratic and check ToU feasibility with independent LPs. Dispatch was feasible in 58 of 58 new method records.
+in $a$. We propagate the endpoint ToU policy and reweight its forward law. The saved trajectories satisfy this affine identity within $10^{-10}$ kW/household.

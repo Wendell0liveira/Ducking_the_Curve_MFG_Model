@@ -4,7 +4,7 @@ from reporting import average,terms
 import time
 
 
-def main():
+def main(*, price_transform=None, previous_study=None):
     parser=argparse.ArgumentParser();parser.add_argument('--partial',action='store_true');parser.add_argument('--wait',action='store_true');args=parser.parse_args()
     op=core.Operator(n=288,blocks=800,regional=True,ramp_mode='hourly_average')
     ref=np.loadtxt(OUT/'pvowner10pct/households_production/baseline.csv',delimiter=',')
@@ -73,6 +73,7 @@ def main():
                 assert min(extra.ravel())>-2e-7 and r['bellman_error']<1e-8 and r['mass_error']<1e-8
                 assert abs(r['local_penalty']-.024*sum(a['local_penalty']))<1e-8
                 r.update(operator_feasible=False,common_cost=None,physical_cost=None,pv_share=s,battery_ownership=p,
+                    optimizer_target_met=True,excluded_from_published_comparisons=False,
                     penetration_percent=p,minimum_control_load=float(min(a['Q'])),
                     export_energy_kwh=float(np.maximum(-q,0).sum()/12),**terms(q,base))
                 rows.append(r);infeasible.append(dict(pv_share=s,battery_ownership=p,method=method,certificate=certificate))
@@ -94,7 +95,8 @@ def main():
                 assert fresh['passed']
                 assert hashlib.sha256((dest/'trajectory.csv').read_bytes()).hexdigest()==fresh[method+'_trajectory_sha256']
                 reuse.append(dict(pv_share=s,battery_ownership=p,method=method,
-                    warm_start_source=str(source.relative_to(ROOT)),fresh_optimization=True))
+                    warm_start_source=str(source.relative_to(ROOT)),
+                    fresh_optimization='reused_from' not in fresh, certified_source=fresh.get('reused_from')))
                 if method=='bmp':
                     diagnostic=folder/'bmp_qp_diagnostics.json'
                     shutil.copyfile(diagnostic,dest/'bmp_qp_diagnostics.json')
@@ -120,6 +122,7 @@ def main():
                     else:
                         extra=json.loads((dest/'adoption_certificate.json').read_text())
                         assert extra['passed'] and all(v['passed'] for v in extra['probe_checks'])
+                        assert abs(extra['preference_scale']-config[3]) < 1e-12
                         derivative=json.loads((dest/'bill_derivative_check.json').read_text())
                         assert derivative['passed'] and derivative['solution_sha256']==hashlib.sha256((dest/'solution.npz').read_bytes()).hexdigest()
                 if not unconverged:certs.append(dict(pv_share=s,battery_ownership=p,method=method,certificate=certificate))
@@ -152,6 +155,7 @@ def main():
             if not args.partial and s==REFERENCE_SHARE and p in PCTS:
                 lp=op.solve(op.household_load(q,ref));op.check(lp)
                 price=loadcsv(dest/'dispatch.csv')['price'];exact=lp['price']*2.9606004068267104/1000
+                if price_transform is not None:exact=price_transform(exact)
                 lpchecks.append(dict(penetration=p,method=method,price_mae=float(np.mean(abs(price-exact))),
                     price_max_error=float(max(abs(price-exact))),smooth_physical_cost=r['physical_cost'],
                     lp_cost=float(lp['objective']/(op.cfg['households']/1e6)),
@@ -201,7 +205,8 @@ def main():
     validation.update(feasible_dispatch_records=len(rows)-len(infeasible),certified_infeasible_records=len(infeasible))
     validation.update(bmp_qp_checks=len(bmpchecks),
         max_bmp_qp_gap=max(abs(qp['unscaled_primal_dual_gap']) for qp in bmpchecks))
-    previous=json.loads((ROOT/'results/simulations/paper_q2_10pct_20261110/summary.json').read_text())
+    previous_root=previous_study or ROOT/'results/simulations/paper_q2_10pct_20261110'
+    previous=json.loads((previous_root/'summary.json').read_text())
     old={(r['pv_share'],r['battery_ownership'],r['method']):r for r in previous}
     changes=[]
     for r in rows:

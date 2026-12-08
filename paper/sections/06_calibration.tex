@@ -104,36 +104,15 @@ where \(\bar g(t)\) is the PVGIS Rio de Janeiro output curve for a 1 kWp
 system. The model-ready curve has daily integral \(3.996\) kWh per kWp and peak
 output \(0.584\) kW per kWp.
 
-The PV capacity marginal is calibrated from ANEEL residential MMGD data. The
-reference group is residential, physical-person ownership, and one credited
-consumer unit. Table~\ref{tab:pv-types} gives the four representative types: no solar,
-small, medium and large PV. The population shares sum to the residential PV
-adoption share \(3.63\%\), while the conditional PV-owner shares and
-representative capacities reproduce the ANEEL small/medium/large capacity
-reduction.
+We calibrate ten capacity bands from the ANEEL sample for residential
+systems with physical-person ownership and one credited consumer unit.
+Each band uses its installation share and mean capacity. The last band
+pools the upper tail above 15~kWp. A common scale factor of 1.00000743
+matches the original simulation mean of 6.220626~kWp per PV owner.
+All types use the same PVGIS curve, so this calibration preserves total
+solar generation at each time in every PV scenario.
 
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{lccc}
-\toprule
-Type & Population share & PV-owner share & Capacity \(K_j\) (kWp) \\
-\midrule
-No solar & \(96.3716\%\) & -- & \(0.000\) \\
-Small PV & \(1.2630\%\) & \(34.81\%\) & \(2.995\) \\
-Medium PV & \(1.4028\%\) & \(38.66\%\) & \(5.209\) \\
-Large PV & \(0.9626\%\) & \(26.53\%\) & \(11.928\) \\
-\bottomrule
-\end{tabular}
-\caption{Calibrated residential PV type distribution.}
-\label{tab:pv-types}
-\end{table}
-
-With the Rio de Janeiro
-PVGIS curve, the representative systems produce about \(12.0\), \(20.8\), and
-\(47.7\) kWh/day. After the coupling, the corresponding mean household demands
-are about \(10.5\), \(15.2\), and \(23.4\) kWh/day, so the generation-to-demand
-ratios are \(1.15\), \(1.39\), and \(2.07\). The large-PV type still exports material energy.
+\input{tables/ten_pv_types}
 
 \begin{figure}[H]
 \centering
@@ -145,9 +124,8 @@ in kW per installed kWp.}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\linewidth]{calibration_aneel_three_type.pdf}
-\caption{Three-type ANEEL capacity reduction used for the residential PV
-capacity marginal.}
+\includegraphics[width=0.82\linewidth]{calibration_aneel_ten_types.pdf}
+\caption{ANEEL installation shares and representative capacities for the ten PV bands.}
 \label{fig:calibration-aneel-types}
 \end{figure}
 
@@ -177,8 +155,7 @@ probabilities are
   \frac{1}{1+\sum_k w_kq_k(C)}.
 \]
 The weights \(w_j\) are solved so that integrating \(p_j(C)\) over the
-EPE-scaled demand distribution recovers the ANEEL owner shares for small,
-medium, and large PV systems.
+EPE-scaled demand distribution recovers the ANEEL installation shares across the ten capacity bands.
 
 The source calibration is performed in monthly energy because the EPE
 consumption data and the PVGIS energy yield are monthly quantities. For the
@@ -194,7 +171,7 @@ one-day model, we convert monthly household demand to its 30-day daily mean,
 \includegraphics[width=0.88\linewidth]{calibration_solar_coupling.pdf}
 \caption{Calibrated demand--PV coupling expressed in mean daily demand
 \(d=C/30\) (kWh/day). The type weights are fitted to the underlying monthly
-EPE-scaled household-demand data.}
+EPE-scaled household-demand data. Each curve gives the probability of assignment to the indicated PV size.}
 \label{fig:calibration-solar-coupling}
 \end{figure}
 
@@ -209,6 +186,12 @@ This yields \(18.66\) GW of modeled residential PV capacity and
 \(27.22\) TWh/year of residential PV generation, about \(15.4\%\) of EPE 2024
 residential demand.
 
+The conditional means anchor the clipped-lognormal initial laws on
+the numerical demand grid. Proportional fitting preserves the original
+population demand marginal and the ten PV band shares. At higher PV
+adoption, we fit the new population masses using the same ten-band prior.
+Battery ownership is independent of demand within each band.
+
 \subsection{PV-Adoption Exploration and the Residential Duck Curve}
 \label{subsec:calibration-pv-adoption-exploration}
 
@@ -216,8 +199,7 @@ As a calibration-adjacent exploration, we project the calibrated residential
 PV fleet to higher adoption levels while leaving the aggregate demand path
 unchanged. Figure~\ref{fig:pv-adoption-growth-monte-carlo-net-load} compares
 the current calibrated case with proportional increases in distributed PV
-output. Because the same Monte Carlo demand realization is used for every
-curve, the differences isolate the effect of additional PV adoption.
+output. Every curve uses the same expected demand, so the differences isolate the effect of added PV generation.
 
 \begin{figure}[H]
   \centering
@@ -226,7 +208,7 @@ curve, the differences isolate the effect of additional PV adoption.
   photovoltaic adoption stress tests. The current calibrated photovoltaic
   adoption share is \(3.63\%\). The dashed curves increase distributed
   photovoltaic output by \(10\%\), \(25\%\), \(50\%\), and \(100\%\), while
-  holding the Monte Carlo aggregate demand path fixed.}
+  holding expected aggregate demand fixed.}
   \label{fig:pv-adoption-growth-monte-carlo-net-load}
 \end{figure}
 
@@ -239,14 +221,6 @@ contribution negative around midday, and doubling current adoption produces a
 visibly deeper midday valley. The evening peak is almost unchanged in this
 no-battery exploration. This timing mismatch motivates the battery-control
 experiments reported in Section~\ref{sec:results}.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.96\linewidth]{simulations/pv_adoption_growth_mc_15_agents.png}
-  \caption{Monte Carlo grid-exchange trajectories for \(15\) households in
-  the PV-adoption exploration.}
-  \label{fig:pv-adoption-growth-monte-carlo-agents}
-\end{figure}
 
 \subsection{Calibrated Residential MMGD Net Load}
 \label{subsec:calibrated-net-load}
@@ -261,7 +235,7 @@ in aggregate units.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{calibration_residential_grid_gw.png}
+\includegraphics[width=0.9\linewidth]{calibration_residential_grid_gw.pdf}
 \caption{Calibrated residential demand, PV production, and net grid exchange
 converted to GW. The left panel uses all residential consumers; the right panel
 conditions on PV adopters.}
@@ -277,11 +251,19 @@ rooftop PV and no storage. Australian residential installations inform the
 sizes we assign to households that acquire a battery
 \citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 2~kWh of
 storage per kWp of rooftop PV and size the inverter to discharge a full
-battery in two hours. The medium PV system in Table~\ref{tab:pv-types},
-for example, receives a 10.4~kWh battery with a 5.2~kW power limit.
-We charge 0.003~R\$/kWh of battery throughput for wear and scale the
-household's quadratic exchange coefficient inversely with squared battery
-power, using the same coefficient across incentives at each ownership share.
+battery in two hours. The 4--5~kWp band in Table~\ref{tab:pv-types} receives a 9.631~kWh battery with a 4.815~kW power limit.
+We charge 0.003~R\$/kWh of battery throughput for wear. At each ownership
+rate $f$, all ten battery-owning types use the same coefficient
+\[
+ \gamma_f=\frac{\chi_f}{\sum_k\pi_kP_k^2}, \qquad
+ \chi_f=\frac{0.291648}{p_0 f} .
+\]
+Here $p_0$ is the current PV share and $\pi_k$ is type $k$'s share among
+PV owners. The denominator is the probability-weighted mean of squared
+battery power, equal to $(8.2705~\mathrm{kW})^2$. This preserves
+the fleet's average inverse quadratic curvature from the size-normalized
+calibration. We use the same coefficient for ToU, MFG and VPP at each
+ownership rate. Households without a battery have zero exchange penalty.
 
 \subsection{Time-of-Use Tariff}
 \label{subsec:tou-calibration}
@@ -307,7 +289,7 @@ reference MFG price range before repricing.
 \includegraphics[width=.84\linewidth]{calibration_tou_tariff.pdf}
 \caption{Fixed household tariff on the modeled day. The three rates preserve
 Cemig's price differences and give the same reference net bill as MFG
-(5.84~R\$ per household per day).}
+(5.8734~R\$ per household per day).}
 \label{fig:calibration-tou}
 \end{figure}
 

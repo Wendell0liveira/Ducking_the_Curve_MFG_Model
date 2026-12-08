@@ -1,0 +1,48 @@
+{
+  "source": "results\\simulations\\pv_adoption_growth\\pv_adoption_growth_monte_carlo_profiles.csv",
+  "source_sha256": "8f0b07a3e9f3739d6cc19c19ef2767af5689e22040a0778fb84f9740a8363a68",
+  "paper_figure": "paper/figures/simulations/pv_adoption_growth_monte_carlo_net_load.pdf",
+  "builder_sha256": "e1a226795456e44dfbd278df6631ea442c94647783ac8478072ecb1143cd2de6",
+  "curves_verified_unchanged": true,
+  "simulations_run": false,
+  "legend": "external, below plot, three columns",
+  "original_outer_dimensions_points": [
+    549.883,
+    313.503
+  ],
+  "fontsize": {
+    "axis_labels": 14,
+    "ticks": 13,
+    "legend": 13,
+    "title": 14
+  },
+  "xlim": [
+    0.0,
+    24.0
+  ],
+  "ylim": [
+    -0.12221364579298244,
+    0.49249953639139343
+  ],
+  "xticks": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24
+  ],
+  "yticks": [
+    -0.1,
+    0.0,
+    0.1,
+    0.20000000000000004,
+    0.30000000000000004,
+    0.4
+  ],
+  "outputs": {
+    "pv_adoption_readable.pdf": "7ba6a257648c2bcfddfcc6be3993d2d833aba226dc56f67fd7ee51eaf5806fd4",
+    "pv_adoption_readable.png": "1ac521dbb892a611a615860fdfd733552564c534925d7908018dcb531b5731ff"
+  }
+}

@@ -1,0 +1,36 @@
+% !TEX root = main.tex
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazil.ldf}{\usepackage[brazil]{babel}}{}
+\usepackage{lmodern,geometry,booktabs,array,tikz,fancyhdr,multicol,hyperref}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=21mm,headheight=15pt,headsep=12pt}
+\definecolor{teal}{HTML}{00675D}
+\definecolor{copper}{HTML}{A94824}
+\definecolor{steel}{HTML}{456C91}
+\definecolor{ink}{HTML}{192E32}
+\definecolor{slate}{HTML}{58696C}
+\definecolor{gridc}{HTML}{D6DEDC}
+\definecolor{sand}{HTML}{F8EEE3}
+\definecolor{mint}{HTML}{DFEFEB}
+\definecolor{paperwhite}{HTML}{F1F6F4}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Da geração à flexibilidade: os novos desafios da energia solar distribuída no Brasil},pdfauthor={Wendell Oliveira}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.7em}\linespread{1.07}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}Da geração à flexibilidade}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Coordenação de baterias residenciais}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Wendell Oliveira \enspace\textperiodcentered\enspace Novembro de 2026}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{abertura}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{encerramento}{%
+  \fancyfoot[L]{\sffamily\footnotesize\color{slate}Wendell Oliveira\enspace\textperiodcentered\enspace
+    \href{mailto:wendell.oliveira1108@gmail.com}{\color{slate}wendell.oliveira1108@gmail.com}}%
+}
+\newcommand{\din}{R\$\thinspace}
+\newcommand{\secao}[2]{\par\addvspace{1mm}{\small\sffamily\bfseries\color{teal}#1\hspace{.55em}\rule[.4ex]{13mm}{1pt}\par}\vspace{.4mm}{\LARGE\bfseries\color{ink}#2\par}\vspace{1mm}}
+\newcommand{\subt}[1]{\par\addvspace{2mm}{\large\sffamily\bfseries\color{teal}#1\par}}
+\newcommand{\capfig}[2]{\par{\small\color{slate}\textsf{\textbf{\color{teal}Figura #1}}\enspace #2\par}}
+\newcommand{\fonte}[2]{\par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\sffamily\bfseries\color{teal}[#1]}#2\par}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{paperwhite}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}

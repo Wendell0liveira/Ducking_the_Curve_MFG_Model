@@ -2,12 +2,14 @@
 from pv_growth import *
 import hashlib,gc
 
-def check_gradient(op,q,baseline,signal):
+def check_gradient(op,q,baseline,signal,*,epsilons=None):
     direction=.01*np.cos(np.arange(288)*.19)+.015*np.sin(np.arange(288)*.073)
     analytic=float(op.dt*signal@direction);checks=[]
     tolerance=max(5e-6,1e-3*abs(analytic))
-    for eps in [.02,.01,.005,.0025,.00125,.000625,.0003125,.00015625,
-                .000078125,.0000390625,.00001953125,.000009765625]:
+    if epsilons is None:
+        epsilons=[.02,.01,.005,.0025,.00125,.000625,.0003125,.00015625,
+                  .000078125,.0000390625,.00001953125,.000009765625]
+    for eps in epsilons:
         plus=op.solve(q+eps*direction,baseline)['bill']
         minus=op.solve(q-eps*direction,baseline)['bill']
         finite=(plus-minus)/(2*eps)

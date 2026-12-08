@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "epsilon": 0.00125,
+      "finite_difference": 0.03561626079751079,
+      "analytic": 0.03561625280071337,
+      "absolute_error": 7.996797418696744e-09
+    },
+    {
+      "epsilon": 0.000625,
+      "finite_difference": 0.03561625477956909,
+      "analytic": 0.03561625280071337,
+      "absolute_error": 1.9788557181765754e-09
+    },
+    {
+      "epsilon": 0.0003125,
+      "finite_difference": 0.035616253276771204,
+      "analytic": 0.03561625280071337,
+      "absolute_error": 4.760578320439635e-10
+    }
+  ],
+  "minimum_absolute_error": 4.760578320439635e-10
+}

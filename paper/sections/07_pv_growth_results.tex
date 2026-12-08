@@ -32,8 +32,8 @@ The no-deterioration threshold is
 
 Figure~\ref{fig:new-pv-attachment} follows fixed battery policies as total
 PV penetration grows. Each curve equips 0\%, 25\%, 50\%, 75\%, 85\%,
-90\% or 100\% of new PV systems. The vertical axis reports
-the percentage change in $D$ relative to today; negative values mean improvement.
+90\% or 100\% of new PV systems. The vertical axis reports $D$ directly.
+Scores below today's no-battery score of 0.463 indicate an improvement.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/07_new_pv_attachment.pdf}
@@ -45,22 +45,18 @@ solved cases. Connecting lines do not represent additional equilibria.}
 \label{fig:new-pv-attachment}
 \end{figure}
 
-At 5\% PV, the first tested MFG attachment rate that keeps the shape
-score at or below its reference value is 79\%. That rises to 85\% at 7.5\% PV and 91\% at
-10\% PV. In each case an attachment rate half a percentage point lower
-already misses the target. Under ToU, the minimum attachment rate rises
-from about 73.5\% at 5\% PV to 99.8\% at 7.5\% PV. At 10\% PV even
-equipping every new installation falls short.
+Table~\ref{tab:new-pv-threshold} gives the MFG threshold brackets and the
+lowest ToU shape score at each PV share. The bracket spans at most half a
+percentage point. At 5\% PV, ToU meets the target over 75.4--100.0\% attachment. At 7.5\% and 10\% PV, ToU exceeds the target at every attachment rate.
 
-Figure~\ref{fig:new-pv-profiles} compares the demand profiles at full
-attachment. At 10\% PV, ToU worsens the score by 29.4\%, and
-MFG improves the score by 9.2\%, relative to the current-PV no-storage
-reference. Under ToU the flatness term falls from 64.7\% to
-52.2\% of the reference score,
-while weighted ramping rises from 35.3\% to
-77.2\%.
-63.1\% of that ramping term
-occurs within ten minutes of a tariff change.
+\input{tables/new_pv_battery_threshold}
+
+Figure~\ref{fig:new-pv-profiles} compares demand at full attachment. At 10\% PV and full battery attachment, the shape score is
+0.425 under MFG and 0.736 under ToU,
+against 0.463 at current PV without batteries. Under ToU the flatness term changes from
+0.299 to 0.247, and the weighted
+ramping term changes from 0.164 to 0.489.
+75.0\% of that ramping term occurs within ten minutes of a tariff change.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/09_pv_net_demand_profiles.pdf}

@@ -1,2 +1,0 @@
-case,type,share,P,E,mixture_weight,bill,local_cost,private_cost,bellman_error,bellman_relative_error,bellman_weighted_error,evaluation_error,mass_error,soc_error,replay_soc_error,elapsed_seconds
-private_mfg,small_pv_battery,0.012630345608127177,2.9946,5.9892,1.0,-3.716239626119769,0.7584298134411712,-2.957809812678598,1.3877787807814457e-14,4.691913505840584e-15,1.752812562889502e-16,5.440092820663267e-15,6.661338147750939e-16,7.732703366514215e-14,4.440892098500626e-16,13.486999988555908

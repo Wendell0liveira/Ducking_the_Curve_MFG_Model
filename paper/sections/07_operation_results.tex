@@ -1,6 +1,6 @@
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
-Figure~\ref{fig:mfg-household-operation} follows one medium-PV household
+Figure~\ref{fig:mfg-household-operation} follows one 4.815-kWp PV household
 responding to the MFG equilibrium price. Here we are at the reference PV
 adoption rate of 3.63\%, and 25\% of PV owners have a battery. The household
 operates its battery as we would expect. During sunny hours the battery
@@ -10,7 +10,7 @@ energy and relies less on the grid.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
-\caption{Operation of a matched medium-PV household under MFG. From top:
+\caption{Operation of a matched 4.815-kWp PV household under MFG. From top:
 settlement price, grid exchange, physical battery power and stored energy.
 The demand path is selected so daily PV generation covers approximately
 90\% of consumption. Dashed grid exchange is the same demand and PV
@@ -27,7 +27,8 @@ tariff and a schedule assigned by the VPP.
 \includegraphics[width=\linewidth]{results_study/02_matched_household.pdf}
 \caption{Matched household operation across incentives: grid exchange,
 battery power and stored energy. All curves share demand and PV output
-and start with empty storage. MFG and VPP use their respective population
-solutions.}
+and start with empty storage. The right column compares the battery schedules
+over the shaded hours and marks the 18:00 start of peak ToU pricing. MFG and VPP use their
+respective population solutions.}
 \label{fig:matched-household-operation}
 \end{figure}

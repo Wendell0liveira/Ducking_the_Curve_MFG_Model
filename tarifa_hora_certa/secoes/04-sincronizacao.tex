@@ -1,0 +1,20 @@
+% !TEX root = ../main.tex
+
+\enlargethispage{4mm}\setlength{\parskip}{2pt}\secao{4}{Quando milhares de consumidores seguem\\o mesmo relógio}
+No artigo, um dos cenários estudados é a resposta das baterias a um preço inspirado na Tarifa Branca. Calibramos a demanda e a geração solar para o caso brasileiro, com painéis em 3,63\% dos domicílios em julho de 2025. Cada residência otimiza sua operação frente a postos fixos (ToU), com os horários do artigo e os diferenciais da Cemig. Variamos a adesão entre as casas com painéis. [1, 2, 9]
+
+{\centering\includegraphics[width=.86\linewidth]{figuras/demanda-agregada-cemig.pdf}\par}
+\capfig{2}{Demanda líquida sob postos fixos. As linhas verticais marcam as trocas de preço. Com adesão total, o pico cai \picoToUReducao\% frente ao dia sem baterias. [1]}
+
+Vemos que, quando a energia passa para uma faixa mais cara, muitas casas descarregam juntas. Quando o preço cai, elas reduzem a descarga ou voltam a carregar. Para uma adesão pequena, essa diferença é menor, mas piora quanto mais baterias operam no mesmo horário.
+
+{\centering\includegraphics[width=.86\linewidth]{figuras/rampas-e-adesao-cemig.pdf}\par}
+\capfig{3}{Maior rampa entre médias de cinco minutos. Ela passa de \rampaSemBateria{} para \rampaToU{} MW/min por 100 mil domicílios, cerca de \fatorRampaToU{} vezes o valor sem baterias. [1]}
+
+Podemos também olhar para o custo de operação. Entre as adesões simuladas, o menor custo ocorre com \adesaoMenorCustoToU\%. Com adesão total, o custo fica \economiaToUTotal\% abaixo do dia sem baterias. Olhamos também para a forma da curva, penalizando as rampas e os desvios em relação à média. Para uma adesão pequena, transferir energia da tarde para a noite melhora essa métrica. A partir de certo ponto, as rampas atrapalham. [1]
+
+{\centering\includegraphics[width=.86\linewidth]{figuras/custo-e-forma.pdf}\par}
+\capfig{4}{Custo de operação e forma da curva sob postos fixos. No painel da direita, o dia sem baterias vale 1. [1]}
+
+Podemos comparar esse incentivo ao SCEE inicial. Ele funcionou para o seu objetivo de motivar a adoção de painéis. Agora podemos discutir, de antemão, como lidar com a resposta agregada à Tarifa Hora Certa se os sistemas híbridos ganharem escala.
+\setlength{\parskip}{6pt plus 1pt minus 1pt}

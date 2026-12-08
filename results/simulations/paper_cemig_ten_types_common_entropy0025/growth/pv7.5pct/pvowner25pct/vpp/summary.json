@@ -1,0 +1,8 @@
+{
+  "converged": true,
+  "fresh_hjb_gap": 9.601350071135456e-07,
+  "gap_tolerance": 1e-06,
+  "fresh_bellman_error": 2.984279490192421e-13,
+  "fresh_mass_error": 4.873879078104437e-14,
+  "global_optimality_claim": false
+}

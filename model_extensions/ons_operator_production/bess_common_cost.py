@@ -122,7 +122,8 @@ def snapshot():
         z.write(ROOT/'exports/overleaf/main.tex','exports/overleaf/main.tex')
     print('PRESERVED pre-revision manuscript and non-BESS hashes',flush=True)
 
-def solve_case(pct,maxiter=65,solar=None,case_dir=None,lp_comparison=True):
+def solve_case(pct,maxiter=65,solar=None,case_dir=None,lp_comparison=True,report_price=None,*,
+               entropy=None,warm=None):
     if solar is None:
         source=OUT/f'pvowner{pct}pct';folder=REV/f'pvowner{pct}pct';operator_class=CostOperator
     else:
@@ -130,13 +131,16 @@ def solve_case(pct,maxiter=65,solar=None,case_dir=None,lp_comparison=True):
         class GrowthCostOperator(CostOperator,GrowthOperator):pass
         source=Path(case_dir) if case_dir else GROWTH/f'pv{solar:g}pct'/f'pvowner{pct}pct';folder=source/'bess';operator_class=GrowthCostOperator
     folder.mkdir(exist_ok=True)
-    if (folder/'certificate.json').exists():
+    if (folder/'certificate.json').exists() and (folder/'summary.csv').exists():
         assert json.loads((folder/'certificate.json').read_text())['passed'];return
     old={m:next(csv.DictReader((source/m/'summary.csv').open())) for m in ['mfg','vpp']}
     E=float(old['mfg']['capacity_kwh']);P=float(old['mfg']['power_kw'])
     baseline_full=np.genfromtxt(source/'baseline/trajectory.csv',delimiter=',',names=True)['Q']
     storage=Storage(E,P,baseline_full);baseline=average(baseline_full,np.arange(1000)*.024)
-    op=operator_class(n=288);op.centrality_tolerance=1e-4;op.retain_sensitivity=False
+    settings={} if entropy is None else dict(entropy=entropy)
+    op=operator_class(n=288,**settings);op.centrality_tolerance=1e-4;op.retain_sensitivity=False
+    if warm is not None:op.previous=warm
+    if entropy is not None:op.cache_path=folder/'dispatch_warm_cache.npz'
     op.absolute_curvature=solar is not None
     if solar is not None:op.centrality_tolerance=1e-6;op.balance_tolerance=1e-13
     if solar is not None:
@@ -213,18 +217,21 @@ def solve_case(pct,maxiter=65,solar=None,case_dir=None,lp_comparison=True):
     assert f<=min(float(old[m]['common_cost']) for m in ['mfg','vpp'])+1e-8
     # Copy schema of the legacy summary, changing only BESS fields.
     report=np.genfromtxt(source/'baseline/trajectory.csv',delimiter=',',names=True)
-    market=core.average_saved(d['price'],op.edges[:-1],np.linspace(0,24,1001))
+    price=d['price'] if report_price is None else report_price(d['price'])
+    market=core.average_saved(price,op.edges[:-1],np.linspace(0,24,1001))
     savecsv(folder/'trajectory.csv',[dict(hour=i*.024,Q=baseline_full[i]+power[i],B_start=0. if i==0 else B[i-1],B_end=B[i],power=power[i],absolute_power=abs(power[i]),market_price=market[i]) for i in range(1000)])
-    savecsv(folder/'dispatch.csv',[dict(hour=op.edges[i],price=d['price'][i],hydro_gw=d['hydro'][:,i].sum(),thermal_gw=d['thermal'][:,i].sum()+op.op.fixed[:,i].sum(),wind_gw=d['wind'][:,i].sum(),solar_gw=d['solar'][:,i].sum()) for i in range(288)])
-    np.savez_compressed(folder/'solution.npz',q=q,u=u,B=B,gradient=g,price=d['price'],hydro=d['hydro'],thermal=d['thermal'],wind=d['wind'],solar=d['solar'],flow=d['flow'],reservoir=d['reservoir'])
+    savecsv(folder/'dispatch.csv',[dict(hour=op.edges[i],price=price[i],hydro_gw=d['hydro'][:,i].sum(),thermal_gw=d['thermal'][:,i].sum()+op.op.fixed[:,i].sum(),wind_gw=d['wind'][:,i].sum(),solar_gw=d['solar'][:,i].sum()) for i in range(288)])
+    np.savez_compressed(folder/'solution.npz',q=q,u=u,B=B,gradient=g,price=price,hydro=d['hydro'],thermal=d['thermal'],wind=d['wind'],solar=d['solar'],flow=d['flow'],reservoir=d['reservoir'])
     summary=dict(penetration_percent=pct,method='bess',common_cost=f,physical_cost=d['physical_cost'],throughput_cost=.003*.024*np.sum(abs(power)),throughput_kwh=.024*np.sum(abs(power)),capacity_kwh=E,power_kw=P,peak_soc=float(max(B)),terminal_soc=float(B[-1]),linear_oracle_gap=max(0,gap),balance_error=d['balance_error'],operator_stationarity=d['stationarity'],reserve_margin_gw=d['reserve_margin_gw'],**terms(q,baseline))
     savecsv(folder/'summary.csv',[summary])
     if lp_comparison:
         lp=op.op.solve(op.op.household_load(q,baseline));op.op.check(lp)
         lpprice=lp['price']*op.scale/1000
-        lpcheck=dict(penetration=pct,method='bess',price_mae=float(np.mean(abs(d['price']-lpprice))),price_max_error=float(max(abs(d['price']-lpprice))),smooth_physical_cost=d['physical_cost'],lp_cost=float(lp['objective']/op.S),signed_cost_difference_pct=float(100*(d['physical_cost']/(lp['objective']/op.S)-1)))
+        if report_price is not None:lpprice=report_price(lpprice)
+        lpcheck=dict(penetration=pct,method='bess',price_mae=float(np.mean(abs(price-lpprice))),price_max_error=float(max(abs(price-lpprice))),smooth_physical_cost=d['physical_cost'],lp_cost=float(lp['objective']/op.S),signed_cost_difference_pct=float(100*(d['physical_cost']/(lp['objective']/op.S)-1)))
         (folder/'same_demand_lp.json').write_text(json.dumps(lpcheck,indent=2))
     cert=dict(passed=True,objective='same smooth-dispatch physical cost plus 0.003 R$/kWh throughput',global_optimality_claim=False,linear_oracle_gap=max(0,gap),derivative_fd=fd,derivative_analytic=analytic,derivative_absolute_error=derivative_error,derivative_checks=derivative_checks,storage_error=float(error),operator_balance=d['balance_error'],operator_stationarity=d['stationarity'],reserve_margin_gw=d['reserve_margin_gw'],initial_storage=0.,terminal_constraint='free in [0,E], zero terminal value',control_steps=1000,operator_steps=288,reporting_minutes=5,entropy=op.entropy,barrier=op.barrier,dominates_saved_mfg_vpp=True)
+    if report_price is not None:cert['report_price_transformed']=True
     (folder/'certificate.json').write_text(json.dumps(cert,indent=2))
     print('BESS CERTIFIED',pct,json.dumps(summary),flush=True)
 

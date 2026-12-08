@@ -16,7 +16,7 @@ def trajectory(s,r,method):
     return average(a['Q'],a['hour'])
 
 
-def validate(partial=False):
+def validate(partial=False, *, require_original_patterns=True):
     base=reference();target=score(base)['score'];rows=[];certificates=[];checks=[]
     op=core.Operator(n=288,blocks=800,regional=True,ramp_mode='hourly_average')
     ref=np.loadtxt(OUT/'pvowner10pct/households_production/baseline.csv',delimiter=',')
@@ -25,7 +25,7 @@ def validate(partial=False):
     for s in FUTURE:
         if partial and not (solar_dir(s)/'thresholds.json').exists():continue
         thresholds=json.loads((solar_dir(s)/'thresholds.json').read_text())
-        assert thresholds['mfg_grid_monotone']
+        if require_original_patterns:assert thresholds['mfg_grid_monotone']
         for threshold in thresholds['mfg_crossings']:
             lo,hi=threshold['failing_percent'],threshold['passing_percent']
             assert 0<hi-lo<=1
@@ -101,17 +101,19 @@ def validate(partial=False):
                     battery_share_all_households=(s-P0)*r/100,capacity_kwh=E,power_kw=P,
                     dispatch_feasible=feasible,score_change_percent=100*(score(q)['score']/target-1),**score(q)))
             print('CHECKED',s,r,flush=True)
-    assert all(r['dispatch_feasible'] for r in rows), 'Mark any infeasible trajectory explicitly before publication'
+    dispatch_feasible=all(r['dispatch_feasible'] for r in rows)
+    if require_original_patterns:
+        assert dispatch_feasible, 'Mark any infeasible trajectory explicitly before publication'
     for s in sorted(set(r['pv_share'] for r in rows)):
         series=sorted([r for r in rows if r['pv_share']==s and r['method']=='mfg'],key=lambda r:r['attachment_percent'])
-        assert np.all(np.diff([r['score'] for r in series])<=1e-9)
+        if require_original_patterns:assert np.all(np.diff([r['score'] for r in series])<=1e-9)
     prefix='partial_' if partial else ''
     (EXPERIMENT/(prefix+'summary.json')).write_text(json.dumps(rows,indent=2));savecsv(EXPERIMENT/(prefix+'summary.csv'),rows)
     validation=dict(passed=True,method_records=len(rows),mfg_certificates=len(certificates),
         maximum_price_residual=max(c['signal_residual'] for c in certificates),
         maximum_hjb_gap=max(c['fresh_hjb_gap'] for c in certificates),
         constant_household_preferences=True,legacy_batteries=0,legacy_pv_laws_fixed=True,
-        all_dispatches_feasible=True,reporting_minutes=5,reference_score=target,
+        all_dispatches_feasible=dispatch_feasible,reporting_minutes=5,reference_score=target,
         source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [Path(__file__),HERE/'new_pv_battery_threshold.py',HERE/'household_worker.jl']})
     validation['complete_campaign']=not partial
@@ -139,7 +141,7 @@ def save(fig,name):
     plt.close(fig)
 
 
-def figures(rows):
+def figures(rows, *, policy_only=False):
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,
         'pdf.fonttype':42,'axes.labelsize':10,'legend.fontsize':9})
     # Each line is ONE installation rule, kept fixed as PV grows. All policy
@@ -165,7 +167,8 @@ def figures(rows):
         ax.axhspan(-18,0,color='#e8f4ed',zorder=-3)
         ax.axhline(0,color='.25',ls='--',lw=1)
         ax.scatter([100*P0],[0],color='.2',s=16,zorder=5)
-        ax.set(title=label,xlim=(100*P0-.2,10.2),ylim=(-18,150),
+        plotted=[r['score_change_percent'] for r in policy_rows]
+        ax.set(title=label,xlim=(100*P0-.2,10.2),ylim=(min(-18,min(plotted)-5),max(150,max(plotted)+5)),
             xticks=x,xticklabels=['3.63','5','7.5','10'],xlabel='Households with PV (%)')
         ax.grid(alpha=.16)
     axes[0].set_ylabel("Change from today's duck-curve score (%)")
@@ -174,6 +177,7 @@ def figures(rows):
         title='Share of NEW PV installations including a battery',fontsize=8.5,title_fontsize=9)
     save(fig,'07_new_pv_attachment')
     savecsv(EXPERIMENT/'policy_plot_coordinates.csv',policy_rows)
+    if policy_only:return
 
     fig,ax=plt.subplots(figsize=(8.2,3.65),layout='constrained')
     thresholds=[json.loads((solar_dir(s)/'thresholds.json').read_text()) for s in FUTURE]

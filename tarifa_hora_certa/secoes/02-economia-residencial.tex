@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+
+\secao{2}{O incentivo econômico dentro de uma residência}
+Apresentamos aqui um dos perfis com um sistema solar pequeno. Consideramos uma residência com um sistema híbrido, operando sua bateria em resposta ao preço de equilíbrio do artigo. No dia simulado, essa casa consome 13,24 kWh e seus painéis de cerca de 3 kWp geram 11,97 kWh. A bateria de 6 kWh fica praticamente cheia à tarde e cobre quase todo o consumo do começo da noite. [1]
+
+\input{figuras/01-demanda-tarifa-e-bateria}
+\capfig{1}{Operação da mesma residência ao longo do dia. No painel do meio, valores positivos indicam compra da rede e valores negativos indicam injeção. [1]}
+
+\subt{Quanto a bateria economiza no dia?}
+Aqui comparamos o valor pago pelo consumo de energia, quanto essa residência economiza com o que é gerado nos painéis solares e quanto economiza a mais pela arbitragem da bateria, guardando energia para usar quando o preço sobe. Nos três casos, usamos o mesmo consumo e o mesmo preço da Figura 1.
+
+\input{figuras/conta-residencial}
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Instalação da residência} & \textbf{Saldo no dia (R\$)} & \textbf{Economia adicional (R\$)}\\\midrule
+\linhasConta
+\bottomrule\end{tabular*}\end{center}
+
+Em cada intervalo, multiplicamos a energia comprada pelo preço daquele momento e descontamos a energia injetada, valorizada ao mesmo preço. A soma dá o saldo do dia. A diferença entre a primeira e a segunda linha é a economia dos painéis. Da segunda para a terceira, a geração solar é a mesma e o ganho vem da operação da bateria. Calculamos as diferenças antes de arredondar os saldos para centavos. [1]

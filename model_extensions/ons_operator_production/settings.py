@@ -1,6 +1,7 @@
 """Single configuration for every current-paper method and ownership level."""
 import hashlib,json
 ENTROPY=.0125
+PAPER_ENTROPY=.025
 BARRIER=5e-9
 OPERATOR_STEPS=288
 HOUSEHOLD_STEPS=1000

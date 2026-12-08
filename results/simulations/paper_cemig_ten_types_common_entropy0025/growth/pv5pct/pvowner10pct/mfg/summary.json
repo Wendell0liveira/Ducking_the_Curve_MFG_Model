@@ -1,0 +1,8 @@
+{
+  "converged": true,
+  "iterations": 3,
+  "signal_residual": 5.528236671770159e-07,
+  "fresh_hjb_gap": 7.66451897185361e-16,
+  "worker_response_id": 3,
+  "algorithm": "Coupled secant iteration with original-price and fresh-response certification"
+}

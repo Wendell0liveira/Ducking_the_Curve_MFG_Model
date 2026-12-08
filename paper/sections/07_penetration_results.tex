@@ -6,9 +6,10 @@ Figure~\ref{fig:penetration-demand} now looks at aggregate net demand,
 the load the operator sees. Each panel gives one of the scenarios, and
 the curves follow the increase in battery ownership among PV households.
 Under ToU we see the shift of solar energy from midday into the evening,
-but many households begin discharging at the same tariff change. At full
-ownership the largest five-minute ramp is 1.240~kW per household per hour
-under ToU, almost eight times the 0.158 under MFG.
+but many households begin discharging at the same tariff change. The largest five-minute net-demand ramp at full ownership is
+1.323~kW per household per hour under ToU and
+0.156 under MFG.
+
 Figure~\ref{fig:household-synchronization} shows how those switches
 coincide across households.
 
@@ -33,26 +34,28 @@ the batteries operate. Dashed curves give the no-battery reference.}
 \end{figure}
 
 Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
-with the shape recovery in equation~\eqref{eq:results-shape-recovery}.
-Points farther left mean lower operating cost. Points higher up recover more
-of the benchmark improvement.
+with the shape score in equation~\eqref{eq:results-shape-score}.
+Points farther left cost less to operate. Points lower down have a smoother
+net-load shape.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
-\caption{Daily operating cost and duck-curve recovery as battery ownership
-rises from 5\% to 100\% of PV owners. Panel (b) enlarges the range above
-$-15\%$ recovery.}
+\caption{Daily operating cost and duck-curve shape score $S$ as battery
+ownership rises from 5\% to 100\% of PV owners. The dashed line is the
+no-battery score. Panel (b) enlarges the region near and below that score.}
 \label{fig:penetration-cost-recovery}
 \end{figure}
 
-At full ownership, MFG recovers 71.3\% of the benchmark shape improvement
-at a daily cost of 3.1970~R\$ per household. That captures 92.6\% of the
-operating-cost saving achieved by BESS. VPP gives the greatest shape
-improvement (83.1\%), and BESS has the lowest operating cost (3.1944~R\$).
+At full ownership, the shape score of 0.463 without
+batteries falls to 0.207 under MFG and 0.149
+under VPP. MFG costs 3.1970~R\$ per household per day.
+The corresponding BESS cost is 3.1949~R\$.
+At current PV adoption and full battery uptake, MFG achieves 81.5\%
+of VPP's duck-curve improvement and 93.9\% of BESS operating cost
+savings. The largest five-minute ramp is 88.2\% smaller under
+MFG than under the fixed tariff.
 
-Under ToU we can see how cost and shape recovery come apart as more
-households install batteries. At first the recovery rises, reaching
-32.7\% when 45\% of PV owners have batteries. After that, operating cost
-keeps falling, but more batteries switch together and the ramps get larger. By 75\% ownership, the load shape is worse
-than it was without batteries. At full ownership, ToU still saves 0.86\%
-in operating cost relative to no storage.
+
+The lowest ToU shape score on the ownership grid is 0.362,
+at 40\% ownership. At full ownership, ToU has
+a shape score of 1.162. It costs 3.2038~R\$ per household per day.

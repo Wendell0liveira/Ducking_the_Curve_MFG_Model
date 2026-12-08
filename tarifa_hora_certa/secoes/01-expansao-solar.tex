@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+
+{\small\sffamily\bfseries\color{teal}NOTA TÉCNICA \hfill 30 DE NOVEMBRO DE 2026\par}
+{\color{teal}\rule{\linewidth}{1pt}\par}
+\vspace{4pt}
+{\raggedright\fontsize{26}{30}\selectfont\bfseries Da geração à flexibilidade:\\os novos desafios da energia solar\\distribuída no Brasil\par}
+\vspace{4pt}
+{\sffamily Wendell Oliveira \enspace{\color{slate}\textperiodcentered\enspace FGV, Escola de Matemática Aplicada}\par}
+\vspace{10pt}
+{\large O programa Tarifa Hora Certa tem o potencial de aliviar o pico de demanda no começo da noite. Porém, se milhares de baterias encerrarem sua descarga no mesmo minuto, a rede terá de repor toda essa potência de uma vez. Qual sinal de preço deve ser dado às famílias, considerando a tendência de os sistemas híbridos ganharem escala?\par}
+\vspace{7pt}
+\secao{1}{O que muda com a expansão solar}
+A instalação de painéis solares ficou atraente por duas razões. A queda no preço dos equipamentos barateou o investimento inicial e motivou a instalação. Além disso, o Sistema de Compensação de Energia Elétrica (SCEE) permitiu utilizar os créditos do excedente injetado durante o dia para abater o consumo posterior. Da perspectiva da família, a rede funcionava como uma “bateria virtual”. Abrir mão desses créditos para armazenar energia trazia pouco ganho adicional, por isso o investimento em flexibilidade residencial demorou a despontar. [3, 4, 6]
+
+Ao meio-dia, a geração dos telhados reduz a demanda líquida atendida pela rede. Ao entardecer, a geração solar cai e o consumo aumenta. Esse vale seguido de uma subida rápida forma a \emph{curva do pato}. Isso traz dificuldades para o operador, que precisa ter geração disponível para acompanhar a subida. Às vezes, isso envolve usar térmicas mais caras ou ter as hidrelétricas operando mais cedo, com margem para aumentar a geração. Outro problema é o \emph{curtailment}, a redução deliberada da geração renovável que estaria disponível. Ele pode decorrer de excesso de oferta, limites de transmissão ou requisitos de segurança. A geração dos telhados pode acentuar esse excedente durante o dia. [5, 6]
+
+Com o objetivo de mitigar esses problemas, a proposta técnica da ANEEL é ampliar a Tarifa Branca, um programa em que o preço da energia varia ao longo do dia. A ideia é passar da adesão voluntária à inclusão automática dos consumidores de maior consumo na baixa tensão. Com a energia mais barata nas horas de sol e mais cara nas de maior demanda, o incentivo é deslocar o consumo para esse vale. Essa diferença também pode motivar a instalação de baterias. Em um artigo do Portal Solar, o setor já aponta como oportunidade os sistemas híbridos, que combinam painéis e baterias. [8, 14]
+
+Em \emph{Quando cresce a orquestra}, a EPE comenta as experiências internacionais e propõe incorporar a coordenação à medida que os recursos distribuídos crescem. Os sinais de preço aparecem entre os instrumentos. O trabalho \emph{Ducking the Curve} vai por essa linha. Usando um modelo de jogos de campo médio e controle estocástico, estudamos a resposta dos consumidores e a operação das baterias sob diferentes incentivos, buscando contribuir para essa discussão. [1, 6]

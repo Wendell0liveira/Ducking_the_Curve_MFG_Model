@@ -1,0 +1,33 @@
+quantity,value,use_in_model
+EPE residential consumers 2024,82681823,denominator for adoption
+EPE residential consumers 2025,84518613,robustness denominator
+EPE residential consumption 2025 TWh/year,179.65,national residential demand scale
+EPE estimated residential consumption 2024 TWh/year,176.6470009832842,baseline demand scale
+PPH mean monthly kWh before EPE scaling,160.42634434848347,internal PPH mean
+EPE mean monthly kWh 2024,178.03893142600012,rescaled model mean
+EPE/PPH demand scale factor,1.1097861273910101,multiplies L0 level
+ANEEL total MMGD systems Jul/2025,3770000.0,national MMGD system count
+ANEEL total MMGD capacity Jul/2025 GW,42.28,national MMGD capacity
+ANEEL residential MMGD systems Jul/2025,3000000.0,residential PV prosumer count
+residential PV adoption share 2024 denominator,0.03628367023305715,PV prosumers / 2024 residential consumers
+residential PV adoption share 2025 denominator,0.03549513998768532,PV prosumers / 2025 residential consumers
+ANEEL capacity distribution reference group,residential_pf_one_credit_unit,capacity marginal for self-consumption proxy
+ANEEL capacity reference systems,2792921.0,systems in capacity distribution reference
+ANEEL capacity reference mean kW,6.220580116659226,mean of capacity distribution reference
+modeled PV-adopter mean capacity kWp,6.2205801166511145,check against ANEEL bin-mean approximation
+modeled residential PV capacity GW,18.66174034995334,adoption count times modeled mean capacity
+modeled residential PV generation TWh/year,27.22072380719265,PVGIS generation times modeled capacity
+modeled residential PV share of EPE 2024 demand,0.1540967220256884,annual energy impact
+PV-adopter mean monthly demand kWh after coupling,472.41380082535574,diagnostic for self-consumption placement
+PV-adopter mean monthly PV generation kWh,756.1312168664625,diagnostic for self-consumption placement
+PV-adopter generation/demand ratio,1.600569702971046,residual annual-energy mismatch
+ONS minimum SIN net load 2024 GW,41.412,duck-curve reference
+ONS MMGD at minimum load 2024 GW,17.454,instantaneous MMGD contribution
+ONS MMGD share of gross load at minimum,0.29650392416675164,MMGD/(net load + MMGD)
+ONS estimated MMGD at noon 2024 GW,18.35,noon MMGD check
+ONS projected MMGD noon 2029 GW,37.0,future scenario
+ONS projected MMGD capacity 2029 GW,50.0,future scenario
+PDE 2034 MMGD capacity reference GW,58.8,longer-term reference
+PDE 2034 MMGD capacity upper GW,70.5,longer-term high scenario
+max density reconstruction error,8.881784197001252e-16,numerical check
+capacity/adoption note,Adoption count keeps the notebook's July/2025 residential MMGD anchor; capacity shape uses the local ANEEL 06/2026 self-consumption subset.,snapshot and interpretation note

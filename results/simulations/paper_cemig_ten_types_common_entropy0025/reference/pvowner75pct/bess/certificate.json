@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "objective": "same smooth-dispatch physical cost plus 0.003 R$/kWh throughput",
+  "global_optimality_claim": false,
+  "linear_oracle_gap": 5.6621691155167575e-09,
+  "derivative_fd": -0.0005708465209863789,
+  "derivative_analytic": -0.0005708465163727361,
+  "derivative_absolute_error": 4.6136428011323005e-12,
+  "derivative_checks": [
+    {
+      "epsilon": 0.005,
+      "finite_difference": -0.0005708464237752509,
+      "analytic": -0.0005708465163727361,
+      "error": 9.25974852350464e-11
+    },
+    {
+      "epsilon": 0.0025,
+      "finite_difference": -0.0005708464982490113,
+      "analytic": -0.0005708465163727361,
+      "error": 1.8123724743190905e-11
+    },
+    {
+      "epsilon": 0.00125,
+      "finite_difference": -0.0005708465209863789,
+      "analytic": -0.0005708465163727361,
+      "error": 4.6136428011323005e-12
+    }
+  ],
+  "storage_error": 4.385380947269368e-15,
+  "operator_balance": 9.43689570931383e-16,
+  "operator_stationarity": 9.227331398964367e-11,
+  "reserve_margin_gw": 1.8587961327855105,
+  "initial_storage": 0.0,
+  "terminal_constraint": "free in [0,E], zero terminal value",
+  "control_steps": 1000,
+  "operator_steps": 288,
+  "reporting_minutes": 5,
+  "entropy": 0.025,
+  "barrier": 5e-09,
+  "dominates_saved_mfg_vpp": true,
+  "report_price_transformed": true
+}

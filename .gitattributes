@@ -1,2 +1,12 @@
-# Preserve the exact bytes recorded by the release checksums.
-* -text
+*.jl text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.ipynb text eol=lf
+
+# Keep generated binary figures out of text diffs.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary

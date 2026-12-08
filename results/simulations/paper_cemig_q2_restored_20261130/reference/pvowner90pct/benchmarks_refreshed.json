@@ -1,6 +1,0 @@
-{
-  "passed": true,
-  "bess_trajectory_sha256": "ae1e2a0ca1bdabd9137e5f09d51b905a06c2b9227a3979094e40c89832801a94",
-  "bmp_trajectory_sha256": "7ce599af3cc8126ff35f4382675979c35fbfa34f7cd8e1415087a78b3f19259a",
-  "reused_from": "results\\simulations\\paper_cemig_price_20261129\\reference\\pvowner90pct"
-}

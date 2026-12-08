@@ -1,0 +1,28 @@
+{
+  "systems": 2792921,
+  "pv_share": 0.0362836702330571,
+  "mean_kwp_per_owner": 6.220626339999999,
+  "capacity_rounding_factor": 1.0000074307122337,
+  "prior_kwp_per_household": 0.2257071547636289,
+  "ten_kwp_per_household": 0.2257071547636289,
+  "max_demand_marginal_error": 1.2691670631115315e-15,
+  "max_type_probability_error": 1.7985612998927536e-14,
+  "kernel_bandwidth": 0.25,
+  "household_exchange": {
+    "model": "common",
+    "reference_power_kw": 8.270486338148302,
+    "exchange_numerator": 0.291648,
+    "reference_pv_share": 0.0362836702330571,
+    "new_pv_attachment_gamma": 0.47005176262471127,
+    "inactive_gamma": 0.0,
+    "anchor_gammas": {
+      "10": 1.1751294065617781,
+      "25": 0.47005176262471127,
+      "50": 0.23502588131235563,
+      "75": 0.1566839208749038,
+      "90": 0.13056993406241985,
+      "95": 0.12369783226966086,
+      "100": 0.11751294065617782
+    }
+  }
+}

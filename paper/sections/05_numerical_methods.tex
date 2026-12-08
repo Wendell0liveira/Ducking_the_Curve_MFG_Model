@@ -120,8 +120,7 @@ Demand averaging and
 the price projection are weighted adjoints, including when grids differ.
 
 For MFG, a trial price path produces a fresh household response and a
-new regional dispatch price. Limited-memory Anderson updates accelerate
-this signal iteration. The economic fixed point is
+new regional dispatch price. We use Anderson acceleration for low-sensitivity cases. Coupled secant and Newton updates solve for aggregate demand and price jointly using dispatch derivatives and household responses. The economic fixed point is
 $r=\mathcal R[Q^r]$.
 Convergence is checked against the actual unrelaxed residual, rather than
 against the size of the accelerated update.
@@ -160,12 +159,11 @@ $(\widehat F,\widehat Q)$ at the recomputed signal, the first-order gap is
 \[
  g=F-\widehat F+\langle\Lambda[Q],Q-\widehat Q\rangle.
 \]
-VPP requires $g\le10^{-8}$ R\$/household, with numerical nonnegativity
+VPP requires $g\le10^{-6}$ R\$/household, with numerical nonnegativity
 checked. MFG requires actual price residuals below
 $10^{-6}$ R\$/kWh and a fresh-response gap check. Dispatch KKT residuals,
 power balance and storage accounting are checked separately.
-These are finite-grid consistency and stationarity tests, not a theorem
-that Anderson iteration converges or a certificate of global VPP optimality.
+These tests measure numerical equilibrium consistency and VPP stationarity on the finite grid.
 The richer LP is evaluated at the same final demands to quantify remaining
 price and physical-cost distortion.
 

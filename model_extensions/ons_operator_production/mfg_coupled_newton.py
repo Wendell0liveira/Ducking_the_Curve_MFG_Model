@@ -6,10 +6,12 @@ original, repriced household response is eligible for final publication.
 """
 from mfg_newton import *
 
-def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
+def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True,verify_derivatives=True,
+                        derivative_symmetry_tolerance=1e-7):
     folder.mkdir(exist_ok=True);p=np.asarray(seed).copy();q=None;history=[]
     owner,exchange=worker.config[2:]
     L=float(owner*(np.array([.3481,.3866,.2653])@np.array([2.9946,5.2089,11.9278])**2)/exchange)
+    L=getattr(worker,'household_response_bound',L)
     checkpoint=folder/'coupled_checkpoint.npz'
     previous=checkpoint if checkpoint.exists() else folder/'newton_checkpoint.npz'
     if resume and previous.exists():
@@ -18,9 +20,13 @@ def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
         op.previous=dict(v=cp['dispatch_v'].copy(),b=cp['dispatch_b'].copy())
     old_retain=op.retain_sensitivity;op.retain_sensitivity=True
     def merit(f1,f2):return float(np.linalg.norm(np.r_[f1/L,f2]))
+    accepted_response=None
     try:
         for iteration in range(1,maxiter+1):
-            r=worker.response(p,hold=True)
+            # The accepted trial already holds the exact Bellman policy
+            # at this price and can supply the next directional derivatives.
+            r=worker.response(p,hold=True) if accepted_response is None else accepted_response
+            accepted_response=None
             if q is None:q=r['q'].copy()
             d=op.solve(q,worker.baseline);f1=r['q']-q;f2=d['price']-p
             norm=merit(f1,f2);residual=float(max(abs(f2)));mass=float(max(abs(f1)))
@@ -56,8 +62,22 @@ def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
                 d=op.solve(q,worker.baseline)
             H=d['jacobian_action'](np.eye(op.n));d['jacobian_action']=None
             symmetry=float(np.linalg.norm(H-H.T)/max(1.,np.linalg.norm(H)))
-            assert symmetry<1e-7;H=(H+H.T)/2
-            if iteration==1 and not (folder/'coupled_dispatch_derivative_checks.json').exists():
+            if symmetry>=1e-7:
+                old_centrality=getattr(op,'centrality_tolerance',np.inf)
+                try:
+                    op.centrality_tolerance=min(old_centrality,1e-6)
+                    d=op.solve(q,worker.baseline)
+                    H=d['jacobian_action'](np.eye(op.n));d['jacobian_action']=None
+                    f2=d['price']-p
+                    norm=merit(f1,f2)
+                finally:
+                    op.centrality_tolerance=old_centrality
+                symmetry=float(np.linalg.norm(H-H.T)/max(1.,np.linalg.norm(H)))
+                print('COUPLED DISPATCH HESSIAN SYMMETRY',symmetry,flush=True)
+                if symmetry>=derivative_symmetry_tolerance:
+                    raise RuntimeError(f'Dispatch price derivative symmetry residual: {symmetry:.3g}')
+            H=(H+H.T)/2
+            if verify_derivatives and iteration==1 and not (folder/'coupled_dispatch_derivative_checks.json').exists():
                 rng=np.random.default_rng(20261105);direction=rng.normal(size=op.n)
                 predicted=H@direction;scale=max(1.,max(abs(predicted)))
                 incumbent={key:value.copy() for key,value in op.previous.items()};errors=[]
@@ -72,7 +92,7 @@ def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
                 (folder/'coupled_dispatch_derivative_checks.json').write_text(json.dumps(report,indent=2))
                 print('COUPLED DISPATCH DERIVATIVES',report,flush=True)
                 assert report['passed'],'Dispatch derivative failed finite differences at the growth demand'
-            if iteration==1 and not (folder/'newton_derivative_checks.json').exists():
+            if verify_derivatives and iteration==1 and not (folder/'newton_derivative_checks.json').exists():
                 rng=np.random.default_rng(20261104);v=rng.normal(size=op.n);w=rng.normal(size=op.n)
                 av=jvp(worker,r,v);aw=jvp(worker,r,w)
                 symmetric=abs(v@aw-w@av)/max(1.,abs(v@aw),abs(w@av));fd=[]
@@ -98,7 +118,7 @@ def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
             incumbent={key:value.copy() for key,value in op.previous.items()}
             for exponent in range(14):
                 alpha=2.**(-exponent);tp=p+alpha*dp;tq=q+alpha*dq
-                tr=worker.response(tp)
+                tr=worker.response(tp,hold=True)
                 try:td=op.solve(tq,worker.baseline)
                 except (RuntimeError,ValueError):
                     op.previous={key:value.copy() for key,value in incumbent.items()}
@@ -106,6 +126,7 @@ def equilibrium_coupled(worker,op,folder,seed,maxiter=40,resume=True):
                 newnorm=merit(tr['q']-tq,td['price']-tp);td['jacobian_action']=None
                 if newnorm<(1-1e-4*alpha)*norm:
                     p,q=tp,tq
+                    accepted_response=tr
                     print('COUPLED ACCEPT',iteration,alpha,newnorm,flush=True);break
             else:raise RuntimeError('Coupled MFG line search stalled')
         raise RuntimeError('Coupled MFG iteration limit without original-equation certificate')

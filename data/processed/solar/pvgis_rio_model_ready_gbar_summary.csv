@@ -1,0 +1,9 @@
+quantity,value
+source_column_used_for_model,PVGIS P
+source_column_not_used_for_model,"PVGIS G(i), retained only as audit/context"
+unit_conversion,P / 1000
+interpolation_method,PCHIP
+hourly_sum_daily_generation_kwh_per_kwp,3.996268520547945
+smooth_integral_daily_generation_kwh_per_kwp,3.9962685144255508
+peak_gbar_kw_per_kwp,0.5838862961525892
+hour_of_peak_gbar,11.987987987987989

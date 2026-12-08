@@ -1,0 +1,4 @@
+households_requested,households_after_filters,complete_household_days_after_filters,first_date_after_filters,last_date_after_filters,sigma_level_band_match_per_sqrt_hour,level_band_loss_at_optimum
+100,99,70391,2011-12-07,2014-02-27,0.16626485568760613,0.11511785026694701
+200,198,144157,2011-11-24,2014-02-27,0.1672665534804754,0.12700574540092383
+500,498,340546,2011-11-24,2014-02-27,0.16626485568760613,0.1368885801856977

@@ -1,0 +1,308 @@
+{
+  "exchange_numerator": 0.16,
+  "reference_pv_share": 0.0362836702330571,
+  "recovery_denominator": 0.35773510619640403,
+  "mfg_bess_cost_saving_capture_percent": 90.71354359887677,
+  "results": [
+    {
+      "method": "baseline",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.2292747022815105,
+      "shape_flatness": 0.2994483199042766,
+      "shape_ramp": 0.16368925810484153,
+      "shape_stress": 0.46313757800911814,
+      "recovery_full_percent": 0.0
+    },
+    {
+      "method": "tou",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.2286276904448097,
+      "shape_flatness": 0.2777534473088859,
+      "shape_ramp": 0.15709319468009283,
+      "shape_stress": 0.4348466419889787,
+      "recovery_full_percent": 7.908347693616382
+    },
+    {
+      "method": "mfg",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.226874236290393,
+      "shape_flatness": 0.2779284314123288,
+      "shape_ramp": 0.15798245305351227,
+      "shape_stress": 0.4359108844658411,
+      "recovery_full_percent": 7.610853134533862
+    },
+    {
+      "method": "vpp",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.2261364455065387,
+      "shape_flatness": 0.27637256387582476,
+      "shape_ramp": 0.15665710514121972,
+      "shape_stress": 0.4330296690170445,
+      "recovery_full_percent": 8.416257859675587
+    },
+    {
+      "method": "bess",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.22393633097756,
+      "shape_flatness": 0.26471351611317123,
+      "shape_ramp": 0.14926702859523538,
+      "shape_stress": 0.4139805447084066,
+      "recovery_full_percent": 13.741182357910183
+    },
+    {
+      "method": "bmp",
+      "battery_ownership": 10,
+      "penetration_percent": 10,
+      "common_cost": 3.2249540390986415,
+      "shape_flatness": 0.2641304689811685,
+      "shape_ramp": 0.12450699671733174,
+      "shape_stress": 0.3886374656985002,
+      "recovery_full_percent": 20.825496581181444
+    },
+    {
+      "method": "baseline",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.2292747022815105,
+      "shape_flatness": 0.2994483199042766,
+      "shape_ramp": 0.16368925810484153,
+      "shape_stress": 0.46313757800911814,
+      "recovery_full_percent": 0.0
+    },
+    {
+      "method": "tou",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.220644189088962,
+      "shape_flatness": 0.2378034252918669,
+      "shape_ramp": 0.14570984656359068,
+      "shape_stress": 0.3835132718554576,
+      "recovery_full_percent": 22.257895513879244
+    },
+    {
+      "method": "mfg",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.219753104123428,
+      "shape_flatness": 0.24403424568463408,
+      "shape_ramp": 0.148038306339064,
+      "shape_stress": 0.39207255202369806,
+      "recovery_full_percent": 19.86526476001041
+    },
+    {
+      "method": "vpp",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.2190407252780058,
+      "shape_flatness": 0.23832883551126652,
+      "shape_ramp": 0.14157807787370258,
+      "shape_stress": 0.37990691338496907,
+      "recovery_full_percent": 23.266004141749985
+    },
+    {
+      "method": "bess",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.217433947162578,
+      "shape_flatness": 0.22465006526448003,
+      "shape_ramp": 0.13764022401489184,
+      "shape_stress": 0.3622902892793719,
+      "recovery_full_percent": 28.19049262511546
+    },
+    {
+      "method": "bmp",
+      "battery_ownership": 25,
+      "penetration_percent": 25,
+      "common_cost": 3.2206713867898147,
+      "shape_flatness": 0.21809641950163813,
+      "shape_ramp": 0.09386108317092687,
+      "shape_stress": 0.311957502672565,
+      "recovery_full_percent": 42.260340882941506
+    },
+    {
+      "method": "baseline",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.2292747022815105,
+      "shape_flatness": 0.2994483199042766,
+      "shape_ramp": 0.16368925810484153,
+      "shape_stress": 0.46313757800911814,
+      "recovery_full_percent": 0.0
+    },
+    {
+      "method": "tou",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.210296119452439,
+      "shape_flatness": 0.17356530674265447,
+      "shape_ramp": 0.17343630602634916,
+      "shape_stress": 0.34700161276900365,
+      "recovery_full_percent": 32.4642349125091
+    },
+    {
+      "method": "mfg",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.2106497308615327,
+      "shape_flatness": 0.19237988627588973,
+      "shape_ramp": 0.13061054423466684,
+      "shape_stress": 0.32299043051055654,
+      "recovery_full_percent": 39.17623545216664
+    },
+    {
+      "method": "vpp",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.209814090337722,
+      "shape_flatness": 0.17857869450465916,
+      "shape_ramp": 0.11438610360968139,
+      "shape_stress": 0.29296479811434056,
+      "recovery_full_percent": 47.56949400469217
+    },
+    {
+      "method": "bess",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.2083761226296947,
+      "shape_flatness": 0.18184266980841882,
+      "shape_ramp": 0.12550626037363777,
+      "shape_stress": 0.30734893018205656,
+      "recovery_full_percent": 43.54860485555208
+    },
+    {
+      "method": "bmp",
+      "battery_ownership": 50,
+      "penetration_percent": 50,
+      "common_cost": 3.2141970137270777,
+      "shape_flatness": 0.15987400252472928,
+      "shape_ramp": 0.06718694483488566,
+      "shape_stress": 0.22706094735961493,
+      "recovery_full_percent": 65.99202218635266
+    },
+    {
+      "method": "baseline",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.2292747022815105,
+      "shape_flatness": 0.2994483199042766,
+      "shape_ramp": 0.16368925810484153,
+      "shape_stress": 0.46313757800911814,
+      "recovery_full_percent": 0.0
+    },
+    {
+      "method": "tou",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.2042432249959654,
+      "shape_flatness": 0.11902012702886876,
+      "shape_ramp": 0.39500059508594154,
+      "shape_stress": 0.5140207221148103,
+      "recovery_full_percent": -14.223693236792997
+    },
+    {
+      "method": "mfg",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.203387479364725,
+      "shape_flatness": 0.1481987349708115,
+      "shape_ramp": 0.11443948935655329,
+      "shape_stress": 0.26263822432736483,
+      "recovery_full_percent": 56.04687664388045
+    },
+    {
+      "method": "vpp",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.2026971596268172,
+      "shape_flatness": 0.1303171279562997,
+      "shape_ramp": 0.09134574647160588,
+      "shape_stress": 0.2216628744279056,
+      "recovery_full_percent": 67.50098030598033
+    },
+    {
+      "method": "bess",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.2008221792091613,
+      "shape_flatness": 0.14674053473207668,
+      "shape_ramp": 0.11818667969798866,
+      "shape_stress": 0.26492721443006534,
+      "recovery_full_percent": 55.407020486893785
+    },
+    {
+      "method": "bmp",
+      "battery_ownership": 75,
+      "penetration_percent": 75,
+      "common_cost": 3.20794573563397,
+      "shape_flatness": 0.11192265207698038,
+      "shape_ramp": 0.04789263836602925,
+      "shape_stress": 0.15981529044300963,
+      "recovery_full_percent": 84.78963409299233
+    },
+    {
+      "method": "baseline",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.2292747022815105,
+      "shape_flatness": 0.2994483199042766,
+      "shape_ramp": 0.16368925810484153,
+      "shape_stress": 0.46313757800911814,
+      "recovery_full_percent": 0.0
+    },
+    {
+      "method": "tou",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.201994972822266,
+      "shape_flatness": 0.08039119692161148,
+      "shape_ramp": 0.8798781398939346,
+      "shape_stress": 0.960269336815546,
+      "recovery_full_percent": -138.96644477869395
+    },
+    {
+      "method": "mfg",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.197675415276899,
+      "shape_flatness": 0.11269854617854135,
+      "shape_ramp": 0.10082428064646203,
+      "shape_stress": 0.21352282682500337,
+      "recovery_full_percent": 69.77642027871626
+    },
+    {
+      "method": "vpp",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.197537501539357,
+      "shape_flatness": 0.08966683371766028,
+      "shape_ramp": 0.07183412815453692,
+      "shape_stress": 0.1615009618721972,
+      "recovery_full_percent": 84.31842749347507
+    },
+    {
+      "method": "bess",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.1944405576202244,
+      "shape_flatness": 0.11853019539762383,
+      "shape_ramp": 0.10875185021607923,
+      "shape_stress": 0.22728204561370308,
+      "recovery_full_percent": 65.93021716630894
+    },
+    {
+      "method": "bmp",
+      "battery_ownership": 100,
+      "penetration_percent": 100,
+      "common_cost": 3.2031232613029195,
+      "shape_flatness": 0.07290182330235777,
+      "shape_ramp": 0.03250064851035635,
+      "shape_stress": 0.10540247181271412,
+      "recovery_full_percent": 100.0
+    }
+  ]
+}

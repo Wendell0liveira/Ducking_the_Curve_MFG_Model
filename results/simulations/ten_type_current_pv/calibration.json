@@ -1,0 +1,11 @@
+{
+  "systems": 2792921,
+  "pv_share": 0.0362836702330571,
+  "mean_kwp_per_owner": 6.220626339999999,
+  "capacity_rounding_factor": 1.0000074307122337,
+  "prior_kwp_per_household": 0.2257071547636289,
+  "ten_kwp_per_household": 0.2257071547636289,
+  "max_demand_marginal_error": 1.2691670631115315e-15,
+  "max_type_probability_error": 1.7985612998927536e-14,
+  "kernel_bandwidth": 0.25
+}

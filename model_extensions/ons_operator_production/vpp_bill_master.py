@@ -20,7 +20,7 @@ class BillOperator(CostOperator,GrowthOperator):
         H=2*np.asarray(directions.T@(self.D.T@dual))+dx.T@((third*dxq)[:,None]*dx)
         return (H+H.T)/2
 
-def quadratic_master(op,Q,fg,start,incumbent,radius):
+def quadratic_master(op,Q,fg,start,incumbent,radius,*,max_iterations=24,tangent_warm=False):
     w=start.copy();k=len(w);directions=Q-Q[:,[0]]
     c=np.asarray(abs(op.D).max(axis=0).toarray()).ravel()
     # Keep each trial inside the dispatch warm-start neighborhood. Larger
@@ -34,7 +34,7 @@ def quadratic_master(op,Q,fg,start,incumbent,radius):
     # At the reduced household penalty, most of an early oracle gap can lie
     # inside the existing policy hull. Correct that inexpensive small master
     # before spending another complete household solve on a new column.
-    for iteration in range(1,25):
+    for iteration in range(1,max_iterations+1):
         old,g=fg(w);gap=float(g@w-min(g))
         if gap<5e-10:break
         q=Q@w
@@ -89,8 +89,17 @@ def quadratic_master(op,Q,fg,start,incumbent,radius):
         slope=float(g@direction)
         if slope>=0:break
         alpha=1.
+        if tangent_warm:
+            base=op.previous.copy()
+            rhs_step=op.D@(Q@direction)
+            inv,solve=op.cost_factor
+            primal_step=inv*(op.A.T@solve(rhs_step))
         while alpha>1e-7:
             trial=w+alpha*direction
+            if tangent_warm:
+                v=base['v']+alpha*primal_step
+                if np.all(v>0) and np.all(v[:op.nv]<1):
+                    op.previous=dict(v=v,b=base['b']+alpha*rhs_step)
             value,_=fg(trial)
             if value<=old+1e-4*alpha*slope+2e-10:break
             alpha*=.5

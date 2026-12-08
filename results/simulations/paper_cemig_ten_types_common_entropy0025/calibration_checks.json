@@ -1,0 +1,51 @@
+[
+  {
+    "pv_share": 0.0362836702330571,
+    "attachment": false,
+    "capacity_kwp_per_household": 0.22570715476362888,
+    "max_pv_path_error_kw": 2.7755575615628914e-17,
+    "max_demand_marginal_error": 0.0
+  },
+  {
+    "pv_share": 0.05,
+    "attachment": false,
+    "capacity_kwp_per_household": 0.31103131700000003,
+    "max_pv_path_error_kw": 5.551115123125783e-17,
+    "max_demand_marginal_error": 1.3877787807814457e-17
+  },
+  {
+    "pv_share": 0.05,
+    "attachment": true,
+    "capacity_kwp_per_household": 0.311031317,
+    "max_pv_path_error_kw": 2.7755575615628914e-17,
+    "max_demand_marginal_error": 2.7755575615628914e-17
+  },
+  {
+    "pv_share": 0.075,
+    "attachment": false,
+    "capacity_kwp_per_household": 0.4665469754999999,
+    "max_pv_path_error_kw": 5.551115123125783e-17,
+    "max_demand_marginal_error": 6.938893903907228e-18
+  },
+  {
+    "pv_share": 0.075,
+    "attachment": true,
+    "capacity_kwp_per_household": 0.4665469754999999,
+    "max_pv_path_error_kw": 5.551115123125783e-17,
+    "max_demand_marginal_error": 1.3877787807814457e-17
+  },
+  {
+    "pv_share": 0.1,
+    "attachment": false,
+    "capacity_kwp_per_household": 0.6220626340000001,
+    "max_pv_path_error_kw": 1.1102230246251565e-16,
+    "max_demand_marginal_error": 1.3877787807814457e-17
+  },
+  {
+    "pv_share": 0.1,
+    "attachment": true,
+    "capacity_kwp_per_household": 0.6220626340000001,
+    "max_pv_path_error_kw": 1.1102230246251565e-16,
+    "max_demand_marginal_error": 1.3877787807814457e-17
+  }
+]

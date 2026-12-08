@@ -26,7 +26,9 @@ def reference_figures(require_saved_validation=True):
         basevalues=report_average(base['Q'],base['hour']) if field=='Q' else base['price']
         for ax,method in zip(axs.flat,METHODS[1:]):
             for pct,color in zip(PCTS,shades):
-                d=arr(OUT/f'pvowner{pct}pct'/method/filename)
+                source=OUT/f'pvowner{pct}pct'/method/filename
+                if field=='price' and not source.exists():continue
+                d=arr(source)
                 values=report_average(d['Q'],d['hour']) if field=='Q' else d['price']
                 ax.plot(hours,values,color=color,lw=1.3,label=f'{pct}%')
             ax.plot(hours,basevalues,color='.4',ls='--',lw=1,label='No battery')
