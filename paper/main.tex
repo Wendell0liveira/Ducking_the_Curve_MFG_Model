@@ -15,6 +15,9 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{enumitem}
+\ifdefined\ShortManuscript
+  \usepackage{multicol}
+\fi
 
 \graphicspath{{figures/}}
 
@@ -30,7 +33,11 @@
 
 \title{Ducking the Curve: A Mean Field Game Model for Household Battery Incentives}
 \author{Wendell Oliveira\\Escola de Matematica Aplicada, Fundacao Getulio Vargas}
-\date{\today}
+\ifdefined\ShortManuscript
+  \date{\ShortManuscript}
+\else
+  \date{\today}
+\fi
 \runningtitle{Ducking the Curve}
 \input{repository}
 
@@ -66,11 +73,26 @@ mean field games; stochastic control; distributed solar; battery storage; tariff
 \input{sections/03_models}
 \input{sections/02_scenarios}
 \input{sections/04_theoretical_guarantees}
+\ifdefined\ShortManuscript\else
 \input{sections/05_numerical_methods}
 \input{sections/06_calibration}
+\fi
 \input{sections/07_results}
 \input{sections/08_conclusion}
 \clearpage
+\ifdefined\ShortManuscript
+\appendix
+\input{sections/appendix_short}
+
+\begin{multicols}{2}[\section*{References}]
+\footnotesize\raggedright
+\renewcommand{\bibsection}{}
+\renewcommand{\url}[1]{\href{#1}{Online source}}
+\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{multicols}
+\else
 \input{sections/code_availability}
 
 \appendix
@@ -87,5 +109,6 @@ mean field games; stochastic control; distributed solar; battery storage; tariff
 \bibliographystyle{plainnat}
 \bibliography{references}
 \endgroup
+\fi
 
 \end{document}

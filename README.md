@@ -3,6 +3,7 @@
 This repository accompanies *Ducking the Curve: A Mean Field Game Model for Household Battery Incentives*. The paper compares fixed time-of-use pricing, mean-field pricing, coordinated household batteries, and centralized storage using a Brazilian calibration.
 
 - [Paper PDF](paper/main.pdf) and [LaTeX source](paper/main.tex)
+- [Short paper PDF](ducking_the_curve_short.pdf) and [LaTeX entry point](paper/short.tex)
 - [Reproduction instructions](docs/reproducibility.md) and [data sources](data/README.md)
 - [Numerical results and starting points](results/README.md)
 - [Poster 1](poster/main_fgv_emap.pdf) and [Poster 2](poster2/main.pdf)

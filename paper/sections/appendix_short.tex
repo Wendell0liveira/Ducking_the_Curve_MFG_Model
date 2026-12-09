@@ -1,0 +1,132 @@
+\section{Numerical Methods and Brazilian Calibration}
+\label{sec:numerics}
+
+\subsection{From household decisions to the dispatch price}
+\label{subsec:numerical-vpp-mfc}
+We divide the day into 1,000 household time intervals and use 141 grid
+points each for battery charge and demand. A stochastic semi-Lagrangian
+scheme solves the household HJB backward at a given price
+\citep{barles1991convergence}. Two equally weighted branches approximate the
+demand shock. We interpolate the continuation value and minimize the
+one-step objective on each reachable storage segment. Propagating the
+population with the transpose of the transition matrix gives expected
+grid exchange by type.
+
+Under ToU the price is fixed. Under MFG we average household exchange
+over 288 five-minute dispatch intervals and return the dispatch price
+to the household grid using the weighted adjoint of that averaging map.
+We use Anderson acceleration in low-sensitivity cases and coupled secant
+and Newton updates in more sensitive cases. A fresh household response
+checks the actual price residual against $10^{-6}$ R\$/kWh and the
+response gap against $10^{-8}$ R\$/household/day.
+
+The VPP starts from the MFG policy and uses the derivative of the
+aggregate bill to select mixtures of feasible household policies. Its
+fresh-response gap tolerance is $10^{-6}$ R\$/household/day. BESS
+minimizes physical dispatch cost and battery wear over feasible storage
+schedules, with a stationarity gap tolerance of $10^{-8}$
+R\$/household/day. We also verify probability mass, battery energy
+accounting, regional dispatch feasibility, and price and cost differences
+against the regional LP evaluated at selected final demands.
+
+The \href{\repositoryurl}{companion repository} provides simulation
+code, processed inputs, saved results and reproduction instructions.
+
+\subsection{Household demand, rooftop PV and tariffs}
+\label{sec:calibration}
+The Brazilian PROCEL/PPH survey provides the hourly demand profile and
+the monthly consumption distribution. We rescale the latter to the
+reconstructed EPE mean of 178.039 kWh/month for 82.682 million residential
+consumers \citep{eletrobras2019pph,epe2024estatisticas}. The demand drift
+is the log derivative of the interpolated daily profile. We match
+normalized hourly demand bands from Low Carbon London smart meters to
+obtain $\sigma_D=0.1663~\mathrm{hour}^{-1/2}$ \citep{lowcarbonlondon2014}.
+
+PVGIS provides the Rio de Janeiro solar profile, with daily generation
+of 3.996 kWh per installed kWp \citep{pvgis2023tool}. At the reference
+PV share of 3.63\%, the model uses ten capacity bands from the ANEEL
+residential registry, filtered to individual owners and one credited
+consumer unit \citep{aneel2025mmgd}. Each band uses its installation
+share and mean capacity. Larger systems are more likely to be assigned
+to higher-demand households, with weights fitted to preserve the
+installation shares.
+
+Australian installations inform the storage rule of 2 kWh per kWp
+and a two-hour discharge time \citep{cleanenergycouncil2026rooftop,arena2019savpp}.
+Wear costs 0.003 R\$/kWh of throughput. At each battery ownership rate $f$,
+ToU, MFG and VPP use the same household exchange coefficient
+$\gamma_f=0.291648/(p_0 f\sum_k\pi_k P_k^2)$ across battery-owning types,
+where $\pi_k$ is the share of PV owners in band $k$ and $P_k$ is that
+band's battery power.
+
+The fixed tariff uses the differences between Cemig's B1 residential
+\emph{Tarifa Branca} rates under the green flag
+\citep{aneel2025tarifabranca,cemig2026tarifabranca}. Peak hours run from
+18:00 to 21:00. The intermediate rate applies from 05:40 to 07:00,
+17:00 to 18:00 and 21:00 to 22:00. We shift all three rates equally to
+match the 5.8734 R\$ daily net bill on the no-battery exchange profile
+at the reference MFG price with 25\% battery ownership. MFG and VPP
+use the same affine rescaling of dispatch prices.
+
+\subsection{Regional dispatch and regularity}
+\label{subsec:regional-operator-data}
+\label{app:operator-regularization}
+\label{app:theory-details}
+We model Brazil's four interconnected subsystems on 5 September 2024.
+ONS provides regional balances, generation, plant availability,
+interchanges and variable thermal costs
+\citep{onsbalance,onsgeneration,onsavailability,onsinterchange,onscvu}.
+Thermal units with matched variable costs respond to demand. Other
+thermal generation stays at observed output. Each region has one
+equivalent reservoir initialized from stored energy. September marginal
+costs inform hydro use and water scarcity costs
+\citep{onsearregional,onscmohalfhour}. We hold the background system fixed
+and allocate changes in residential exchange by regional load share.
+
+For a generator with capacity $U$ and output fraction $y=x/U$, the
+entropy term is $\mu\Delta U[y\log y+(1-y)\log(1-y)]/S$,
+with $\mu=0.025$ R\$/kWh \citep{weed2018entropic}. For a nonfixed
+coordinate of width $W$, the bound barrier is
+$-\nu\omega\log[z(1-z)]$, where $z=(x-l)/W$ and
+$\nu=5\times 10^{-9}$ R\$/kWh. The weight $\omega$ is $\Delta W/S$
+for interval powers and $W/S$ for daily energy. Inequality barriers
+use slacks normalized by $\sigma_i=\max\{\sum_j |a_{ij}|W_j,10^{-3}\}$.
+Their weights are $\nu\Delta\sigma_i/S$ for interval constraints and
+$\nu\sigma_i/S$ for hourly-average ramps. Fixed coordinates and
+redundant constant inequalities are eliminated.
+
+Write the equality system as $Ax=b_0+TY$ and the smooth objective as
+$G(x)$. Strictly feasible loads form a convex open set under the rank
+assumption. Bounded primal coordinates and barriers that diverge at the
+boundary give existence and lower semicontinuity of the extended value.
+The positive definite Hessian $H=\nabla^2 G$ gives uniqueness. Full row
+rank of $A$ makes the KKT Jacobian nonsingular. Differentiating
+stationarity and feasibility gives
+\[
+ H\,\dd x=A^T\dd\lambda,\qquad A\,\dd x=T\,\dd Y,\qquad
+ \nabla_Y V_\varepsilon=T^T\lambda,\qquad
+ \nabla_Y^2 V_\varepsilon=T^T(AH^{-1}A^T)^{-1}T .
+\]
+Interval weights convert these coordinate derivatives to the price
+convention in Section~\ref{subsec:operator-dispatch}.
+
+At empty and full batteries, the viable physical powers are $[0,P_k]$
+and $[-P_k,0]$, respectively. The state-constrained HJB uses these
+controls and zero terminal value. It\^o verification gives optimality
+for a sufficiently regular value function and a minimizing selector
+with a well-posed viable closed loop. Applying It\^o's formula to a
+smooth test function gives the weak population equation, including any
+mass at the battery boundaries.
+
+\subsection{New-PV battery attachment}
+\label{app:new-pv-threshold}
+Proportional fitting assigns new PV systems to previously non-PV
+households while preserving the full demand distribution and the legacy
+PV fleet. Within each new-PV band, battery attachment is independent
+of demand. Every battery owner in this experiment uses the reference
+25\% exchange coefficient $\gamma_{0.25}=0.470052$. For MFG, additional
+solves bracket each threshold within half a percentage point. At the
+fixed ToU tariff, aggregate exchange is affine in the attachment rate,
+so the shape score is quadratic and gives the exact passing intervals.
+
+\input{sections/07_mechanism_results}
