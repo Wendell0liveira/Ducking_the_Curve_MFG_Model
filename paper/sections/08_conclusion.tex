@@ -1,33 +1,31 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The MFG price links household incentives to constrained regional hydrothermal dispatch. At current PV adoption and full battery uptake, MFG achieves 81.5\%
-of VPP's duck-curve improvement and 93.9\% of BESS operating cost
-savings. The largest five-minute ramp is 88.2\% smaller under
-MFG than under the fixed tariff.
+We wanted to understand how much coordination is possible when each household
+decides for itself when to charge and discharge. We gave households a price
+based on the marginal cost of constrained regional hydrothermal dispatch.
+At current PV adoption, if every PV owner has a battery, this price recovers
+81.5\% of the VPP's improvement in the duck curve and 93.9\% of the BESS
+operating cost savings. The largest five-minute ramp is 88.2\% smaller than
+under the fixed tariff.
 
-When batteries go to new PV systems, Table~\ref{tab:new-pv-threshold} gives the uptake needed to meet the current-PV shape target. At 10\% PV and full battery attachment, the shape score is
-0.425 under MFG and 0.736 under ToU,
-against 0.463 at current PV without batteries.
+As more households install solar, Table~\ref{tab:new-pv-threshold} gives the
+share of new systems that need batteries to maintain today's duck-curve score.
+At 10\% PV adoption, with batteries on every new installation, we obtain 0.425
+under MFG and 0.736 under ToU, compared with 0.463 today without batteries.
 
-The convex potential combines households' exchange penalties and battery
-wear with the regularized cost of dispatch. Under the assumptions of
-Proposition~\ref{prop:mfg-potential}, this objective has a unique
-minimizer. The potential comes from the theory of potential MFGs, but
-what interests us here is what it says about coordination. We can read
-it as a system-level objective and still understand the outcome from
-the point of view of one household. At the price that comes out of
-dispatch, that household would choose the same battery schedule for
-itself.
+The potential helps explain how the households coordinate. It combines their
+exchange penalties and battery wear with the regularized dispatch cost in a
+convex objective. Under the assumptions of Proposition~\ref{prop:mfg-potential},
+it has a unique minimizer. What interests us about this result is that, at the
+price that comes out of dispatch, each household would choose its part of that
+schedule for itself.
 
-In this work we focused on battery operation and on how much coordination
-we can get through the price households see. Tariff design also affects
-whether it pays to install a battery in the first place. Households may
-also change when they consume electricity. Here we took both ownership
-and the demand process as given.
+We took ownership and demand as given so that we could study batteries already
+in use. The tariff can also affect whether a household finds a battery worth
+buying in the first place, and when it chooses to consume electricity.
 
-A natural extension would be to let solar generation be stochastic on
-both the household and operator sides. We could then ask how well
-marginal-cost pricing coordinates the batteries when solar generation
-changes unexpectedly, and whether their response still helps the
-operator meet the evening ramp.
+We would also like to consider uncertain solar generation for both households
+and the operator. If solar output changes unexpectedly, how well do
+marginal-cost prices coordinate the batteries, and does their response still
+help the operator meet the evening ramp?

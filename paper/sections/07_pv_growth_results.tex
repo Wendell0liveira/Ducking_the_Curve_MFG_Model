@@ -1,62 +1,67 @@
 \subsection{Batteries Required with New PV Installations}
 \label{subsec:pv-growth-results}
 
-Adding more rooftop PV deepens the midday valley in our model. What we
-want to know here is how many of the new systems would need a battery
-to keep the duck curve from getting worse. We start from the current
-PV share $p_0=3.63\%$, without batteries, and increase adoption to
-$p=5\%$, $7.5\%$ and $10\%$. Each policy gives batteries to a fixed
-fraction $a$ of the new PV systems, and we keep the existing ones as
-they are. The share of all households with a battery is then $a(p-p_0)$
+So far we have kept the number of households with rooftop PV fixed. As more
+households install PV, the midday valley becomes deeper. We would like to know
+how many of these new installations would need a battery to keep the duck curve
+from getting worse. We start with the current PV share of $p_0=3.63\%$ and no
+batteries, then raise adoption to $p=5\%$, $7.5\%$ and $10\%$. If a fraction $a$
+of new PV systems receive a battery and existing systems stay as they are, the
+share of all households with a battery is $a(p-p_0)$
 (Appendix~\ref{app:new-pv-threshold}).
 
-The policy motivation comes from Australia's Cheaper Home Batteries
-Program, which subsidizes batteries connected to new or existing solar
-\citep{australia2025homebatteries}. Here we consider batteries on new
-installations only.
+This question is motivated by Australia's Cheaper Home Batteries Program, which
+subsidizes batteries paired with new or existing solar installations
+\citep{australia2025homebatteries}. In our experiment, only households
+installing new PV can receive a battery.
 
-For five-minute mean exchange $Q$, the shape score combines daily load
-variability and ramps:
+For five-minute mean exchange $Q$, we measure variability and ramps by
 \[
  D(Q)=\Delta t\sum_n(Q_n-\bar Q)^2+
        \frac{2}{\Delta t}\sum_{n=2}^{288}(Q_n-Q_{n-1})^2,
  \qquad \Delta t=1/12\text{ hour}.
 \]
-Each trajectory is centered on its own daily mean, removing changes in
-total energy; only within-day ramps enter. We compare every policy with the
-\emph{same current-PV, no-battery baseline} $Q_0$.
-The no-deterioration threshold is
+We center each trajectory on its own daily mean so that we can compare shapes
+even as total net energy changes. We count only ramps that occur within the day.
+For each policy we ask what fraction of new systems needs a battery to do at
+least as well as the \emph{same current-PV, no-battery baseline} $Q_0$.
+This gives the threshold
 \[
  a^*(p)=\inf\{a\in[0,1]:D(Q_{p,a})\le D(Q_0)\}.
 \]
 
-Figure~\ref{fig:new-pv-attachment} follows fixed battery policies as total
-PV penetration grows. Each curve equips 0\%, 25\%, 50\%, 75\%, 85\%,
-90\% or 100\% of new PV systems. The vertical axis reports $D$ directly.
-Scores below today's no-battery score of 0.463 indicate an improvement.
+Each curve in Figure~\ref{fig:new-pv-attachment} follows one policy as more
+households install PV. The share of new installations receiving a battery stays
+at 0\%, 25\%, 50\%, 75\%, 85\%, 90\% or 100\% along a given curve. We plot $D$
+itself, so a score below the current no-battery value of 0.463 means the duck
+curve has improved.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/07_new_pv_attachment.pdf}
-\caption{Fixed battery requirements for new PV as total PV penetration
-grows. Each curve holds the share of new systems receiving batteries
-constant; existing PV remains without storage. The dashed line is today's
-score, and green marks improvement. Markers at 5\%, 7.5\% and 10\% PV are
-solved cases. Connecting lines do not represent additional equilibria.}
+\caption{Shape score as PV adoption rises, for fixed shares of new installations
+receiving batteries. Existing PV systems have no storage. The dashed line gives
+the current score, and green indicates an improvement. Markers show the cases we
+solved at 5\%, 7.5\% and 10\% PV. Lines between markers serve only to connect
+those cases.}
 \label{fig:new-pv-attachment}
 \end{figure}
 
-Table~\ref{tab:new-pv-threshold} gives the MFG threshold brackets and the
-lowest ToU shape score at each PV share. The bracket spans at most half a
-percentage point. At 5\% PV, ToU meets the target over 75.4--100.0\% attachment. At 7.5\% and 10\% PV, ToU exceeds the target at every attachment rate.
+Table~\ref{tab:new-pv-threshold} gives the interval containing the MFG threshold
+and the lowest score we obtain under ToU at each PV share. Each MFG interval is
+at most half a percentage point wide. When 5\% of households have PV, ToU meets
+the target if 75.4--100.0\% of new installations include a battery. When PV
+adoption reaches 7.5\% or 10\%, the ToU score stays above the target for every
+battery attachment rate.
 
 \input{tables/new_pv_battery_threshold}
 
-Figure~\ref{fig:new-pv-profiles} compares demand at full attachment. At 10\% PV and full battery attachment, the shape score is
-0.425 under MFG and 0.736 under ToU,
-against 0.463 at current PV without batteries. Under ToU the flatness term changes from
-0.299 to 0.247, and the weighted
-ramping term changes from 0.164 to 0.489.
-75.0\% of that ramping term occurs within ten minutes of a tariff change.
+Figure~\ref{fig:new-pv-profiles} shows what happens when every new installation
+includes a battery. At 10\% PV adoption the MFG score is 0.425, below the
+current no-battery score of 0.463, while the ToU score reaches 0.736. The two
+parts of the score help explain the ToU result. The flatness term actually falls
+from 0.299 to 0.247, but the weighted ramping term rises from 0.164 to 0.489. Of
+that ramping term, 75.0\% comes from changes within ten minutes of a tariff
+transition.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/09_pv_net_demand_profiles.pdf}

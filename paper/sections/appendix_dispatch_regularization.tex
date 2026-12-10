@@ -2,9 +2,10 @@
 \subsection{Dispatch Regularization}
 \label{app:operator-regularization}
 
-The smooth dispatch uses the hydro and water cost curves in Section~\ref{subsec:operator-dispatch}. For each positive-capacity
-generation variable $x_{j,n}$ with capacity $U_{j,n}$, let $y=x_{j,n}/U_{j,n}$.
-The generation entropy in normalized household units is
+We regularize dispatch using the hydro and water cost curves from
+Section~\ref{subsec:operator-dispatch}. For a generation variable $x_{j,n}$ with
+positive capacity $U_{j,n}$, we express output as a fraction of that capacity,
+$y=x_{j,n}/U_{j,n}$. In normalized household units, the generation entropy is
 \[
  \mathcal E_\mu=\frac{\mu}{S}\sum_{j,n}\Delta_nU_{j,n}
  \{y_{j,n}\log y_{j,n}+(1-y_{j,n})\log(1-y_{j,n})\}.
@@ -28,7 +29,8 @@ $\eta_i=\Delta_n\sigma_i/S$, except hourly-average ramp inequalities,
 which use $\eta_i=\sigma_i/S$. Fixed coordinates and redundant constant
 inequalities are eliminated before forming the barriers.
 
-The regional physical cost uses the fixed multiplier $\zeta$, while
-$\mu$ and $\nu$ above already have household price-signal units. Entropy
-and barrier contributions are excluded from reported physical costs.
-Section~\ref{subsec:numerical-vpp-mfc} gives the implicit KKT system for prices and the VPP bill gradient.
+We apply the fixed multiplier $\zeta$ to the regional physical cost. The
+coefficients $\mu$ and $\nu$ are already expressed in the units of the household
+price signal. When reporting physical costs we leave out entropy and the
+barriers. In Section~\ref{subsec:numerical-vpp-mfc} we differentiate the KKT
+system to obtain prices and the gradient of the VPP bill.

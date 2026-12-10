@@ -1,36 +1,33 @@
 \section{Numerical Verification}
 \label{app:results-validation}
 
-Regional dispatch is feasible for 206 of
-206 records on the scenario and dense ownership grids.
-The largest MFG price residual is $9.89\times10^{-7}$
-R\$/kWh. The largest MFG, VPP and BESS gaps are
-$1.09\times10^{-13}$, $9.60\times10^{-7}$
-and $8.21\times10^{-9}$ R\$/household/day, respectively.
-At each PV share, dispatch is evaluated at the fixed no-battery demand profile.
-The VPP response-gap tolerance
-is $10^{-6}$ R\$/household/day, as in the ten-type pilot.
+Across the scenario and dense ownership grids, regional dispatch is feasible in
+206 of 206 records. The largest MFG price residual we find is
+$9.89\times10^{-7}$ R\$/kWh. The largest gaps are $1.09\times10^{-13}$ for MFG,
+$9.60\times10^{-7}$ for VPP, and $8.21\times10^{-9}$ R\$/household/day for BESS.
+At each PV share we also evaluate dispatch at the fixed no-battery demand
+profile. For the VPP response gap, we use the same tolerance as in the ten-type
+pilot, $10^{-6}$ R\$/household/day.
 
-The regional LP checks 25 final net-demand
-profiles. The largest absolute physical cost difference is
-0.02095\%, and the largest mean absolute
-price difference is 0.021786 R\$/kWh.
+We compare the regularized dispatch with the regional LP at 25 final net-demand
+profiles. Across these profiles the largest absolute physical cost difference is
+0.02095\%, and the largest mean absolute price difference is 0.021786 R\$/kWh.
 
 \input{tables/regularization_lp_comparison}
 
 \subsection{New-PV Battery Attachment Experiment}
 \label{app:new-pv-threshold}
-The legacy PV share is $p_0=0.03628367$, with zero legacy batteries.
-For each PV size $k$, the legacy mass $p_0\pi_k$ and its conditional demand
-law remain unchanged. New PV mass $(p-p_0)\pi_k$ is drawn from the original
-non-PV cohort. Iterative proportional fitting partitions that cohort into
-remaining non-PV households and the ten new-PV sizes, using the reference
-demand/type association as its prior. The full population demand marginal
-is preserved to $10^{-13}$. Within each new-PV size, fractions $a$ and
-$1-a$ receive and do not receive batteries independently of demand.
-Thus changing $a$ changes storage alone, while changing $p$ converts
-previously non-PV households without changing the legacy fleet or total
-demand. No battery is assigned to an existing PV household.
+We start with a PV share of $p_0=0.03628367$ and no batteries among these
+existing PV households. For every size $k$, the existing group keeps its mass
+$p_0\pi_k$ and its conditional demand law. The additional mass $(p-p_0)\pi_k$
+comes from households that previously had no PV. Using the reference
+relationship between demand and type as a prior, we apply iterative proportional
+fitting to divide these households among the ten new PV sizes and the group that
+still has no PV. This preserves the full population demand marginal to
+$10^{-13}$. Within each new size, a fraction $a$ receives a battery and a
+fraction $1-a$ does not, independently of demand. We can therefore vary $a$ to
+change storage alone, or vary $p$ to give more households PV while preserving
+total demand and leaving all existing PV households without batteries.
 
 Battery owners use the common reference coefficient
 $\gamma_{0.25}=0.470052$ for every new-PV size and attachment rate.
@@ -40,12 +37,16 @@ ToU uses the bill-matched tariff from the main comparison. MFG uses
 1,000 household time intervals, $141\times141$ states and 288 regional
 dispatch intervals.
 
-MFG equilibria are solved at attachment rates 0\%, 25\%, 50\%, 75\%,
-85\%, 90\% and 100\%, with additional solves refining each failing/passing
-bracket to at most half a percentage point.
-All positive-storage MFG cases meet the price residual and fresh-response tolerances. Regional dispatch is feasible for 52 of 52 attachment records.
+For MFG we first solve at attachment rates of 0\%, 25\%, 50\%, 75\%, 85\%, 90\%
+and 100\%. We then narrow each threshold interval by solving at intermediate
+rates. We stop when the rates on either side of the threshold are at most half
+a percentage point apart. All MFG cases with storage
+meet the price residual and fresh-response tolerances, and regional dispatch is
+feasible in 52 of 52 attachment records.
 
-At the fixed ToU tariff, cohort weights leave household schedules unchanged,
-so $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+
-a(Q^{\rm ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ exactly, and its score is quadratic
-in $a$. We propagate the endpoint ToU policy and reweight its forward law. The saved trajectories satisfy this affine identity within $10^{-10}$ kW/household.
+Under the fixed ToU tariff, changing a cohort's weight leaves its household
+schedule unchanged. As a result, $Q^{\rm ToU}_{p,a}=Q^{\rm ToU}_{p,0}+ a(Q^{\rm
+ToU}_{p,1}-Q^{\rm ToU}_{p,0})$ holds exactly, and the shape score is quadratic
+in $a$. We propagate the endpoint ToU policy and reweight the resulting
+population law. The saved trajectories satisfy this affine identity within
+$10^{-10}$ kW/household.

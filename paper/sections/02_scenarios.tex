@@ -1,106 +1,105 @@
 \section{Scenarios}
 \label{sec:scenarios}
 
-We compare the main MFG model of Section~\ref{sec:models} with four
-alternative scenarios. Each changes the available storage, its controller,
-or its incentive while retaining the same demand, PV generation, and
-operator model. The first scenario is the no-flexibility baseline.
-ToU and MFG are price-facing cases, motivated by the Brazilian tariff
-setting and Tarifa Branca \citep{aneel2025tarifabranca,aneel2026mmgdexplicacao}.
-VPP and BESS place flexibility under central control.
+To understand what the price contributes, we compare the MFG of
+Section~\ref{sec:models} with four other ways of operating the same system. We
+keep household demand, PV generation and the operator model fixed. We begin with
+households that have no storage. Once we give them batteries, they can respond
+individually to a price, as in the ToU and MFG cases, or put storage under
+central control, as in the VPP and BESS cases. The Brazilian tariff setting,
+particularly Tarifa Branca, motivates the comparison between household prices
+\citep{aneel2025tarifabranca,aneel2026mmgdexplicacao}.
 
-Australia motivates the coordinated distributed storage/VPP case
-\citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. We simplify
-this case into a single aggregator that controls all flexibility. In reality,
-there are many different aggregators competing with each other, with different
-incentives and modes of operation, but we do not get into that here
-\citep{aemo2021vpp,aswani2023vpparchitecture}. California motivates the BESS
-case \citep{caiso2016duckcurve,denholm2015duckchart,cec2025storage}. We also
-simplify this case into a single battery that manages all flexibility. In real
-life, this also has its own market dynamics, and there is already work modeling
-BESS dispatch and its effect on the grid
-\citep{cec2025storage,hu2026bessdispatch}.
+For the VPP we draw on the Australian experience with coordinated residential
+storage \citep{aemo2021vpp,arena2019savpp,cleanenergycouncil2026rooftop}. We
+give a single aggregator control of the available batteries. In practice several
+aggregators can compete, each with its own incentives and way of operating
+\citep{aemo2021vpp,aswani2023vpparchitecture}. For grid-scale storage we draw on
+the California experience
+\citep{caiso2016duckcurve,denholm2015duckchart,cec2025storage} and represent the
+available storage by one centrally operated battery. The market in which these
+batteries operate has its own dynamics, and earlier work has studied their
+dispatch and its effects on the grid \citep{cec2025storage,hu2026bessdispatch}.
 
-The scenarios considered are:
+This gives us five cases.
 
 \begin{enumerate}[start=0]
-\item \textbf{No-battery baseline.} Household storage is removed from the
-MFG model; distributed PV still affects the net load.
+\item \textbf{No-battery baseline.} Households have no storage. Their rooftop PV
+still reduces the load the operator needs to meet.
 
-\item \textbf{ToU: fixed time-of-use tariff.} The MFG\textquotesingle s
-endogenous price is replaced by a prescribed time-varying tariff.
-Households still optimize individually, capturing the incentives created
-by Tarifa Branca.
+\item \textbf{ToU: fixed time-of-use tariff.} We give households a price
+schedule in advance. Each household decides how to use its battery, as it would
+under the incentives provided by Tarifa Branca.
 
-\item \textbf{MFG: mean field game.} This is the main model. Households
-optimize individually, and their aggregate grid exchange determines the
-price through the marginal cost of regularized dispatch.
+\item \textbf{MFG: mean field game.} Each household schedules its own battery.
+Their combined grid exchange determines the price through the marginal cost of
+regularized dispatch.
 
-\item \textbf{VPP: coordinated control of household batteries.} A virtual
-power plant replaces individual MFG decisions with joint control of the
-same household batteries. It minimizes the aggregate settlement bill plus household
-penalties, including the effect of demand on market prices.
+\item \textbf{VPP: coordinated control of household batteries.} A virtual power
+plant schedules those same batteries jointly. It minimizes the portfolio's
+settlement bill plus household penalties, taking into account how the schedule
+itself affects market prices.
 
-\item \textbf{BESS: centrally operated grid-scale storage.} The household
-battery fleet is replaced by one battery with matched energy and power.
-It minimizes the common physical operating cost plus battery wear,
-evaluated through the same regularized operator dispatch as the other cases.
+\item \textbf{BESS: centrally operated grid-scale storage.} We give one battery
+the energy and power capacity of the household fleet. Its operator minimizes
+physical operating cost plus battery wear, using the same regularized dispatch
+as in the other cases.
 
 \end{enumerate}
 
-All cases retain the demand and PV components of the MFG model introduced in
-Section~\ref{sec:models} and calibrated later in Section~\ref{sec:calibration}.
-Total flexibility is also matched when comparing between scenarios, so that the
-comparison makes sense.
+All five cases use the demand and PV generation introduced in
+Section~\ref{sec:models} and calibrated in Section~\ref{sec:calibration}. In the
+cases with storage, we match total energy and power so that each arrangement has
+the same flexibility available.
 
-The superscript convention of Section~\ref{subsec:common-aggregation}
-also applies when the HJB is supplied with an effective optimization signal
-instead of a settlement price. For a scenario \(\mathsf S\),
-\(V_k^{\mathsf S}\), \(u_k^{\mathsf S}\), \(m_k^{\mathsf S}\), and
-\(Q^{\mathsf S}\) denote the same objects evaluated at that scenario's
-household optimization signal; each scenario specifies the signal and its coupling.
+We keep the superscripts from Section~\ref{subsec:common-aggregation}. In
+scenario \(\mathsf S\), we write \(V_k^{\mathsf S}\), \(u_k^{\mathsf S}\),
+\(m_k^{\mathsf S}\), and \(Q^{\mathsf S}\) for the quantities obtained with the
+signal used in the household optimization. As we describe below, this can be
+either the settlement price or an effective signal that accounts for the
+coordinator's influence on price.
 
 \subsection{No-Battery PV Baseline}
 \label{subsec:no-battery-model}
 
-Relative to the MFG model, storage is removed: \(E_k=P_k=0\) and
-\(u_k\equiv0\) for every type.
-With no household storage operation, the baseline aggregate is
+For the baseline we give every type zero storage, \(E_k=P_k=0\) and
+\(u_k\equiv0\). Households therefore exchange their demand net of PV generation
+with the grid, giving the aggregate
 \begin{equation}
  A(t):=Q^0(t)=\sum_k\pi_k\int_{\mathsf X_k}
  (x-G_k(t))\,m_k^0(t,\mathrm db\,\mathrm dx).
  \label{eq:baseline-aggregate}
 \end{equation}
-The superscript \(0\) here means the zero \emph{control}, not a zero price.
-The demand process is unaffected by storage, so the demand marginal in this
-formula is common to all mechanisms.
-Evaluating the MFG operator at this load gives the benchmark dispatch
-and price path \(r^0:=\mathcal R[Q^0]\). No household optimization is needed.
+Here the superscript \(0\) refers to the zero \emph{control}. Storage has no
+effect on the underlying demand process, so the demand marginal in this
+expression is the same in all five cases. We can therefore obtain the benchmark
+dispatch and price path \(r^0:=\mathcal R[Q^0]\) directly, before solving any
+household problem.
 
 \subsection{Fixed Time-of-Use Tariff (ToU)}
 \label{subsec:fixed-tou-model}
 
-The endogenous MFG price is replaced by an exogenous tariff path
-\(r^{\mathrm{ToU}}\in H\). Households solve the same control problem
-with this prescribed price. The operator is evaluated at the resulting
-aggregate for comparison; the tariff itself is independent of demand.
+For ToU we give households a fixed tariff path \(r^{\mathrm{ToU}}\in H\). Each
+household solves the same control problem as in the MFG with this price as its
+input. Once we have the resulting aggregate exchange, we evaluate dispatch so
+that we can compare outcomes across scenarios. The tariff the households faced
+stays fixed throughout.
 
 \subsection{Mean Field Game (MFG)}
 \label{subsec:mfg-scenario}
 
-This is the main model of Section~\ref{sec:models}, retained as the
-reference case in the comparison. Households optimize individually and
-the price satisfies \eqref{eq:mfg-equilibrium}; neither the household
-problem nor its equilibrium coupling is modified.
+For the MFG we use the model of Section~\ref{sec:models} as our reference. Each
+household chooses its own control, and together their decisions must give back
+the price in \eqref{eq:mfg-equilibrium}.
 
 \subsection{Virtual Power Plant (VPP) as Mean Field Control}
 \label{subsec:vpp-mfc-model}
 
-The MFG\textquotesingle s individual decisions are replaced by mean field
-control (MFC): a coordinator chooses the household controls jointly to
-minimize the portfolio\textquotesingle s settlement bill plus household
-penalties, internalizing price impact. Using the same running cost, collect the
-non-settlement penalties as
+When a single coordinator can schedule all household batteries, its own
+decisions can change the price it pays on the entire portfolio. We represent
+this case by mean field control (MFC). The coordinator chooses the household
+controls jointly to minimize the portfolio's settlement bill plus the household
+penalties. Using the same running cost as before, we collect those penalties in
 \[
  F(u)=\sum_k\pi_k\mathbb E\int_0^T
  \ell_k\bigl(t,B_t^k,D_t^k,u_k(t,B_t^k,D_t^k);0\bigr)\,\mathrm dt.
@@ -111,9 +110,10 @@ The VPP problem is
  J^{\mathrm{VPP}}(u)=\langle\mathcal R[Q^u],Q^u\rangle_H+F(u),
  \label{eq:vpp-objective}
 \end{equation}
-subject to the MFG household dynamics and operator feasibility. The local exchange
-penalty averages individual squared exchanges. The settlement term is the
-portfolio bill; it is distinct from the optimized system cost \(\mathcal C(Q^u)\).
+subject to the household dynamics and operator feasibility conditions from the
+MFG. In the local penalty we square each household's exchange before taking the
+average. The settlement term gives what the portfolio pays at the resulting
+prices, a different quantity from the optimized system cost \(\mathcal C(Q^u)\).
 
 The derivative of this bill defines an effective-signal operator
 \begin{equation}
@@ -131,20 +131,21 @@ optimization signal by
 \[
  \lambda^{\mathrm{VPP}}=\Lambda[Q^{\mathrm{VPP}}].
 \]
-The backward household optimization and forward population evolution
-follow the same formulation, while settlement uses
-\(r^{\mathrm{VPP}}=\mathcal R[Q^{\mathrm{VPP}}]\).
-Proposition~\ref{prop:vpp-existence} in Section~\ref{sec:theory} derives
-this signal and justifies the formulation through the interior stationary
-conditions, including the treatment of active aggregate constraints.
+We can then solve backward for the household controls and follow the population
+forward as before. For settlement we still use \(r^{\mathrm{VPP}}=\mathcal
+R[Q^{\mathrm{VPP}}]\). Proposition~\ref{prop:vpp-existence} in
+Section~\ref{sec:theory} derives the optimization signal from the interior
+stationarity condition and explains how the condition changes when an aggregate
+constraint is active.
 
 \subsection{Centrally Operated Grid-Scale Storage (BESS)}
 \label{subsec:bess-model}
 \label{subsec:common-central-storage}
 
-The MFG household battery fleet is replaced by one central battery,
-using the same sign convention and saturation rule, with energy \(E_B\),
-power \(P_B\), state \(S_t\), and command \(v_t\in[-1,1]\):
+Finally, we put the household fleet's storage into one central battery. We keep
+the sign convention and saturation rule used for household batteries and denote
+its energy by \(E_B\), power by \(P_B\), state by \(S_t\), and command by
+\(v_t\in[-1,1]\). Its dynamics are
 \[
  \psi_B(s,v)=
  \begin{cases}
@@ -158,10 +159,10 @@ With household batteries inactive, its aggregate exchange is
 \[
  Q_B^v(t):=A(t)+\psi_B(S_t,v_t).
 \]
-For matched comparisons, set
-\(E_B=\sum_k\pi_kE_k\) and \(P_B=\sum_k\pi_kP_k\), in per-household units.
-Initial storage is zero, efficiency is one, and terminal storage is free
-within its bounds with zero terminal value, as for household storage.
+To match the household fleet we take \(E_B=\sum_k\pi_kE_k\) and
+\(P_B=\sum_k\pi_kP_k\), both expressed per household. As before, the battery
+starts empty and has unit efficiency. It may finish the day at any feasible
+charge, with zero terminal value.
 
 Let \(x_\varepsilon[Q]\) be the unchanged regularized regional dispatch
 at the load induced by \(Q\), and let \(C_{\rm phys}\) be its thermal,
@@ -172,10 +173,10 @@ The BESS schedule solves
           +c_B\int_0^T|\psi_B(S_t,v_t)|\,\mathrm dt,
  \qquad c_B=0.003\ \mathrm{R\$/kWh},
 \]
-subject to the storage dynamics and energy and power bounds above.
-This is the common operating cost reported in the results. Settlement
-bills, household exchange penalties and a separate quadratic command
-penalty do not enter this objective. Dispatch entropy and barriers remain
-unchanged in the operator response but are excluded from physical cost.
-Prices are evaluated at the resulting demand rather than used as a
-price-taking storage objective.
+subject to the storage dynamics and energy and power limits above. We report
+this operating cost for all the mechanisms. It excludes settlement bills,
+household exchange penalties and any separate quadratic command penalty. We
+retain entropy and barriers when computing dispatch and leave them out of
+physical cost. Once we have the storage schedule, we evaluate the price at the
+demand it produces. The storage operator chooses that schedule on the basis of
+physical cost and wear.

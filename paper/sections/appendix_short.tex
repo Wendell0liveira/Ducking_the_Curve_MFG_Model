@@ -3,61 +3,62 @@
 
 \subsection{From household decisions to the dispatch price}
 \label{subsec:numerical-vpp-mfc}
-We divide the day into 1,000 household time intervals and use 141 grid
-points each for battery charge and demand. A stochastic semi-Lagrangian
-scheme solves the household HJB backward at a given price
-\citep{barles1991convergence}. Two equally weighted branches approximate the
-demand shock. We interpolate the continuation value and minimize the
-one-step objective on each reachable storage segment. Propagating the
-population with the transpose of the transition matrix gives expected
-grid exchange by type.
+We follow the household over 1,000 time intervals, with 141 grid points each for
+battery charge and demand. Given a price, we first solve the household HJB
+backward using a stochastic semi-Lagrangian scheme
+\citep{barles1991convergence}. We approximate the demand shock by two equally
+weighted branches, interpolate the continuation value and minimize the one-step
+objective on every storage segment the household can reach. We then use the
+transpose of the same transition matrix to follow the population forward and
+obtain the expected grid exchange of each type.
 
-Under ToU the price is fixed. Under MFG we average household exchange
-over 288 five-minute dispatch intervals and return the dispatch price
-to the household grid using the weighted adjoint of that averaging map.
-We use Anderson acceleration in low-sensitivity cases and coupled secant
-and Newton updates in more sensitive cases. A fresh household response
-checks the actual price residual against $10^{-6}$ R\$/kWh and the
-response gap against $10^{-8}$ R\$/household/day.
+For ToU the tariff is known at the start. For MFG we average the exchange of
+households over 288 five-minute dispatch intervals, then use the weighted
+adjoint of that averaging map to bring the dispatch price back to the household
+grid. We use Anderson acceleration in low-sensitivity cases and coupled secant
+and Newton updates when sensitivity is higher. Once we have a candidate price,
+we compute a fresh household response and check the actual price residual
+against $10^{-6}$ R\$/kWh and the response gap against $10^{-8}$
+R\$/household/day.
 
-The VPP starts from the MFG policy and uses the derivative of the
-aggregate bill to select mixtures of feasible household policies. Its
-fresh-response gap tolerance is $10^{-6}$ R\$/household/day. BESS
-minimizes physical dispatch cost and battery wear over feasible storage
-schedules, with a stationarity gap tolerance of $10^{-8}$
-R\$/household/day. We also verify probability mass, battery energy
-accounting, regional dispatch feasibility, and price and cost differences
-against the regional LP evaluated at selected final demands.
+We start the VPP from the MFG policy and use the derivative of the aggregate
+bill to choose a mixture of feasible household policies. We check its gap with a
+fresh household response, using a tolerance of $10^{-6}$ R\$/household/day. For
+BESS we minimize physical dispatch cost and battery wear over feasible storage
+schedules, with a stationarity gap tolerance of $10^{-8}$ R\$/household/day. We
+also check that probability mass is conserved, that battery energy is accounted
+for and that regional dispatch is feasible. At selected final demands, we
+compare prices and physical costs with those from the regional LP.
 
 The \href{\repositoryurl}{companion repository} provides simulation
 code, processed inputs, saved results and reproduction instructions.
 
 \subsection{Household demand, rooftop PV and tariffs}
 \label{sec:calibration}
-The Brazilian PROCEL/PPH survey provides the hourly demand profile and
-the monthly consumption distribution. We rescale the latter to the
+We take the hourly demand profile and monthly household consumption distribution
+from the Brazilian PROCEL/PPH survey. We rescale the distribution to the
 reconstructed EPE mean of 178.039 kWh/month for 82.682 million residential
-consumers \citep{eletrobras2019pph,epe2024estatisticas}. The demand drift
-is the log derivative of the interpolated daily profile. We match
-normalized hourly demand bands from Low Carbon London smart meters to
-obtain $\sigma_D=0.1663~\mathrm{hour}^{-1/2}$ \citep{lowcarbonlondon2014}.
+consumers \citep{eletrobras2019pph,epe2024estatisticas}. The log derivative of
+the interpolated daily profile gives the demand drift. For volatility we match
+the normalized hourly demand bands from Low Carbon London smart meters, which
+gives $\sigma_D=0.1663~\mathrm{hour}^{-1/2}$ \citep{lowcarbonlondon2014}.
 
-PVGIS provides the Rio de Janeiro solar profile, with daily generation
-of 3.996 kWh per installed kWp \citep{pvgis2023tool}. At the reference
-PV share of 3.63\%, the model uses ten capacity bands from the ANEEL
-residential registry, filtered to individual owners and one credited
-consumer unit \citep{aneel2025mmgd}. Each band uses its installation
-share and mean capacity. Larger systems are more likely to be assigned
-to higher-demand households, with weights fitted to preserve the
-installation shares.
+For solar generation we use the PVGIS profile for Rio de Janeiro, which gives
+3.996 kWh per installed kWp over the day \citep{pvgis2023tool}. We start with
+3.63\% of households owning PV. To choose system sizes, we take residential
+installations in the ANEEL registry with an individual owner and one credited
+consumer unit \citep{aneel2025mmgd}. We group them into ten capacity bands,
+retaining the installation share and mean capacity of each. We make larger
+systems more likely among households with higher demand and fit the weights so
+that the ten shares still match the registry.
 
-Australian installations inform the storage rule of 2 kWh per kWp
-and a two-hour discharge time \citep{cleanenergycouncil2026rooftop,arena2019savpp}.
-Wear costs 0.003 R\$/kWh of throughput. At each battery ownership rate $f$,
-ToU, MFG and VPP use the same household exchange coefficient
-$\gamma_f=0.291648/(p_0 f\sum_k\pi_k P_k^2)$ across battery-owning types,
-where $\pi_k$ is the share of PV owners in band $k$ and $P_k$ is that
-band's battery power.
+We draw on Australian installations to size the batteries, allowing 2 kWh per
+kWp of PV and two hours to discharge a full battery
+\citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 0.003 R\$/kWh of
+throughput for wear. At a given ownership rate $f$, all households with
+batteries have the same exchange coefficient $\gamma_f=0.291648/(p_0
+f\sum_k\pi_k P_k^2)$ under ToU, MFG and VPP. Here $\pi_k$ is the share of PV
+owners in band $k$ and $P_k$ is that band's battery power.
 
 The fixed tariff uses the differences between Cemig's B1 residential
 \emph{Tarifa Branca} rates under the green flag
@@ -72,16 +73,17 @@ use the same affine rescaling of dispatch prices.
 \label{subsec:regional-operator-data}
 \label{app:operator-regularization}
 \label{app:theory-details}
-We model Brazil's four interconnected subsystems on 5 September 2024.
-ONS provides regional balances, generation, plant availability,
-interchanges and variable thermal costs
-\citep{onsbalance,onsgeneration,onsavailability,onsinterchange,onscvu}.
-Thermal units with matched variable costs respond to demand. Other
-thermal generation stays at observed output. Each region has one
-equivalent reservoir initialized from stored energy. September marginal
-costs inform hydro use and water scarcity costs
-\citep{onsearregional,onscmohalfhour}. We hold the background system fixed
-and allocate changes in residential exchange by regional load share.
+We follow Brazil's four interconnected subsystems on 5 September 2024. From ONS
+we take regional balances, generation, plant availability, interchanges and
+variable thermal costs
+\citep{onsbalance,onsgeneration,onsavailability,onsinterchange,onscvu}. A
+thermal unit can respond to demand if we can match it to a reported variable
+cost. We keep the other thermal generation at observed output. We initialize one
+equivalent reservoir per region from its stored energy and use September
+marginal costs to estimate the costs of hydro use and water scarcity
+\citep{onsearregional,onscmohalfhour}. Throughout the comparisons we keep this
+background system fixed and distribute changes in household exchange according
+to regional load shares.
 
 For a generator with capacity $U$ and output fraction $y=x/U$, the
 entropy term is $\mu\Delta U[y\log y+(1-y)\log(1-y)]/S$,
@@ -120,13 +122,15 @@ mass at the battery boundaries.
 
 \subsection{New-PV battery attachment}
 \label{app:new-pv-threshold}
-Proportional fitting assigns new PV systems to previously non-PV
-households while preserving the full demand distribution and the legacy
-PV fleet. Within each new-PV band, battery attachment is independent
-of demand. Every battery owner in this experiment uses the reference
-25\% exchange coefficient $\gamma_{0.25}=0.470052$. For MFG, additional
-solves bracket each threshold within half a percentage point. At the
-fixed ToU tariff, aggregate exchange is affine in the attachment rate,
-so the shape score is quadratic and gives the exact passing intervals.
+When more households acquire PV, we use proportional fitting to assign the new
+systems to households that previously had none. This preserves both the full
+demand distribution and the existing PV fleet. Within a given new-PV band, the
+chance of receiving a battery is independent of demand. Every battery owner in
+this experiment has the reference 25\% exchange coefficient
+$\gamma_{0.25}=0.470052$. To locate the MFG threshold we solve at intermediate
+attachment rates until the interval is at most half a percentage point wide.
+Under the fixed ToU tariff, aggregate exchange is affine in the attachment rate.
+The shape score is therefore quadratic, which lets us find exactly the intervals
+over which ToU meets the target.
 
 \input{sections/07_mechanism_results}

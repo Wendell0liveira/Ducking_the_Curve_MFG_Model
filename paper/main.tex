@@ -46,23 +46,25 @@
 \maketitle
 
 \begin{abstract}
-As more households pair rooftop solar with batteries, they can shift energy
-from hours of higher solar generation to hours of higher demand. Time-of-use
-tariffs are already in use in many places and can give households an incentive
-to shift energy, but they can also lead many batteries to switch at the same
-time when the price changes. We investigate how to design that price
-incentive and ask how much of the duck-curve attenuation from coordinated
-storage we can recover through decentralized operation. In our mean field
-game, households schedule their batteries independently while responding to
-a price derived from the marginal cost of constrained regional hydrothermal
-dispatch. Using the regularized dispatch value, we establish existence and
-uniqueness of equilibrium under the model's assumptions. We compare the
-dispatch-based price, a fixed time-of-use tariff and coordinated storage.
-The simulations use ten PV and battery sizes calibrated to ANEEL installation counts and a common quadratic exchange coefficient across sizes. At current PV adoption and full battery uptake, MFG achieves 81.5\%
-of VPP's duck-curve improvement and 93.9\% of BESS operating cost
-savings. The largest five-minute ramp is 88.2\% smaller under
-MFG than under the fixed tariff.
 
+A household with rooftop solar and a battery can store some of the electricity
+it generates during the day and use it in the evening, when demand is higher.
+Time-of-use tariffs already give households in many places a reason to shift
+energy in this way. However, if the evening rate begins at the same hour for
+everyone, many households may start discharging their batteries together. We ask
+how to design a price that households can respond to independently and how much
+of the duck-curve attenuation from coordinated storage we can recover through that
+price. We model household decisions as a mean field game in which the price
+comes from the marginal cost of constrained hydrothermal dispatch. Using the
+regularized dispatch value, we establish existence and uniqueness of equilibrium
+under the assumptions of the model. We then compare this price with a fixed
+time-of-use tariff and with coordinated storage. We calibrate demand and solar
+generation to Brazilian data and use counterfactual scenarios to explore what
+could happen as more households acquire batteries. If every household that
+currently has rooftop solar also has a battery, decentralized pricing recovers
+81.5\% of the duck-curve attenuation achieved by coordinated household batteries and
+93.9\% of the operating cost savings achieved by grid-scale storage. The largest
+five-minute ramp is 88.2\% smaller than under the fixed tariff.
 \end{abstract}
 
 \begin{keywords}

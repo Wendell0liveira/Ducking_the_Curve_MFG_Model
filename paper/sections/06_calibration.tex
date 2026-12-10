@@ -1,14 +1,17 @@
 \section{Calibration}
 \label{sec:calibration}
 
-The calibration targets Brazilian residential electricity consumption and
-the adoption of residential distributed micro- and minigeneration (MMGD). Battery parameters define
-the counterfactual scenarios.
+We use Brazilian data to describe how much electricity households consume and
+how many have installed residential distributed micro- and minigeneration
+(MMGD). We then use these households as the starting point for the battery
+scenarios, in which we explore what could happen if more PV owners also had
+storage.
 
 \subsection{Calibration Targets and Data Sources}
 \label{subsec:calibration-sources}
 
-Table~\ref{tab:calibration-sources} lists the data sources and their roles.
+Table~\ref{tab:calibration-sources} shows where the inputs come from and how we
+use each one.
 
 \begin{table}[H]
 \centering
@@ -34,8 +37,8 @@ Battery scenarios & EPE; CEC and ARENA \citep{epe2025mmgdbatteries,cleanenergyco
 \subsection{Residential Demand Process}
 \label{subsec:residential-demand-process}
 
-Let \(D_t\) denote the latent household demand state in kW. The model uses the
-geometric diffusion
+We start with the household's underlying demand \(D_t\), measured in kW. Its
+geometric diffusion is
 \[
   \dd D_t = a_L(t)D_t\,\dd t + \sigma_D D_t\,\dd W_t,
   \qquad
@@ -47,10 +50,10 @@ profile, then
 \[
   \bar L(t)=\frac{\rho(t)}{\rho(0)}.
 \]
-The hourly profile is interpolated in continuous time using PCHIP.
-The initial condition \(D_{0,i}\) is chosen from the empirical monthly
-consumption distribution. For household \(i\), with monthly consumption
-\(C_i\), define
+We use PCHIP to interpolate the hourly profile over the day. The monthly
+consumption distribution tells us the scale at which a household follows that
+profile. For household \(i\) with monthly consumption \(C_i\), we set its
+initial demand \(D_{0,i}\) by writing
 \[
   s_i =
   \frac{C_i}{30\int_0^{24}\rho(t)\,\dd t},
@@ -61,20 +64,21 @@ Then
 \[
   \E[D_t\mid D_{0,i}] = D_{0,i}\bar L(t)=s_i\rho(t),
 \]
-so the expected daily profile preserves the household's monthly-consumption
-scale. The PPH distribution is rescaled to the reconstructed EPE 2024 residential mean,
-\(178.039\) kWh/month. With \(82.682\) million residential consumers, this is
-approximately \(484\)--\(491\) GWh/day, depending on whether the annual or
-30-day-month convention is used.
+so the household keeps its monthly consumption scale in the expected daily
+profile. We rescale the PPH distribution to the reconstructed EPE residential
+mean for 2024, \(178.039\) kWh/month. Across \(82.682\) million residential
+consumers, this amounts to about \(484\)--\(491\) GWh/day, depending on whether
+we average over the year or use a 30-day month.
 
-The volatility is set to
+For demand volatility we use
 \[
   \sigma_D = 0.1663\ \mathrm{hour}^{-1/2},
 \]
-It is obtained by matching normalized household-day bands from Low Carbon
-London smart-meter paths, used as a proxy in the absence of comparable
-Brazilian data. Appendix~\ref{app:demand-volatility-validation} gives the
-fitting procedure and diagnostics.
+which we obtain by matching the normalized household-day bands from Low Carbon
+London smart-meter readings. We use the London data for this part of the
+calibration because we lack comparable Brazilian household measurements.
+Appendix~\ref{app:demand-volatility-validation} describes the fit and its
+diagnostics.
 
 \begin{figure}[H]
 \centering
@@ -95,22 +99,22 @@ approximation used for the initial demand state.}
 \subsection{Residential PV Calibration}
 \label{subsec:residential-pv-calibration}
 
-PV generation is deterministic at the household level in the baseline
-calibration. A household with installed capacity \(K_i\) has
+In the baseline calibration, a household's solar generation is deterministic
+once we know the size of its PV system. For installed capacity \(K_i\), we set
 \[
   G_i(t)=K_i\bar g(t),
 \]
-where \(\bar g(t)\) is the PVGIS Rio de Janeiro output curve for a 1 kWp
-system. The model-ready curve has daily integral \(3.996\) kWh per kWp and peak
-output \(0.584\) kW per kWp.
+where \(\bar g(t)\) is the PVGIS output curve for a 1 kWp system in Rio de
+Janeiro. The curve we use yields \(3.996\) kWh per kWp over the day and reaches
+a peak of \(0.584\) kW per kWp.
 
-We calibrate ten capacity bands from the ANEEL sample for residential
-systems with physical-person ownership and one credited consumer unit.
-Each band uses its installation share and mean capacity. The last band
-pools the upper tail above 15~kWp. A common scale factor of 1.00000743
-matches the original simulation mean of 6.220626~kWp per PV owner.
-All types use the same PVGIS curve, so this calibration preserves total
-solar generation at each time in every PV scenario.
+To choose the PV sizes, we take residential systems in the ANEEL sample
+registered to an individual owner with one credited consumer unit. We group them
+into ten capacity bands and use the share of installations and the mean capacity
+in each band. The last band includes all systems above 15~kWp. We scale all
+capacities by 1.00000743 to recover the original simulation mean of 6.220626~kWp
+per PV owner. Since every type uses the same PVGIS curve, the ten bands preserve
+total generation at each time of day in every PV scenario.
 
 \input{tables/ten_pv_types}
 
@@ -129,7 +133,12 @@ in kW per installed kWp.}
 \label{fig:calibration-aneel-types}
 \end{figure}
 
-We also do not have available data for the joint distribution of household demand and installed PV size. So for the calibration we use a smooth self-consumption heuristic: larger PV systems are assigned with higher probability to higher demand households, but in a way that ANEEL capacity marginals are preserved. For the monthly demand \(C\), we define the unnormalized PV-type ratio
+The data tell us how much electricity households consume and how large their PV
+systems are, but we do not observe the two together. To assign the PV sizes, we
+assume that a household with higher demand is more likely to install a larger
+system, since it can use more of the generation itself. We allow this
+probability to vary smoothly with demand and keep the observed ANEEL capacity
+shares. For monthly demand \(C\), we define the unnormalized PV-type ratio
 
 \[
   q_j(C)=
@@ -154,12 +163,13 @@ probabilities are
   p_0(C)=
   \frac{1}{1+\sum_k w_kq_k(C)}.
 \]
-The weights \(w_j\) are solved so that integrating \(p_j(C)\) over the
-EPE-scaled demand distribution recovers the ANEEL installation shares across the ten capacity bands.
+We choose the weights \(w_j\) so that when we integrate \(p_j(C)\) over the
+EPE-scaled demand distribution, we recover the ANEEL installation share of each
+of the ten bands.
 
-The source calibration is performed in monthly energy because the EPE
-consumption data and the PVGIS energy yield are monthly quantities. For the
-one-day model, we convert monthly household demand to its 30-day daily mean,
+We fit these weights in monthly energy because both EPE consumption and the
+PVGIS energy yield are monthly quantities. To use the fit in a one-day model, we
+convert a household's monthly demand to its daily mean over a 30-day month,
 \[
   d=\frac{C}{30},
   \qquad
@@ -182,24 +192,25 @@ EPE-scaled household-demand data. Each curve gives the probability of assignment
 \label{fig:calibration-solar-energy-balance}
 \end{figure}
 
-This yields \(18.66\) GW of modeled residential PV capacity and
-\(27.22\) TWh/year of residential PV generation, about \(15.4\%\) of EPE 2024
-residential demand.
+With this calibration, residential PV has \(18.66\) GW of installed capacity and
+generates \(27.22\) TWh/year, about \(15.4\%\) of EPE's 2024 residential demand.
 
-The conditional means anchor the clipped-lognormal initial laws on
-the numerical demand grid. Proportional fitting preserves the original
-population demand marginal and the ten PV band shares. At higher PV
-adoption, we fit the new population masses using the same ten-band prior.
-Battery ownership is independent of demand within each band.
+We use the conditional means to set the levels of the clipped-lognormal initial
+demand laws on the numerical grid. Proportional fitting preserves both the
+population demand marginal and the shares of the ten PV bands. When we increase
+PV adoption, we fit the new population masses using the same ten-band prior.
+Within each band, a household's probability of owning a battery is independent
+of its demand.
 
 \subsection{PV-Adoption Exploration and the Residential Duck Curve}
 \label{subsec:calibration-pv-adoption-exploration}
 
-As a calibration-adjacent exploration, we project the calibrated residential
-PV fleet to higher adoption levels while leaving the aggregate demand path
-unchanged. Figure~\ref{fig:pv-adoption-growth-monte-carlo-net-load} compares
-the current calibrated case with proportional increases in distributed PV
-output. Every curve uses the same expected demand, so the differences isolate the effect of added PV generation.
+Before adding batteries, we can use the calibration to see what higher PV
+adoption alone would do to residential net demand. In
+Figure~\ref{fig:pv-adoption-growth-monte-carlo-net-load} we start from the
+current PV fleet and increase its output proportionally. We use the same
+expected demand throughout, so that the distance between the curves comes
+entirely from the additional solar generation.
 
 \begin{figure}[H]
   \centering
@@ -212,15 +223,13 @@ output. Every curve uses the same expected demand, so the differences isolate th
   \label{fig:pv-adoption-growth-monte-carlo-net-load}
 \end{figure}
 
-At the current adoption level, the residential PV fleet already pushes the
-middle of the day below the no-PV demand curve, but average residential net
-load remains positive throughout the day. In the projections, additional
-adoption mainly affects the late-morning and early-afternoon window. A \(50\%\)
-increase in distributed PV output is enough to make the calibrated residential
-contribution negative around midday, and doubling current adoption produces a
-visibly deeper midday valley. The evening peak is almost unchanged in this
-no-battery exploration. This timing mismatch motivates the battery-control
-experiments reported in Section~\ref{sec:results}.
+At current adoption, rooftop PV already reduces the load households draw from
+the grid in the middle of the day, although average residential net demand stays
+positive. As we add PV, the largest change occurs between late morning and early
+afternoon. With \(50\%\) more PV output, residential net demand becomes negative
+around midday. Doubling adoption deepens the valley further, while the evening
+peak remains almost where it was. It is this difference in timing that we return
+to when we give households batteries in Section~\ref{sec:results}.
 
 \subsection{Calibrated Residential MMGD Net Load}
 \label{subsec:calibrated-net-load}
@@ -245,15 +254,16 @@ conditions on PV adopters.}
 \subsection{Household Battery Sizing}
 \label{subsec:battery-scenario-layer}
 
-Residential batteries were uncommon in Brazil during the calibration period
-\citep{epe2024redstorage,epe2025mmgdbatteries}, so the reference fleet has
-rooftop PV and no storage. Australian residential installations inform the
-sizes we assign to households that acquire a battery
-\citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 2~kWh of
-storage per kWp of rooftop PV and size the inverter to discharge a full
-battery in two hours. The 4--5~kWp band in Table~\ref{tab:pv-types} receives a 9.631~kWh battery with a 4.815~kW power limit.
-We charge 0.003~R\$/kWh of battery throughput for wear. At each ownership
-rate $f$, all ten battery-owning types use the same coefficient
+During the calibration period few Brazilian households had batteries
+\citep{epe2024redstorage,epe2025mmgdbatteries}, so we start with rooftop PV and
+no storage. To choose sizes for households that acquire a battery, we draw on
+Australian residential installations
+\citep{cleanenergycouncil2026rooftop,arena2019savpp}. We allow 2~kWh of storage
+per kWp of rooftop PV and choose an inverter that can discharge a full battery
+in two hours. For example, a household in the 4--5~kWp band in
+Table~\ref{tab:pv-types} receives a 9.631~kWh battery with a 4.815~kW power
+limit. We allow 0.003~R\$/kWh of throughput for wear. At a given ownership rate
+$f$, we use the same exchange coefficient for all ten battery-owning types,
 \[
  \gamma_f=\frac{\chi_f}{\sum_k\pi_kP_k^2}, \qquad
  \chi_f=\frac{0.291648}{p_0 f} .
@@ -276,13 +286,13 @@ shows the hours used in the experiment. The intermediate rate applies
 from 05:40 to 07:00 and on either side of the 18:00--21:00 peak,
 from 17:00 to 18:00 and from 21:00 to 22:00.
 
-We shift all three rates by the same amount so that the mean household
-bill for the reference no-battery exchange profile, including exports, is
-the same under ToU as under the MFG price at 3.63\% PV adoption
-and 25\% battery ownership among PV owners. We hold this tariff fixed
-in every scenario. MFG and VPP use a common affine rescaling of the
-dispatch price, calibrated to the off-peak and peak Cemig rates using the
-reference MFG price range before repricing.
+To make the bills comparable, we use the reference no-battery exchange profile,
+including exports. We shift all three ToU rates by the same amount until the
+mean bill on that profile matches the one obtained at the MFG price for 3.63\%
+PV adoption and 25\% battery ownership among PV owners. We then keep this ToU
+tariff for every scenario. For MFG and VPP we use a common affine rescaling of
+the dispatch price, taking the reference MFG price range before repricing and
+matching it to Cemig's off-peak and peak rates.
 
 \begin{figure}[htbp]
 \centering
@@ -307,15 +317,15 @@ We dispatch the thermal plants that can be matched to a reported variable
 cost and hold the remaining thermal generation at its observed output
 \citep{onscvu}.
 
-Each subsystem has one equivalent reservoir initialized from ONS stored
-energy. We estimate the costs of hydro use and water scarcity from
-September marginal operating costs, and use observed output changes and
-flows to set ramp and interchange limits \citep{onsearregional,onscmohalfhour}.
-Across scenarios we keep this background fixed and allocate the change in
-household net demand across subsystems in proportion to their load
-shares over the calibration period. The resulting price measures the
-response to that change on the modeled day. Tests on other September days
-missed large observed price spikes.
-Appendix~\ref{app:operator-regularization} gives the
-dispatch regularization, and the companion code provides the fitted
-coefficients and processed inputs.
+We represent each subsystem by one equivalent reservoir and initialize it with
+the energy stored according to ONS. We use September marginal operating costs to
+estimate the costs of hydro use and water scarcity, and observed changes in
+output and regional flows to set ramp and interchange limits
+\citep{onsearregional,onscmohalfhour}. We keep this background the same in every
+scenario. When household net demand changes, we distribute the change across the
+subsystems according to their load shares over the calibration period. The
+resulting price therefore tells us how the system responds on the modeled day.
+When we tested other days in September, the model missed large spikes in
+observed prices. Appendix~\ref{app:operator-regularization} describes the
+regularization, and the companion code gives the fitted coefficients and
+processed inputs.

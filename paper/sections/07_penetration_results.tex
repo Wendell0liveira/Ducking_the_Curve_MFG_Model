@@ -2,16 +2,17 @@
 \label{subsec:cost-recovery}
 \label{subsec:net-demand-prices}
 
-Figure~\ref{fig:penetration-demand} now looks at aggregate net demand,
-the load the operator sees. Each panel gives one of the scenarios, and
-the curves follow the increase in battery ownership among PV households.
-Under ToU we see the shift of solar energy from midday into the evening,
-but many households begin discharging at the same tariff change. The largest five-minute net-demand ramp at full ownership is
-1.323~kW per household per hour under ToU and
-0.156 under MFG.
+From the operator's point of view, what matters is how the decisions of these
+households add up. In Figure~\ref{fig:penetration-demand}, each panel follows
+net demand under one mechanism as more PV owners acquire batteries. Under ToU,
+households do move solar energy from midday to the evening. Many of them,
+however, begin discharging at the same change in the tariff. When every PV owner
+has a battery, the largest five-minute ramp reaches 1.323~kW per household per
+hour under ToU, compared with 0.156 under MFG.
 
-Figure~\ref{fig:household-synchronization} shows how those switches
-coincide across households.
+We can see the individual decisions behind this difference in
+Figure~\ref{fig:household-synchronization}, where the household responses line
+up around the tariff change.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.90\linewidth]{results_study/04_current_net_demand.pdf}
@@ -21,8 +22,9 @@ case. Positive values are net imports.}
 \label{fig:penetration-demand}
 \end{figure}
 
-Figure~\ref{fig:penetration-prices} gives the dispatch price associated
-with each of the load profiles in Figure~\ref{fig:penetration-demand}.
+Each of the demand profiles in Figure~\ref{fig:penetration-demand} also gives
+rise to a price through regional dispatch. We show those prices in
+Figure~\ref{fig:penetration-prices}.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.90\linewidth]{results_study/05_current_prices.pdf}
@@ -33,10 +35,9 @@ the batteries operate. Dashed curves give the no-battery reference.}
 \label{fig:penetration-prices}
 \end{figure}
 
-Figure~\ref{fig:penetration-cost-recovery} compares daily operating cost
-with the shape score in equation~\eqref{eq:results-shape-score}.
-Points farther left cost less to operate. Points lower down have a smoother
-net-load shape.
+In Figure~\ref{fig:penetration-cost-recovery}, we put the two outcomes together.
+Moving to the left means a lower daily operating cost, while moving down means a
+smoother demand profile according to equation~\eqref{eq:results-shape-score}.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{results_study/06_cost_recovery.pdf}
@@ -46,16 +47,17 @@ no-battery score. Panel (b) enlarges the region near and below that score.}
 \label{fig:penetration-cost-recovery}
 \end{figure}
 
-At full ownership, the shape score of 0.463 without
-batteries falls to 0.207 under MFG and 0.149
-under VPP. MFG costs 3.1970~R\$ per household per day.
-The corresponding BESS cost is 3.1949~R\$.
-At current PV adoption and full battery uptake, MFG achieves 81.5\%
-of VPP's duck-curve improvement and 93.9\% of BESS operating cost
-savings. The largest five-minute ramp is 88.2\% smaller under
-MFG than under the fixed tariff.
+Without batteries the shape score is 0.463. When every PV owner has a battery,
+it falls to 0.207 under MFG and to 0.149 when the VPP schedules the same
+household batteries. At this level of ownership, daily operating cost is
+3.1970~R\$ per household under MFG, close to the 3.1949~R\$ we obtain with
+grid-scale storage. In other words, at current PV adoption the dispatch-based
+price recovers 81.5\% of the VPP's improvement in the duck curve and 93.9\% of
+the BESS operating cost savings. Its largest five-minute ramp is also 88.2\%
+smaller than the one we obtain with the fixed tariff.
 
 
-The lowest ToU shape score on the ownership grid is 0.362,
-at 40\% ownership. At full ownership, ToU has
-a shape score of 1.162. It costs 3.2038~R\$ per household per day.
+Under ToU, adding more batteries helps up to a point. The lowest shape score we
+find on the ownership grid is 0.362, when 40\% of PV owners have a battery. By
+full ownership the score has risen to 1.162, and the daily operating cost is
+3.2038~R\$ per household.

@@ -1,34 +1,35 @@
 \subsection{Model Exploration}
 \label{subsec:operation-comparison}
-Figure~\ref{fig:mfg-household-operation} follows one 4.815-kWp PV household
-responding to the MFG equilibrium price. Here we are at the reference PV
-adoption rate of 3.63\%, and 25\% of PV owners have a battery. The household
-operates its battery as we would expect. During sunny hours the battery
-absorbs part of the PV surplus, increasing stored energy and reducing
-exports. When the price rises in the evening, the household draws on that
-energy and relies less on the grid.
+Consider a household with 4.815~kWp of rooftop PV.
+Figure~\ref{fig:mfg-household-operation} follows this household over a day at
+the MFG equilibrium price, with PV adoption at 3.63\% and batteries in 25\% of
+homes with PV. During the sunny hours, the household generates more electricity
+than it uses. It stores part of that surplus in the battery, which reduces how
+much it exports. Later in the day, when the price rises, it can use the energy
+it stored earlier and buy less from the grid.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.96\linewidth]{results_study/01_mfg_household.pdf}
-\caption{Operation of a matched 4.815-kWp PV household under MFG. From top:
-settlement price, grid exchange, physical battery power and stored energy.
-The demand path is selected so daily PV generation covers approximately
-90\% of consumption. Dashed grid exchange is the same demand and PV
-realization without a battery. Positive grid exchange is import; negative
-exchange is export.}
+\caption{A day in the operation of a household with 4.815~kWp of PV under MFG.
+The panels show, from top to bottom, the settlement price, grid exchange,
+physical battery power and stored energy. We chose a demand path for which daily
+PV generation covers approximately 90\% of consumption. The dashed line gives
+grid exchange for the same demand and PV generation without a battery. Positive
+exchange denotes imports and negative exchange denotes exports.}
 \label{fig:mfg-household-operation}
 \end{figure}
-Figure~\ref{fig:matched-household-operation} follows the same household.
-Now we compare how it operates the battery under the MFG price, the ToU
-tariff and a schedule assigned by the VPP.
+We return to the same household in Figure~\ref{fig:matched-household-operation}.
+Keeping its demand and PV generation fixed allows us to see how the battery
+schedule changes when the household faces the ToU tariff or gives control to the
+VPP.
 
 \begin{figure}[H]\centering
     
 \includegraphics[width=\linewidth]{results_study/02_matched_household.pdf}
-\caption{Matched household operation across incentives: grid exchange,
-battery power and stored energy. All curves share demand and PV output
-and start with empty storage. The right column compares the battery schedules
-over the shaded hours and marks the 18:00 start of peak ToU pricing. MFG and VPP use their
-respective population solutions.}
+\caption{Grid exchange, battery power and stored energy for the same household
+under each incentive. In all three cases the household starts with an empty
+battery and has the same demand and PV output. The right column shows the shaded
+hours in more detail and marks the start of the ToU peak rate at 18:00. MFG and
+VPP each use the solution for their respective population.}
 \label{fig:matched-household-operation}
 \end{figure}

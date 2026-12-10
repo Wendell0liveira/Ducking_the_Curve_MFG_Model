@@ -1,99 +1,100 @@
 \section{Introduction}
 \label{sec:introduction}
-In 2025, solar photovoltaics (PV) accounted for 513~GW out of the roughly
-693~GW of renewable capacity added worldwide \citep{irena2026powersystem}.
-A share of this growth comes from residential rooftop systems. As more
-households install them, net load can fall sharply during sunny hours and
-quickly recover in the evening, when solar output is dropping and demand is
-increasing. This is the duck curve, and it is a problem because operators
-may need to curtail generation at midday and then bring more expensive
-resources online quickly at sunset \citep{caiso2016duckcurve,denholm2015duckchart}.
-Storage is an obvious answer here. A battery can absorb solar energy during
-the sunny hours and discharge as demand rises in the evening.
+Of the roughly 693~GW of renewable capacity added worldwide in 2025, 513~GW came
+from solar photovoltaics (PV) \citep{irena2026powersystem}. Some of this
+new capacity came from residential rooftops. As more households generate their own
+electricity during the day, the load that remains for the grid to supply can
+fall sharply. By evening, solar generation is declining just as household demand
+is increasing. This pattern, known as the duck curve, can leave the operator
+curtailing generation at midday and bringing more expensive resources online a
+few hours later \citep{caiso2016duckcurve,denholm2015duckchart}. A household
+battery can help with both parts of the problem, since it can store some of the
+midday generation and discharge it as demand rises in the evening.
 
-Time-of-use (ToU) tariffs offer one way to encourage flexibility at the
-household level and change the load the operator sees. France offers
-residential customers peak and off-peak rates, and utilities in US states
-including Hawaii have adopted ToU rates \citep{mediation2026heures,schittekatte2024retail}.
-Brazil is discussing wider use of this model through the proposed
-\emph{Tarifa Hora Certa} \citep{aneel2026horacerta}. A price schedule known
-in advance can motivate households to move consumption out of expensive
-hours. For a household with rooftop PV, the prospect of using surplus
-midday generation to avoid evening purchases can also be a reason to
-install a battery.
+One way to encourage households to shift their consumption is to charge
+different prices at different times of day. France offers residential customers
+peak and off-peak rates, and utilities in US states including Hawaii have
+adopted time-of-use (ToU) tariffs
+\citep{mediation2026heures,schittekatte2024retail}. Brazil is also considering a
+wider use of these tariffs through the proposed \emph{Tarifa Hora Certa}
+\citep{aneel2026horacerta}. When households know in advance which hours will be
+expensive, they can plan some of their consumption around them. For a household
+that already has rooftop PV, being able to use its own midday generation during
+those expensive evening hours may also be a reason to install a battery.
 
-The falling cost of batteries is making hybrid systems, which pair rooftop
-PV and storage, more affordable. In Germany, around 80\% of new residential
-PV installations included a battery in 2025. In the US, the share rose
-from 25\% in 2024 to 37\% in 2025 \citep{iea2026renewables,barbose2026distributed}.
-The International Energy Agency expects residential storage deployment to
-grow faster than standalone rooftop PV through 2031 \citep{iea2026renewables}.
-With this pairing becoming common, a fixed ToU tariff gives a growing
-fleet of batteries a reason to switch at the same instant. Discharging
-when the price rises can lower each household's bill, yet the combined
-change in power can create a new ramp in net load, much like the one we
-see in the duck curve.
+As batteries have become more affordable, more households have been able to pair
+them with rooftop PV. In Germany, around 80\% of new residential PV
+installations included a battery in 2025. In the US, this share went from 25\%
+in 2024 to 37\% in 2025 \citep{iea2026renewables,barbose2026distributed}. The
+International Energy Agency expects residential storage to grow faster than
+standalone rooftop PV through 2031 \citep{iea2026renewables}. As these hybrid
+systems become more common, the timing of the tariff matters for the grid as
+well. Each household can save money by discharging its battery as soon as the
+price rises. When many households make that same decision, their combined
+response can produce another steep change in net load, much like the ramp that
+storage was meant to ease.
 
-Storage can also be coordinated directly. California uses grid-scale
-battery energy storage systems (BESS) \citep{cec2025storage}, while
-Australia supports residential batteries, some of which are coordinated
-centrally by virtual power plants (VPPs)
-\citep{australia2025homebatteries,aemo2021vpp,arena2019savpp}. These
-arrangements give us benchmarks for what households responding
-independently can achieve.
+There are also examples of storage under direct coordination. California uses
+grid-scale battery energy storage systems (BESS) \citep{cec2025storage}. In
+Australia, some of the residential batteries supported by the government
+participate in virtual power plants (VPPs), through which their operation is
+coordinated centrally
+\citep{australia2025homebatteries,aemo2021vpp,arena2019savpp}. We use these two
+arrangements as benchmarks for what households might achieve when they respond
+to a price on their own.
 
-Research on decentralized flexibility shows that broadcast prices can
-coordinate flexible loads \citep{depaola2018scheduling} and that common
-tariff windows can synchronize their response \citep{flath2016coordination}.
-In the mean field literature, a close precedent is \citet{alasseur2020storage},
-who formulate an extended mean field game (MFG) with common noise and
-obtain explicit solutions in a linear--quadratic setting. They prescribe
-the price through an inverse demand function of aggregate net demand at
-each instant. In their linear--quadratic model, storage levels and charging
-and discharging rates are unconstrained. Here we enforce battery energy
-and power bounds, and we derive the price from regional hydrothermal
-dispatch. The price at one hour depends on the full demand profile over
-the day. This way of linking prices to dispatch costs is familiar in Brazil.
-The \emph{Meta II} study also discusses cost-based wholesale pricing in
-Mexico, South Korea and Vietnam \citep{psr2023costpricing}.
+Earlier work shows both how a common price can coordinate flexible loads
+\citep{depaola2018scheduling} and how a shared tariff window can lead those
+loads to respond at the same time \citep{flath2016coordination}. A study
+particularly close to ours is that of \citet{alasseur2020storage}, who consider
+an extended mean field game (MFG) with common noise. They obtain explicit
+solutions in a linear--quadratic setting in which storage levels and charging
+and discharging rates are unconstrained. At each instant, an inverse demand
+function gives the price from aggregate net demand at that instant. In our
+setting, batteries have energy and power limits, and the price comes from
+regional hydrothermal dispatch. As a result, the price at a given hour depends
+on demand over the whole day. This link between prices and dispatch costs is
+familiar in Brazil. The \emph{Meta II} study describes cost-based wholesale
+pricing in Mexico, South Korea and Vietnam as well \citep{psr2023costpricing}.
 
-\citet{gomes2023supply} obtain a tractable linear--quadratic characterization
-of the price through market clearing under random supply.
-\citet{babonneau2021dispatch} connect prosumer demand to power dispatch.
-In their stochastic model, the mean field game gives them a distribution
-of demand to use in a robust dispatch problem. In our model, households
-choose when to charge and discharge at the price they face, and dispatch
-at the resulting net demand determines that same price.
+\citet{gomes2023supply} derive a tractable linear--quadratic characterization of
+the market-clearing price when supply is random. \citet{babonneau2021dispatch}
+also connect household decisions to power dispatch. In their stochastic model,
+the mean field game gives a distribution of prosumer demand, which they then use
+in a robust dispatch problem. In our case the connection runs in both
+directions. Households decide when to charge and discharge given a price, and
+dispatch at the resulting net demand must give back the price on which they
+based those decisions.
 
-Our goal with the model is to understand how prices affect the operation
-of installed batteries and what happens when we add up those household
-decisions.
+We are interested in households that already have batteries. We would like to
+understand how the price they face affects the way they use those batteries, and
+what their decisions, taken together, mean for the grid. In particular, we ask
 
 \begin{quote}
 \emph{How much of the duck-curve attenuation achievable by coordinated
 storage can be recovered through decentralized price signals?}
 \end{quote}
 
-We study the operation of residential hybrid systems over one day. In our
-main model, we derive the price households see from the marginal cost of
-constrained regional hydrothermal dispatch. We keep battery energy and
-power capacity fixed across the comparisons. Households can face this
-price or the usual fixed ToU tariff, and we use the VPP and centralized
-BESS as benchmarks for what direct coordination can achieve.
+We follow households with rooftop PV and storage over one day. In the MFG, the
+price they face comes from the marginal cost of constrained regional
+hydrothermal dispatch. We compare their response to this price with their
+response to a fixed ToU tariff. We then consider what a VPP or a centrally
+operated BESS can achieve with the same energy and power capacity.
 
 \begin{samepage}
-Section~\ref{sec:models} introduces the MFG, the household decision,
-the population dynamics and hydrothermal price formation.
-Section~\ref{sec:scenarios} defines the comparison mechanisms and scenarios.
+In Section~\ref{sec:models}, we follow the household decision through to
+population demand and the price that results from hydrothermal dispatch.
+Section~\ref{sec:scenarios} describes the scenarios we use for comparison.
 \ifdefined\ShortManuscript
-Section~\ref{sec:theory} gives the theoretical guarantees and
-Section~\ref{sec:results} presents the simulations.
-Appendix~\ref{sec:numerics} summarizes the numerical methods and calibration.
+We establish the theoretical results in Section~\ref{sec:theory} and present the
+simulations in Section~\ref{sec:results}. Appendix~\ref{sec:numerics} gives the
+numerical methods and calibration.
 \else
-Sections~\ref{sec:theory}--\ref{sec:results} present the theoretical
-guarantees, numerical methods, calibration and simulations, respectively.
+In Sections~\ref{sec:theory}--\ref{sec:results}, we establish the theoretical
+results, describe the numerical methods and calibration, and present the
+simulations.
 \fi
-Section~\ref{sec:conclusion} discusses what the findings imply for battery
-pricing, the limits of the comparison and directions for future work.
+We conclude in Section~\ref{sec:conclusion} with the implications for battery
+pricing, the limits of our comparison and questions for future work.
 \par
 \end{samepage}

@@ -1,25 +1,27 @@
 \subsection{Synchronization Under ToU and MFG}
 \label{subsec:synchronization}
 
-Figure~\ref{fig:household-synchronization} compares synchronization
-under ToU and MFG at full battery ownership among PV owners.
-The largest five-minute net-demand ramp at full ownership is
-1.323~kW per household per hour under ToU and
-0.156 under MFG.
+When every PV owner has a battery, the timing of individual decisions becomes
+particularly visible in Figure~\ref{fig:household-synchronization}. Under ToU,
+many households change what they are doing as the tariff changes. The largest
+five-minute net-demand ramp reaches 1.323~kW per household per hour, compared
+with 0.156 under MFG.
 
-Tariff transitions and endogenous price feedback therefore produce
-different synchronization patterns despite identical physical storage.
+The households have the same storage in both cases. What changes is the price
+they respond to, and with it the extent to which they charge or discharge
+together.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{mechanism_comparisons/synchronization.pdf}
-\caption{Synchronization at 100\% battery ownership among PV owners.
-Each row in (a)--(b) is the same matched 4.815-kWp PV household demand path;
-red denotes charging and blue discharging, normalized by its power limit.
-Vertical bands indicate similar actions at the same time, not uncertainty.
-Panel (c) shows fleet battery power per population household, positive
-for charging. Panel (d) shows changes between adjacent five-minute net-demand
-averages divided by $1/12$ hour. Panel (e) enlarges net demand around the
-selected ToU tariff transition. Lower panels use population expectations
-across all types; dotted lines show the no-battery reference.}
+\caption{Household and fleet responses when 100\% of PV owners have batteries.
+Corresponding rows in (a)--(b) follow the same demand path for a household with
+4.815~kWp of PV. Red indicates charging and blue discharging, as a fraction of
+the battery's power limit. A vertical band appears when many households take a
+similar action at the same time. Panel (c) gives fleet battery power per
+population household, with charging positive. Panel (d) gives the change between
+consecutive five-minute mean net demands divided by $1/12$ hour. Panel (e) shows
+net demand around the selected ToU tariff change in more detail. The lower
+panels use population expectations over all types, and dotted lines give the
+no-battery reference.}
 \label{fig:household-synchronization}
 \end{figure}

@@ -2,12 +2,14 @@
 \section{Theoretical Guarantees}
 \label{sec:theory}
 
-Fix the filtered probability spaces carrying the demand processes and initial states.
-Controls are progressively measurable. For each battery-owning type let
-$\mathcal U_k$ consist of $L^2$ physical powers $z_k$ satisfying
-$|z_k|\le P_k$ and $0\le B_{0,k}+\int_0^t z_k(s)ds\le E_k$ almost surely
-for every $t$. Outward commands are dominated by zero, so these powers
-represent optimal commands through $u_k=z_k/P_k$. Write
+To establish the equilibrium result, we work with the power that the battery
+actually delivers. Fix the filtered probability spaces carrying the demand
+processes and initial states, and take progressively measurable controls. For
+each battery-owning type let $\mathcal U_k$ consist of $L^2$ physical powers
+$z_k$ satisfying $|z_k|\le P_k$ and $0\le B_{0,k}+\int_0^t z_k(s)ds\le E_k$
+almost surely for every $t$. At a battery boundary the household can always
+improve on an outward command by setting it to zero. We can therefore represent
+optimal commands by $u_k=z_k/P_k$. Write
 \[
 \begin{aligned}
 q_k^z&=D_k-G_k+z_k,\qquad Q^z=\sum_k\pi_k\mathbb E[q_k^z],\\
@@ -44,15 +46,16 @@ bounded, self-adjoint derivative given in Section~\ref{subsec:operator-dispatch}
 Derivative bounds are local, not uniform near the feasible-domain boundary.
 \end{lemma}
 \begin{proof}
-The barrier compactness and nonsingular KKT argument are given in
-Appendix~\ref{app:theory-details}; composition with the bounded map $M$
-gives the trajectory-space assertions.
+In Appendix~\ref{app:theory-details} we use the barriers to obtain compactness
+and show that the KKT system is nonsingular. Composing with the bounded map $M$
+gives the corresponding results for load trajectories.
 \end{proof}
 
-We use the variational approach to potential mean field games of controls
-\citep{graber2021potential,hofer2026potential}. Here the regularized dispatch
-value supplies the interaction term in the potential, since its derivative
-with respect to aggregate exchange is the price households face.
+We now use the variational approach to potential mean field games of controls
+\citep{graber2021potential,hofer2026potential}. The dispatch value enters the
+potential for a particular reason. When we differentiate it with respect to
+aggregate exchange, we recover the price at which the households chose their
+controls.
 
 \begin{proposition}[MFG existence and uniqueness]
 \label{prop:mfg-potential}
@@ -88,22 +91,25 @@ F(v)-F(z)+\langle r,Q^v-Q^z\rangle_H\ge0,
 \qquad v\in\mathcal U.
 \label{eq:potential-equilibrium-vi}
 \end{equation}
-Varying one type at a time gives exactly its price-taking cost comparison;
-thus every household is optimal. Conversely, summing those comparisons
-gives \eqref{eq:potential-equilibrium-vi}; the convex supporting inequality
-for $\mathcal C$ then yields $\mathcal P(v)\ge\mathcal P(z)$, also when
-$\mathcal P(v)=+\infty$. No gradient of $|z_k|$ is used: its directional
-derivative is $\operatorname{sgn}(z_k)h_k$ where $z_k\ne0$ and $|h_k|$
-where $z_k=0$. Unique dispatch and prices follow from the lemma.
+If we vary the control of one type at a time, this inequality says precisely
+that a household of that type cannot lower its cost at the given price.
+Conversely, adding the household comparisons gives
+\eqref{eq:potential-equilibrium-vi}. The supporting inequality for the convex
+function $\mathcal C$ then gives $\mathcal P(v)\ge\mathcal P(z)$, including when
+$\mathcal P(v)=+\infty$. This argument uses only the directional derivative of
+$|z_k|$, which equals $\operatorname{sgn}(z_k)h_k$ where $z_k\ne0$ and $|h_k|$
+where $z_k=0$. The lemma gives uniqueness of dispatch and prices.
 \end{proof}
 
-Thus marginal-cost pricing decentralizes the minimum of regularized system
-cost plus household penalties, under the same household constraints.
-This does not imply minimization of the physical LP cost or duck-curve
-attenuation objective. The result concerns control processes; its
-HJB--Fokker--Planck representation in Section~\ref{subsec:mfg-price-model}
-additionally requires an optimal Markov selector with a well-posed viable
-closed loop, as discussed in Appendix~\ref{app:theory-details}.
+The proposition tells us which system objective the households minimize through
+their individual decisions. It is the sum of regularized dispatch cost and
+household penalties, with the original household constraints. The physical LP
+cost and the duck-curve score are separate objectives, and the proposition gives
+no optimality result for them. The result is stated for control processes. To
+obtain the HJB--Fokker--Planck representation of
+Section~\ref{subsec:mfg-price-model}, we also need an optimal Markov selector
+with a well-posed viable closed loop, as discussed in
+Appendix~\ref{app:theory-details}.
 
 \begin{proposition}[VPP existence and stationarity on a restricted load domain]
 \label{prop:vpp-existence}
@@ -136,8 +142,8 @@ short feasible segments permit every $v\in\mathcal U$, and the preceding
 typewise argument applies.
 \end{proof}
 
-The compact set $K$ is an assumption of the VPP existence result, not a
-constraint enforced by the numerical scheme. Since the bill need not be
-convex, the computed VPP is a stationary candidate without a global
-optimality certificate. Neither proposition establishes PDE well-posedness
-or convergence of the discretization or equilibrium iteration.
+We use the compact set $K$ in the VPP existence proof. The numerical scheme does
+not impose that restriction. Since the aggregate bill can be nonconvex, the VPP
+schedule we compute is a stationary candidate and may fall short of a global
+minimum. PDE well-posedness and convergence of the discretization or the
+equilibrium iteration remain outside the scope of both propositions.
